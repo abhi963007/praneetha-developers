@@ -53,7 +53,7 @@ export function FounderSpotlightSection() {
                 Meet V. Devula Nayak — the driving force behind Praneeta Developers with 20 years of experience shaping Hyderabad&apos;s residential and land development landscape since 2005. Over two decades, he has built deep domain expertise across land investments, land trading, land procurement, and corporate bulk lands.
               </p>
               <p>
-                What started as a vision to create enduring residential landmarks has grown into one of West Hyderabad&apos;s most trusted development ventures—leading flagship communities including Pranitha&apos;s Lakshmi Nivas in Kardanur alongside Amity Villas, The Patio Villas, Santorini Villas, and Praneeta Meridian across Kardanur, Kollur, and Mokila.
+                What started as a vision to create enduring residential landmarks has grown into one of West Hyderabad&apos;s most trusted development ventures—leading flagship communities including Praneeta&apos;s Lakshmi Homes in Kardanur alongside Amity Villas, The Patio Villas, Santorini Villas, and Praneeta Meridian across Mokila, Kondakal / Kodikal, Shankarpally, and near Kardanur.
               </p>
               <p>
                 Widely respected as a strategic Property Advisor, he combines sharp market foresight, transparent HMDA &amp; TG-RERA compliance, and end-to-end execution discipline to deliver lasting asset value for homeowners, landowners, and investors alike.

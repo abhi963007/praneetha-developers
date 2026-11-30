@@ -9,20 +9,20 @@ interface FaqSectionProps {
 
 const FAQ_ITEMS = [
   {
-    q: "Where is Pranitha's Lakshmi Nivas located and how well is Kardanur connected?",
-    a: "Pranitha's Lakshmi Nivas is located in Kardanur, West Hyderabad—positioned right along the fast-growing Kardanur, Kollur, and Mokila belt with quick access to ORR Exit 2, Kokapet Neopolis, and the Financial District.",
+    q: "Where is Praneeta's Lakshmi Homes located and how well is Kardanur connected?",
+    a: "Praneeta's Lakshmi Homes is located in Kardanur, West Hyderabad—positioned right along the fast-growing Kardanur, Kollur, and Mokila belt with quick access to ORR Exit 2, Kokapet Neopolis, and the Financial District.",
   },
   {
-    q: "What are the key highlights and road infrastructure of Pranitha's Lakshmi Nivas?",
-    a: "Pranitha's Lakshmi Nivas is a master-planned G+2 luxury gated villa community featuring a 40 ft spinal master road, 30 ft internal residential avenues, underground utilities, landscaped green corridors, and a grand residents clubhouse.",
+    q: "What are the key highlights and road infrastructure of Praneeta's Lakshmi Homes?",
+    a: "Praneeta's Lakshmi Homes is a master-planned G+2 luxury gated villa community featuring a 40 ft spinal master road, 30 ft internal residential avenues, underground utilities, landscaped green corridors, and a grand residents clubhouse.",
   },
   {
-    q: "Is Pranitha's Lakshmi Nivas HMDA and TG-RERA compliant with home loan options?",
-    a: "Yes. Pranitha's Lakshmi Nivas follows strict HMDA and TG-RERA compliance standards with clear documentation, and buyers can avail home loans through leading banks including HDFC Bank, ICICI Bank, SBI, Axis Bank, and Bajaj Housing Finance.",
+    q: "Is Praneeta's Lakshmi Homes HMDA and TG-RERA compliant with home loan options?",
+    a: "Yes. Praneeta's Lakshmi Homes follows strict HMDA and TG-RERA compliance standards with clear documentation, and buyers can avail home loans through leading banks including HDFC Bank, ICICI Bank, SBI, Axis Bank, and Bajaj Housing Finance.",
   },
   {
     q: "Why is Kardanur considered a high-potential villa destination near Kollur and Mokila?",
-    a: "Kardanur offers low-density greenery and peaceful suburban living while sitting minutes away from Kollur ORR Exit 2, Mokila's social infrastructure, international schools, and West Hyderabad's major IT corridors—making Pranitha's Lakshmi Nivas ideal for both end-use and long-term appreciation.",
+    a: "Kardanur offers low-density greenery and peaceful suburban living while sitting minutes away from Kollur ORR Exit 2, Mokila's social infrastructure, international schools, and West Hyderabad's major IT corridors—making Praneeta's Lakshmi Homes ideal for both end-use and long-term appreciation.",
   },
 ];
 
@@ -54,7 +54,7 @@ export function FaqSection({ variant = 'home', ptZero = false }: FaqSectionProps
             Questions Before You Make Your Move?
           </h2>
           <p className="faq-sec__lead">
-            Clear answers on Kardanur connectivity, road infrastructure, approvals, and home loans for Pranitha&apos;s Lakshmi Nivas.
+            Clear answers on Kardanur connectivity, road infrastructure, approvals, and home loans for Praneeta&apos;s Lakshmi Homes.
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export function FaqSection({ variant = 'home', ptZero = false }: FaqSectionProps
             <div className="faq-sec__aside-body">
               <h3 className="faq-sec__aside-title">Speak with Our Advisory Team</h3>
               <p className="faq-sec__aside-text">
-                We&apos;ve heard it all. Connect with our Kardanur &amp; Mokila advisory desk for Lakshmi Nivas floor plans, approvals, or a guided site tour.
+                We&apos;ve heard it all. Connect with our Kardanur &amp; Mokila advisory desk for Lakshmi Homes floor plans, approvals, or a guided site tour.
               </p>
               <Link to="/contact-us" className="faq-sec__cta">
                 <span>Ask your Question</span>

@@ -13,7 +13,7 @@ const CATEGORY_BANNER_META: Record<string, { title: string; subtitle: string }> 
   ongoing: {
     title: 'Ongoing Projects',
     subtitle:
-      "Active gated villa and luxury apartment communities led by Pranitha's Lakshmi Nivas across Kardanur, Kollur & Mokila.",
+      "Active gated villa and luxury apartment communities led by Praneeta's Lakshmi Homes across Kardanur, Kollur & Mokila.",
   },
   upcoming: {
     title: 'Upcoming Projects',
@@ -27,12 +27,12 @@ const CATEGORY_BANNER_META: Record<string, { title: string; subtitle: string }> 
   'villas-ongoing': {
     title: 'Ongoing Projects',
     subtitle:
-      "Active gated villa and luxury apartment communities led by Pranitha's Lakshmi Nivas across Kardanur, Kollur & Mokila.",
+      "Active gated villa and luxury apartment communities led by Praneeta's Lakshmi Homes across Kardanur, Kollur & Mokila.",
   },
   apartments: {
     title: 'Ongoing Projects',
     subtitle:
-      "Active gated villa and luxury apartment communities led by Pranitha's Lakshmi Nivas across Kardanur, Kollur & Mokila.",
+      "Active gated villa and luxury apartment communities led by Praneeta's Lakshmi Homes across Kardanur, Kollur & Mokila.",
   },
   'villas-upcoming': {
     title: 'Upcoming Projects',

@@ -1024,3 +1024,7 @@
 .prop-card-slider__arrow--right {
   right: 0;
 }
+
+.prop-detail__hero-grid--no-media {
+  grid-template-columns: 1fr !important;
+}

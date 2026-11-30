@@ -9,7 +9,7 @@ const STATS = [
   {
     num: '2.5',
     suffix: 'M+ Sft',
-    label: 'Active & Delivered Developments across Kardanur, Kollur & Mokila',
+    label: 'Active & Delivered Developments across Mokila, Kondakal / Kodikal, Shankarpally, and near Kardanur',
   },
 ];
 
@@ -46,7 +46,7 @@ export function AboutStorySection() {
           </div>
 
           <h2 className="abt-story__heading">
-            Building Dreams, Creating Homes across Kardanur, Kollur &amp; Mokila
+            Building Dreams, Creating Homes Across West Hyderabad
           </h2>
 
           <p className="abt-story__body">
@@ -54,7 +54,7 @@ export function AboutStorySection() {
           </p>
 
           <p className="abt-story__body">
-            With deep land-bank strength, disciplined architectural engineering, and multi-phase execution scale across flagship Kardanur, Kollur, and Mokila developments, we create low-density luxury neighborhoods built for enduring family value.
+            With deep land-bank strength, disciplined architectural engineering, and multi-phase execution scale, we create low-density luxury neighborhoods built for enduring family value across Mokila, Kondakal / Kodikal, Shankarpally, and near Kardanur.
           </p>
 
           <div className="abt-story__stats">

@@ -1,18 +1,22 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
-import { ScrollHero } from '../../components/ScrollHero';
+import { HeroSlider } from '../../components/HeroSlider';
 import './home-portfolio.css';
+
+const HERO_SLIDES = [
+  '/video/hero-final.jpg',
+];
 
 const PRIMARY_CATEGORIES = [
   {
     to: '/category/ongoing',
     title: 'Ongoing',
-    subtitle: "Lakshmi Nivas · Amity · The Patio · Santorini · Meridian",
+    subtitle: "Lakshmi Homes · Amity · The Patio · Santorini · Meridian",
     tag: 'New Launch · Villas & Apartments',
     image: '/images/portfolio-villas-ongoing.jpg',
     links: [
-      { label: 'Lakshmi Nivas', to: '/property/lakshmi-nivas-kardanur' },
+      { label: 'Lakshmi Homes', to: '/property/lakshmi-nivas-kardanur' },
       { label: 'View All Ongoing', to: '/category/ongoing' },
     ],
   },
@@ -100,9 +104,9 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
           lastName,
           email: trimmedEmail,
           phone: trimmedPhone,
-          interest: "Pranitha's Lakshmi Nivas — Kardanur",
+          interest: "Praneeta's Lakshmi Homes — Kardanur",
           message:
-            message.trim() || "Interested in Pranitha's Lakshmi Nivas gated villa community in Kardanur.",
+            message.trim() || "Interested in Praneeta's Lakshmi Homes gated villa community in Kardanur.",
           consent: true,
         }),
       });
@@ -127,19 +131,19 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
 
   return (
     <div className="section-wrap">
-      <ScrollHero>
+      <HeroSlider images={HERO_SLIDES}>
         <div className="hero-end-wrap">
           <Link
             to="/property/lakshmi-nivas-kardanur"
             className="hero-luxury-overlay hero-luxury-overlay--link"
-            aria-label="Explore Pranitha's Lakshmi Nivas in Kardanur"
+            aria-label="Explore Praneeta's Lakshmi Homes in Kardanur"
           >
             <div className="hero-luxury-eyebrow">
               <span className="hero-luxury-rule hero-luxury-rule--left" aria-hidden="true" />
               <span>NEW LAUNCH · KARDANUR</span>
               <span className="hero-luxury-rule hero-luxury-rule--right" aria-hidden="true" />
             </div>
-            <p className="hero-luxury-headline">Pranitha&apos;s Lakshmi Nivas</p>
+            <p className="hero-luxury-headline">Praneeta&apos;s Lakshmi Homes</p>
             <div className="hero-luxury-divider" aria-hidden="true">
               <span className="hero-luxury-div-line hero-luxury-div-line--left" />
               <svg className="hero-luxury-diamond" width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -177,11 +181,11 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
               </div>
               <h1 className="hero-end-title">
                 <Link to="/property/lakshmi-nivas-kardanur" className="hero-end-title-link">
-                  Pranitha&apos;s Lakshmi Nivas
+                  Praneeta&apos;s Lakshmi Homes
                 </Link>
               </h1>
               <p className="hero-end-desc">
-                Luxury G+2 gated villa community in Kardanur near Kollur &amp; Mokila.
+                Kardanur – Isnapur – 100 Feet Radial Road
               </p>
             </div>
             <div className="hero-end-actions">
@@ -205,7 +209,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
             </div>
           </div>
         </div>
-      </ScrollHero>
+      </HeroSlider>
       {modalOpen &&
         createPortal(
           <div
@@ -239,10 +243,10 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
                   <span>New Launch · Kardanur</span>
                 </div>
                 <h2 id="hero-lead-modal-title" className="hero-lead-title">
-                  Pranitha&apos;s Lakshmi Nivas
+                  Praneeta&apos;s Lakshmi Homes
                 </h2>
                 <p className="hero-lead-subtitle">
-                  Register your interest for Pranitha&apos;s Lakshmi Nivas gated villa community in Kardanur.
+                  Register your interest for Praneeta&apos;s Lakshmi Homes gated villa community in Kardanur.
                 </p>
               </div>
 

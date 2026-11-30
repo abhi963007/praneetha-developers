@@ -15,7 +15,7 @@ const COLLABORATION_PILLARS = [
   {
     num: '03',
     title: 'Approvals, Construction & Sales',
-    desc: 'Pranitha Group takes complete ownership of regulatory HMDA & TG-RERA approvals, end-to-end engineering execution, marketing, sales strategy, and final handover.',
+    desc: 'Praneeta Group takes complete ownership of regulatory HMDA & TG-RERA approvals, end-to-end engineering execution, marketing, sales strategy, and final handover.',
   },
   {
     num: '04',
@@ -262,10 +262,10 @@ export function BecomePartnerSection() {
               <span className="partner-pill-text">Joint Development &amp; Landowner Collaboration</span>
             </div>
             <h1 className="partner-pillars-title">
-              Direct Collaboration with Pranitha Group
+              Direct Collaboration with Praneeta Group
             </h1>
             <p className="partner-pillars-sub">
-              Whether you own prime land ready for development or hold a project where construction or sales have stalled midway, Pranitha Group takes complete ownership of regulatory approvals, construction execution, sales strategy, and final delivery—securing your rightful share and maximum asset appreciation.
+              Whether you own prime land ready for development or hold a project where construction or sales have stalled midway, Praneeta Group takes complete ownership of regulatory approvals, construction execution, sales strategy, and final delivery—securing your rightful share and maximum asset appreciation.
             </p>
           </div>
         </div>
@@ -294,7 +294,7 @@ export function BecomePartnerSection() {
                 Turn Your Land or Stalled Project Into a Landmark Community
               </h2>
               <p className="partner-aside-desc">
-                Backed by 20 years of leadership in land procurement, corporate bulk lands, and residential execution across Kardanur, Kollur, and Mokila, Pranitha Group handles every stage from approvals to handover with complete transparency.
+                Backed by 20 years of leadership in land procurement, corporate bulk lands, and residential execution across Kardanur, Kollur, and Mokila, Praneeta Group handles every stage from approvals to handover with complete transparency.
               </p>
             </div>
 
@@ -333,7 +333,7 @@ export function BecomePartnerSection() {
           <div className="partner-form-panel">
             <h3 className="partner-form-heading">Start a Direct Collaboration</h3>
             <p className="partner-form-sub">
-              Share your land parcel or project details directly with Pranitha Group for a confidential feasibility evaluation.
+              Share your land parcel or project details directly with Praneeta Group for a confidential feasibility evaluation.
             </p>
 
             <form className="partner-form" onSubmit={handleSubmit} noValidate>
@@ -438,7 +438,7 @@ export function BecomePartnerSection() {
                   id="Partner-Project-Details"
                   rows={4}
                   maxLength={3000}
-                  placeholder="Share location, land extent (acres/sq.yds), current approval or construction status, and how you would like Pranitha Group to collaborate..."
+                  placeholder="Share location, land extent (acres/sq.yds), current approval or construction status, and how you would like Praneeta Group to collaborate..."
                   className={`partner-input partner-textarea${errors.projectDetails ? ' is-error' : ''}`}
                   aria-invalid={Boolean(errors.projectDetails)}
                   aria-describedby={errors.projectDetails ? 'Partner-Project-Details-error' : undefined}
@@ -471,7 +471,7 @@ export function BecomePartnerSection() {
                       }}
                     />
                     <span className="partner-consent-text">
-                      I authorize Pranitha Group to contact me directly regarding this land or project collaboration opportunity.
+                      I authorize Praneeta Group to contact me directly regarding this land or project collaboration opportunity.
                     </span>
                   </label>
                   {errors.consent && (

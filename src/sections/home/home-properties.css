@@ -13,9 +13,9 @@
 /* Property Grid smooth transition when filtering */
 .home-properties-section .property-grid {
   display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-columns: repeat(4, 1fr) !important;
   align-items: stretch !important;
-  gap: 28px !important;
+  gap: 20px !important;
   transition: opacity 0.25s ease !important;
 }
 
@@ -77,7 +77,38 @@
   flex: 1 1 auto !important;
   display: flex !important;
   flex-direction: column !important;
-  padding: 18px 12px 14px !important;
+  gap: 12px !important;
+  padding: 16px 8px 14px !important;
+}
+
+.home-properties-section .property-gallery-image {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-properties-section .property-box:hover .property-gallery-image {
+  transform: scale(1.03);
+}
+
+.home-properties-section .property-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.home-properties-section .property-card-footer {
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(28, 28, 26, 0.08) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+
+.home-properties-section .property-card-footer .property-price-info {
+  font-size: 0.82rem !important;
+  color: #6b7280 !important;
+  margin: 0 !important;
 }
 
 /* Specs Block: Clean 2-Row Split Layout */
@@ -182,6 +213,140 @@
   font-weight: 700 !important;
   color: var(--primary-color, #053b20) !important;
   margin-bottom: 0 !important;
+}
+
+.home-properties-section .property-price.property-price--location {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+.home-properties-section .property-box--text-only {
+  padding: 12px !important;
+  background-color: #ffffff !important;
+  border-top: 3px solid var(--primary-color, #053b20) !important;
+}
+
+.home-properties-section .property-text-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.home-properties-section .property-text-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #faf7f2 0%, #f5efe6 100%);
+  border: 1px solid rgba(5, 59, 32, 0.08);
+}
+
+.home-properties-section .property-text-card__header .property-name {
+  margin-bottom: 0 !important;
+  min-height: 2.7em;
+  display: flex;
+  align-items: flex-start;
+}
+
+.home-properties-section .property-text-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 14px 8px 14px;
+  gap: 14px;
+}
+
+.home-properties-section .property-text-card__tags {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  min-height: 0;
+  width: 100%;
+  align-items: center;
+}
+
+.home-properties-section .property-text-card__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f7f6f2;
+  border: 1px solid rgba(28, 28, 26, 0.08);
+  font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #374151;
+  line-height: 1.2;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.home-properties-section .property-text-card__tag span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-properties-section .property-text-card__tag .property-icon {
+  width: 11px;
+  height: 11px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.home-properties-section .property-text-card__highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-properties-section .property-text-card__highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: #374151;
+}
+
+.home-properties-section .property-text-card__highlights li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--primary-color, #053b20);
+}
+
+.home-properties-section .property-text-card__footer {
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(28, 28, 26, 0.08) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+
+.home-properties-section .property-text-card__footer .property-price-info {
+  font-size: 0.82rem !important;
+  color: #6b7280 !important;
+  margin: 0 !important;
+}
+
+.home-properties-section .property-badge.property-badge--inline {
+  position: static !important;
+  align-self: flex-start !important;
+  margin-bottom: 2px !important;
+}
+
+.home-properties-section .primary-button.card:hover .primary-button-arrow.dark {
+  filter: none !important;
 }
 
 /* Action Button matches .primary-button.blog */
@@ -295,7 +460,7 @@
   }
 }
 
-/* Prominent New Launch badge for Pranitha's Lakshmi Nivas */
+/* Prominent New Launch badge for Praneeta's Lakshmi Homes */
 .property-badge--new-launch {
   background: linear-gradient(135deg, #b8862d 0%, #d4a446 100%) !important;
   color: #16140f !important;
@@ -312,16 +477,114 @@
   flex-wrap: wrap !important;
   justify-content: center !important;
   align-items: stretch !important;
-  gap: 28px !important;
+  gap: 20px !important;
+}
+
+.home-properties-section .property-grid--upcoming-row {
+  margin-top: 24px !important;
 }
 
 .home-properties-section .property-grid .w-dyn-item {
   display: flex !important;
   flex-direction: column !important;
-  flex: 0 1 calc((100% - 56px) / 3) !important;
-  max-width: calc((100% - 56px) / 3) !important;
+  flex: 0 1 calc((100% - 60px) / 4) !important;
+  max-width: calc((100% - 60px) / 4) !important;
   min-width: 0 !important;
   height: auto !important;
+}
+
+.home-properties-section .property-grid .property-specs-row {
+  flex-wrap: wrap !important;
+  row-gap: 6px !important;
+  column-gap: 10px !important;
+}
+
+.home-properties-section .property-grid .property-room-count {
+  font-size: 0.78rem !important;
+}
+
+.home-properties-section .property-grid .property-name {
+  font-size: 1.1rem !important;
+}
+
+.home-properties-section .property-grid .property-price-box {
+  flex-wrap: wrap !important;
+}
+
+.home-properties-section .property-grid .property-price {
+  font-size: 1.05rem !important;
+}
+
+@media screen and (min-width: 992px) {
+  .home-properties-section .property-box:not(.property-box--text-only) {
+    padding: 10px !important;
+    border-radius: 18px !important;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-image-box {
+    height: auto !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-content {
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 11px 6px 10px !important;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-card-head {
+    gap: 3px;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-card-tags {
+    min-height: 0 !important;
+    gap: 5px;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-text-card__tag {
+    padding: 3px 8px;
+    font-size: 0.72rem;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-card-footer {
+    padding-top: 8px !important;
+    gap: 1px !important;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-card-footer .property-price-info {
+    font-size: 0.78rem !important;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .primary-button.card {
+    padding: 8px 16px !important;
+  }
+
+  .home-properties-section .property-grid .prop-card-slider {
+    height: 175px !important;
+  }
+
+  .home-properties-section .property-grid .property-box:not(.property-box--text-only) .property-badge {
+    top: 10px !important;
+    left: 10px !important;
+    padding: 4px 10px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .home-properties-section .property-grid .property-content .property-name {
+    font-size: 1.02rem !important;
+    line-height: 1.28 !important;
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .home-properties-section .property-grid .property-card-tags {
+    min-height: 0 !important;
+  }
+
+  .home-properties-section .property-grid .property-box:not(.property-box--text-only) .property-price {
+    font-size: 0.98rem !important;
+  }
 }
 
 @media screen and (min-width: 768px) and (max-width: 991px) {
@@ -659,5 +922,75 @@
   .home-properties-section .primary-button.card .primary-button-text,
   .home-properties-section .primary-button.card .primary-button-text-hover {
     color: #ffffff !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .home-properties-section .primary-button.card .primary-button-arrow.dark {
+    filter: none !important;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-card-tags {
+    display: none !important;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-card-footer {
+    margin-top: 4px !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-card-footer .property-price-info {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-price.property-price--location {
+    color: #ffffff !important;
+  }
+
+  .home-properties-section .property-box:not(.property-box--text-only) .property-name {
+    min-height: 0 !important;
+  }
+
+  .home-properties-section .property-box.property-box--text-only {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 12px !important;
+    background-color: #ffffff !important;
+    border: 1px solid rgba(28, 28, 26, 0.08) !important;
+    border-top: 3px solid var(--primary-color, #053b20) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    justify-content: flex-start !important;
+  }
+
+  .home-properties-section .property-box.property-box--text-only .property-icon--loc {
+    filter: none !important;
+    opacity: 0.75 !important;
+  }
+
+  .home-properties-section .property-box.property-box--text-only .property-loc {
+    color: #6b7280 !important;
+  }
+
+  .home-properties-section .property-box.property-box--text-only .property-name {
+    color: #111827 !important;
+    min-height: 0;
+  }
+
+  .home-properties-section .property-box.property-box--text-only .property-text-card__tags {
+    min-height: 0;
+  }
+
+  .home-properties-section .property-box.property-box--text-only .property-price {
+    color: var(--primary-color, #053b20) !important;
+  }
+
+  .home-properties-section .property-box.property-box--text-only .property-price-info {
+    color: #6b7280 !important;
+  }
+
+  .home-properties-section .property-box.property-box--text-only .primary-button.card {
+    margin: auto 0 0 !important;
+    width: 100% !important;
   }
 }

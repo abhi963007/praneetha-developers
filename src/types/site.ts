@@ -50,7 +50,7 @@ export const PAGE_META: Record<PageKey, PageMeta> = {
     key: 'partner',
     path: '/become-a-partner',
     label: 'Become a Partner',
-    title: 'Become a Partner - Direct Collaboration with Pranitha Group',
+    title: 'Become a Partner - Direct Collaboration with Praneeta Group',
     wfPage: '69eb130b0dc620c786c35d6f',
   },
   insights: {
@@ -140,9 +140,9 @@ export const FOOTER_CATEGORY_LINKS: { label: string; to: string }[] = [
 ];
 
 export const CATEGORY_LINKS: { label: string; to: string }[] = [
-  { label: 'Ongoing', to: '/category/ongoing' },
-  { label: 'Upcoming', to: '/category/upcoming' },
-  { label: 'Completed', to: '/category/completed' },
+  { label: 'Completed Projects', to: '/category/completed' },
+  { label: 'Ongoing Projects', to: '/category/ongoing' },
+  { label: 'Upcoming Projects', to: '/category/upcoming' },
 ];
 
 export function isRouteActive(pathname: string, to: string): boolean {

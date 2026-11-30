@@ -3,7 +3,7 @@ import { PAGE_META } from '../../types/site';
 import './contact-cards.css';
 
 const PROPERTY_INTERESTS = [
-  "Pranitha's Lakshmi Nivas — Kardanur (New Launch)",
+  "Praneeta's Lakshmi Homes — Kardanur (New Launch)",
   'Amity Villas — Mokila (5 BHK)',
   'The Patio Villas — Mokila (5 BHK)',
   'The Santorini Villas — Mokila (5 BHK)',
@@ -681,13 +681,12 @@ export function ContactFormSection() {
                 className="contact-directory-icon-img"
               />
             </div>
-            <span className="contact-directory-kicker">Offices</span>
+            <span className="contact-directory-kicker">Site Visits &amp; Lounge</span>
             <div className="contact-directory-body">
-              <p className="contact-directory-office-title">Corporate Office (Gachibowli)</p>
+              <p className="contact-directory-primary">Open 7 Days · 9:30 AM – 6:30 PM</p>
               <p className="contact-directory-note">
-                #B-506, The Platina Building, Jayabheri Enclave, Beside Radisson Hotel, Hyderabad – 500032
+                Guided villa walkthroughs across Kardanur, Mokila &amp; Shankarpally communities.
               </p>
-              <p className="contact-directory-office-title">Site Office (Mokila)</p>
               <a
                 href="https://www.google.com/maps?q=17.4264796,78.1912362"
                 target="_blank"
@@ -699,6 +698,71 @@ export function ContactFormSection() {
               </a>
             </div>
           </div>
+        </div>
+
+        {/* ── 4. Dedicated Office Locations (Corporate + Sales & Marketing) ── */}
+        <div
+          className="contact-offices contact-reveal"
+          style={{ '--reveal-delay': '180ms' } as React.CSSProperties}
+          aria-label="Office Locations"
+        >
+          {/* shortcut: Corporate Office address placeholder until client coordinator confirms updated address */}
+          <article className="contact-office-card">
+            <div className="contact-office-head">
+              <div className="contact-directory-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 21h18" />
+                  <path d="M5 21V7l7-4 7 4v14" />
+                  <path d="M9 21v-6h6v6" />
+                </svg>
+              </div>
+              <div>
+                <span className="contact-directory-kicker">Headquarters</span>
+                <h3 className="contact-office-title">Corporate Office</h3>
+              </div>
+            </div>
+            <p className="contact-office-address">
+              #B-506, The Platina Building, Jayabheri Enclave, Beside Radisson Hotel, Gachibowli, Hyderabad – 500032
+            </p>
+            <p className="contact-office-status">
+              Updated corporate address confirmation pending — please call ahead for executive meetings.
+            </p>
+            <a href="tel:+919133637111" className="contact-directory-action">
+              <span>Schedule an Appointment</span>
+              <ArrowIcon />
+            </a>
+          </article>
+
+          {/* shortcut: Sales & Marketing Office address placeholder until client coordinator provides exact address */}
+          <article className="contact-office-card">
+            <div className="contact-office-head">
+              <div className="contact-directory-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
+                  <circle cx="12" cy="11" r="2.2" />
+                </svg>
+              </div>
+              <div>
+                <span className="contact-directory-kicker">Advisory &amp; Experience Center</span>
+                <h3 className="contact-office-title">Sales &amp; Marketing Office</h3>
+              </div>
+            </div>
+            <p className="contact-office-address">
+              Address updating shortly — Site Experience Desk available at 6-109, Mokila Village, Shankarpally Mandal, Hyderabad – 501203.
+            </p>
+            <p className="contact-office-status">
+              Dedicated sales &amp; marketing office address will be published here shortly.
+            </p>
+            <a
+              href="https://www.google.com/maps?q=17.4264796,78.1912362"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-directory-action"
+            >
+              <span>Get Directions to Site Desk</span>
+              <ArrowIcon />
+            </a>
+          </article>
         </div>
       </div>
     </section>

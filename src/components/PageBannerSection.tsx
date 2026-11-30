@@ -18,7 +18,7 @@ const DEFAULT_SUBTITLES: Record<string, string> = {
   Blogs: 'Insights, Real Estate Trends & West Hyderabad Market Analysis.',
   'Contact Us': 'Visit our Experience Lounge or connect directly with our leadership team.',
   'Become a Partner':
-    'Direct collaboration with Pranitha Group for landowners and stalled project owners—covering approvals, construction, sales, and final delivery.',
+    'Direct collaboration with Praneeta Group for landowners and stalled project owners—covering approvals, construction, sales, and final delivery.',
   Disclaimer: 'Important legal disclosures, project representation terms, and TG-RERA compliance notices.',
   'Privacy Policy': 'How V Praneeta Developers Pvt. Ltd. collects, safeguards, and uses your inquiry information.',
 };

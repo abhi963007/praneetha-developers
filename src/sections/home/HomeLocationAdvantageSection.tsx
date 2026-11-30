@@ -3,7 +3,7 @@ import './home-location.css';
 
 interface CommuteItem {
   destination: string;
-  distance: string;
+  distance?: string;
   commute: string;
   route: string;
   icon: ReactNode;
@@ -64,14 +64,13 @@ const IT_CORRIDOR_COMMUTES: CommuteItem[] = [
     ),
   },
   {
-    destination: 'Kondapur',
-    distance: '22 – 25 km',
-    commute: '35 Mins',
-    route: 'via Kollur – Gopanpally',
+    destination: 'ORR',
+    commute: '5 Mins',
+    route: 'Outer Ring Road Access',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
-        <circle cx="12" cy="11" r="2.2" />
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3v18M3 12h18" />
       </svg>
     ),
   },
@@ -106,7 +105,7 @@ export function HomeLocationAdvantageSection() {
             <p className="section-subtitle">Location Advantage</p>
           </div>
           <h2 id="home-location-heading" className="section-title">
-            Kardanur, Kollur &amp; Mokila Growth Belt
+            Kokapet – Kollur – Kardanur – Lakshmi Homes
           </h2>
           <p className="home-loc-lead">
             Anchored in Kardanur with effortless access to Kollur and Mokila—connecting low-density villa living with West Hyderabad’s prime financial and technology hubs.
@@ -123,7 +122,7 @@ export function HomeLocationAdvantageSection() {
                   </span>
                   <h3 className="home-loc-dest">{hub.destination}</h3>
                 </div>
-                <span className="home-loc-distance">{hub.distance}</span>
+                {hub.distance && <span className="home-loc-distance">{hub.distance}</span>}
               </div>
 
               <div className="home-loc-card-bottom">

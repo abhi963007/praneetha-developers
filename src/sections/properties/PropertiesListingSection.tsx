@@ -56,14 +56,14 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     rooms: 'G+2 Luxury Villas',
     sqft: '40 ft Spinal · 30 ft Avenues',
     location: 'Kardanur, West Hyderabad',
-    name: "Pranitha's Lakshmi Nivas",
-    price: 'New Launch · Kardanur',
-    sublabel: 'Near Kollur & Mokila · Clubhouse',
+    name: "Praneeta's Lakshmi Homes",
+    price: 'Kardanur',
+    sublabel: 'New Launch · Clubhouse',
     scale: 'Master-Planned G+2 Gated Villa Community',
     handover: 'Ongoing (New Launch)',
     rera: 'HMDA & TG-RERA Compliant',
     overview:
-      "Pranitha's Lakshmi Nivas is our flagship newly launched G+2 luxury gated villa community in Kardanur, strategically positioned along the Kardanur–Kollur–Mokila growth belt of West Hyderabad. Designed around a 40 ft spinal master road, 30 ft internal residential avenues, landscaped green corridors, underground utilities, and a grand residents clubhouse, it brings low-density villa living minutes from ORR Exit 2, Kokapet Neopolis, and the Financial District.",
+      "Praneeta's Lakshmi Homes is our flagship newly launched G+2 luxury gated villa community in Kardanur, strategically positioned along the Kardanur–Kollur–Mokila growth belt of West Hyderabad. Designed around a 40 ft spinal master road, 30 ft internal residential avenues, landscaped green corridors, underground utilities, and a grand residents clubhouse, it brings low-density villa living minutes from ORR Exit 2, Kokapet Neopolis, and the Financial District.",
     highlights: [
       'New Launch · Kardanur',
       'G+2 Luxury Villas',
@@ -85,7 +85,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     sqft: '3,300 sqft',
     location: 'Mokila, West Hyderabad',
     name: 'Praneeta Amity Villas',
-    price: 'May 2027 Handover',
+    price: 'Mokila',
     sublabel: '6.5 Acres · 200 Sq.Yds',
     scale: '6.5 Acres · 76 Triplex Villas',
     handover: 'May 2027 (Under-Construction)',
@@ -111,7 +111,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     sqft: '4,254–4,615 sqft',
     location: 'Mokila, West Hyderabad',
     name: 'Praneeta The Patio Villas',
-    price: 'Dec 2027 Handover',
+    price: 'Mokila',
     sublabel: '20.2 Acres (Ph-I: 9.2 Ac) · Clubhouse',
     scale: '20.2 Acres (Phase-I: 9.2 Acres) · 175 Courtyard Villas',
     handover: 'December 2027 (Under-Construction)',
@@ -139,7 +139,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     sqft: '3,277–4,051 sqft',
     location: 'Mokila, West Hyderabad',
     name: 'Praneeta The Santorini Villas',
-    price: 'Dec 2027 Handover',
+    price: 'Mokila',
     sublabel: '23 Acres · Home Theatre',
     scale: '23 Acres · 231 Villas',
     handover: 'December 2027 (Under-Construction)',
@@ -164,7 +164,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     sqft: '1,900 / 2,250 / 2,750 sqft',
     location: 'Kondakal, Near Mokila, Hyderabad',
     name: 'Praneeta Meridian',
-    price: 'Dec 2028 Handover',
+    price: 'Mokila',
     sublabel: '11 Floors · 243 Parks',
     scale: '0.98 Acre · 1 Tower · 11 Floors · 88 Units',
     handover: 'December 2028 (Under-Construction)',
@@ -192,7 +192,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     sqft: '2,290–2,323 sqft',
     location: 'West Hyderabad',
     name: 'Praneeta Singapur Town — Phase II',
-    price: 'Dec 2027 Handover',
+    price: 'Shankarpally Town',
     sublabel: '2.25 Acres · 150 Sq.Yds',
     scale: '2 Acres 10 Guntas · 35 Luxury Villas',
     handover: 'December 2027 (Ongoing)',
@@ -203,97 +203,12 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     slides: [
       { src: '/images/projects/pst2/street-view.png', srcSet: '/images/projects/pst2/street-view.png 1200w' },
       { src: '/images/projects/pst2/villa-09.png', srcSet: '/images/projects/pst2/villa-09.png 1200w' },
-      { src: '/images/projects/pst2/amenity-gym.png', srcSet: '/images/projects/pst2/amenity-gym.png 1200w' },
       { src: '/images/projects/pst2/amenity-banquet.png', srcSet: '/images/projects/pst2/amenity-banquet.png 1200w' },
     ],
     floorPlans: [
       { label: 'Approved Site Layout (35 Plots)', src: '/images/projects/pst2/master-layout.png' },
       { label: 'East Facing — 2,290 Sq.ft (G+2)', src: '/images/projects/pst2/floor-plan-east.png' },
       { label: 'West Facing — 2,323 Sq.ft (G+2)', src: '/images/projects/pst2/floor-plan-west.png' },
-    ],
-  },
-  {
-    slug: 'upcoming-mall-multiplex-mokila',
-    categorySlug: 'upcoming',
-    badge: 'Upcoming · Mokila',
-    rooms: 'Retail · Multiplex',
-    sqft: 'Landmark Commercial Hub',
-    location: 'Mokila, West Hyderabad',
-    name: 'Upcoming Mall & Multiplex in Mokila',
-    price: 'Upcoming Development',
-    sublabel: 'Retail · Dining · Multiplex',
-    scale: 'Integrated Retail, Entertainment & Multiplex Destination',
-    handover: 'Upcoming (Planning Stage)',
-    rera: 'HMDA Planning Under Process',
-    overview:
-      'Set to become Mokila’s premier lifestyle and entertainment landmark, our upcoming Mall & Multiplex brings curated retail stores, family dining, and multi-screen cinema experiences right to the heart of West Hyderabad’s booming villa belt.',
-    highlights: ['Multi-Screen Multiplex', 'Curated Retail & Dining', 'Prime Mokila Frontage', 'Ample Multi-Level Parking', 'Serving Mokila, Kardanur & Kollur'],
-    slides: [
-      { src: '/images/hero-properties.png', srcSet: '/images/hero-properties.png 1200w' },
-      { src: '/images/projects/meridian/exterior-render.jpeg', srcSet: '/images/projects/meridian/exterior-render.jpeg 1200w' },
-    ],
-  },
-  {
-    slug: 'villa-project-kodikal-sheriguda',
-    categorySlug: 'upcoming',
-    badge: 'Upcoming · Villas',
-    rooms: 'Luxury Gated Villas',
-    sqft: 'Master-Planned Enclave',
-    location: 'Kodikal / Sheriguda, West Hyderabad',
-    name: 'Villa Project in Kodikal / Sheriguda',
-    price: 'Upcoming Launch',
-    sublabel: 'Low-Density Gated Villas',
-    scale: 'Upcoming Luxury Gated Villa Community',
-    handover: 'Upcoming (Pre-Launch)',
-    rera: 'Approvals Under Process',
-    overview:
-      'An upcoming low-density gated villa community planned in the Kodikal / Sheriguda belt of West Hyderabad—designed with wide tree-lined avenues, Vaastu-compliant independent villas, landscaped parks, and a full-scale residents clubhouse.',
-    highlights: ['Independent Gated Villas', 'Vaastu-Compliant Layouts', 'Clubhouse & Landscaped Parks', 'Wide Internal Avenues', 'High-Growth West Hyderabad Belt'],
-    slides: [
-      { src: '/images/portfolio-villas-ongoing.jpg', srcSet: '/images/portfolio-villas-ongoing.jpg 1200w' },
-      { src: '/images/how-we-work-villa.jpg', srcSet: '/images/how-we-work-villa.jpg 1200w' },
-    ],
-  },
-  {
-    slug: 'upcoming-high-rise-apartment-mokila',
-    categorySlug: 'upcoming',
-    badge: 'Upcoming · High-Rise',
-    rooms: 'Luxury Apartments',
-    sqft: 'High-Rise Residences',
-    location: 'Mokila, West Hyderabad',
-    name: 'Upcoming High-Rise Apartment in Mokila',
-    price: 'Upcoming Launch',
-    sublabel: 'Modern Clubhouse · Sky Views',
-    scale: 'Contemporary High-Rise Residential Community',
-    handover: 'Upcoming (Pre-Launch)',
-    rera: 'Approvals Under Process',
-    overview:
-      'A contemporary high-rise residential apartment community coming up in Mokila, engineered for abundant natural light, cross-ventilation, spacious balconies, podium greens, and seamless connectivity to Kollur ORR Exit 2, Neopolis, and the Financial District.',
-    highlights: ['Contemporary High-Rise Living', 'Resort-Style Clubhouse', 'Podium Landscaping', '10–15 Min to ORR Exit 2', 'Prime Mokila Location'],
-    slides: [
-      { src: '/images/portfolio-apartments.jpg', srcSet: '/images/portfolio-apartments.jpg 1200w' },
-      { src: '/images/projects/meridian/living-room.jpeg', srcSet: '/images/projects/meridian/living-room.jpeg 1200w' },
-    ],
-  },
-  {
-    slug: 'residential-plots',
-    categorySlug: 'upcoming',
-    badge: 'Upcoming · Plots',
-    rooms: 'HMDA Villa Plots',
-    sqft: 'Clear-Title Plotted Enclave',
-    location: 'Kardanur · Kollur · Mokila Belt',
-    name: 'Residential Plots',
-    price: 'Upcoming Launch',
-    sublabel: 'Wide Roads · Underground Utilities',
-    scale: 'HMDA-Planned Residential Plotted Communities',
-    handover: 'Upcoming (Pre-Launch)',
-    rera: 'HMDA Layout Planning',
-    overview:
-      'Upcoming HMDA-planned residential plotted communities positioned across the Kardanur, Kollur, and Mokila growth corridor—featuring clear titles, blacktop avenues, underground utilities, avenue plantation, and gated security for custom villa construction or long-term land investment.',
-    highlights: ['HMDA-Planned Layouts', '100% Clear Titles', 'Wide Internal Roads', 'Underground Utilities & Parks', 'Kardanur · Kollur · Mokila Belt'],
-    slides: [
-      { src: '/images/portfolio-plots.jpg', srcSet: '/images/portfolio-plots.jpg 1200w' },
-      { src: '/images/hero-properties.png', srcSet: '/images/hero-properties.png 1200w' },
     ],
   },
   {
@@ -324,6 +239,78 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       { src: '/images/projects/pst1/villa-overview.webp', srcSet: '/images/projects/pst1/villa-overview.webp 1200w' },
       { src: '/images/projects/pst1/gallery-1.webp', srcSet: '/images/projects/pst1/gallery-1.webp 1200w' },
     ],
+  },
+  {
+    slug: 'upcoming-mall-multiplex-mokila',
+    categorySlug: 'upcoming',
+    badge: 'Upcoming · Mokila',
+    rooms: 'Retail · Multiplex',
+    sqft: 'Landmark Commercial Hub',
+    location: 'Mokila, West Hyderabad',
+    name: 'Mall & Multiplex – Mokila',
+    price: 'Upcoming Development',
+    sublabel: 'Retail · Dining · Multiplex',
+    scale: 'Integrated Retail, Entertainment & Multiplex Destination',
+    handover: 'Upcoming (Planning Stage)',
+    rera: 'HMDA Planning Under Process',
+    overview:
+      'Set to become Mokila’s premier lifestyle and entertainment landmark, our upcoming Mall & Multiplex brings curated retail stores, family dining, and multi-screen cinema experiences right to the heart of West Hyderabad’s booming villa belt.',
+    highlights: ['Multi-Screen Multiplex', 'Curated Retail & Dining', 'Prime Mokila Frontage', 'Ample Multi-Level Parking', 'Serving Mokila, Kardanur & Kollur'],
+    slides: [],
+  },
+  {
+    slug: 'upcoming-high-rise-apartment-mokila',
+    categorySlug: 'upcoming',
+    badge: 'Upcoming · High-Rise',
+    rooms: 'Luxury Apartments',
+    sqft: 'High-Rise Residences',
+    location: 'Mokila, West Hyderabad',
+    name: 'High-Rise Apartments – Mokila',
+    price: 'Upcoming Launch',
+    sublabel: 'Modern Clubhouse · Sky Views',
+    scale: 'Contemporary High-Rise Residential Community',
+    handover: 'Upcoming (Pre-Launch)',
+    rera: 'Approvals Under Process',
+    overview:
+      'A contemporary high-rise residential apartment community coming up in Mokila, engineered for abundant natural light, cross-ventilation, spacious balconies, podium greens, and seamless connectivity to Kollur ORR Exit 2, Neopolis, and the Financial District.',
+    highlights: ['Contemporary High-Rise Living', 'Resort-Style Clubhouse', 'Podium Landscaping', '10–15 Min to ORR Exit 2', 'Prime Mokila Location'],
+    slides: [],
+  },
+  {
+    slug: 'villa-project-kodikal-sheriguda',
+    categorySlug: 'upcoming',
+    badge: 'Upcoming · Villas',
+    rooms: 'Luxury Gated Villas',
+    sqft: 'Master-Planned Enclave',
+    location: 'Kodikal, West Hyderabad',
+    name: 'Affordable Villa Project – Kodikal',
+    price: 'Upcoming Launch',
+    sublabel: 'Low-Density Gated Villas',
+    scale: 'Upcoming Luxury Gated Villa Community',
+    handover: 'Upcoming (Pre-Launch)',
+    rera: 'Approvals Under Process',
+    overview:
+      'An upcoming low-density gated villa community planned in the Kodikal belt of West Hyderabad—designed with wide tree-lined avenues, Vaastu-compliant independent villas, landscaped parks, and a full-scale residents clubhouse.',
+    highlights: ['Independent Gated Villas', 'Vaastu-Compliant Layouts', 'Clubhouse & Landscaped Parks', 'Wide Internal Avenues', 'High-Growth West Hyderabad Belt'],
+    slides: [],
+  },
+  {
+    slug: 'residential-plots',
+    categorySlug: 'upcoming',
+    badge: 'Upcoming · Plots',
+    rooms: 'HMDA Villa Plots',
+    sqft: 'Clear-Title Plotted Enclave',
+    location: 'Prime Location',
+    name: 'Residential Plots in Prime Location',
+    price: 'Upcoming Launch',
+    sublabel: 'Wide Roads · Underground Utilities',
+    scale: 'HMDA-Planned Residential Plotted Communities',
+    handover: 'Upcoming (Pre-Launch)',
+    rera: 'HMDA Layout Planning',
+    overview:
+      'Upcoming HMDA-planned residential plotted communities positioned in a prime growth corridor—featuring clear titles, blacktop avenues, underground utilities, avenue plantation, and gated security for custom villa construction or long-term land investment.',
+    highlights: ['HMDA-Planned Layouts', '100% Clear Titles', 'Wide Internal Roads', 'Underground Utilities & Parks', 'Prime Location'],
+    slides: [],
   },
 ];
 
@@ -396,109 +383,185 @@ export function PropertyCard({
     setSlideIdx((prev) => (prev + 1) % totalSlides);
   };
 
+  const isTextOnly = totalSlides === 0;
+  const isOngoing = property.categorySlug === 'ongoing';
+
   return (
     <div role="listitem" className="w-dyn-item">
-      <div className="property-box">
-        <div className="property-image-box">
-          <div className={`property-badge${property.isNewLaunch ? ' property-badge--new-launch' : ''}`}>
-            {property.badge}
-          </div>
-          <div className="prop-card-slider">
-            <div
-              className="prop-card-slider__track"
-              style={{ transform: `translate3d(-${safeIdx * 100}%, 0, 0)` }}
-            >
-              {property.slides.map((slide, idx) => (
-                <div key={slide.src + idx} className="prop-card-slider__slide">
+      <div className={`property-box${isTextOnly ? ' property-box--text-only' : ''}`}>
+        {isTextOnly ? (
+          <div className="property-text-card">
+            <div className="property-text-card__header">
+              <div className="property-badge property-badge--inline">{property.badge}</div>
+              <Link to={detailPath} className="property-name-link w-inline-block">
+                {variant === 'home' ? (
+                  <h3 className="property-name">{property.name}</h3>
+                ) : (
+                  <h2 className="property-name">{property.name}</h2>
+                )}
+              </Link>
+              <div className="property-location-row">
+                <img
+                  loading="lazy"
+                  src="/images/6ad5f0689b764b5bab687967_maps-and-flags.png"
+                  alt=""
+                  className="property-icon property-icon--loc"
+                />
+                <p className="property-loc">{property.location}</p>
+              </div>
+            </div>
+
+            <div className="property-text-card__body">
+              <div className="property-text-card__tags">
+                <span className="property-text-card__tag">
                   <img
                     loading="lazy"
-                    src={slide.src}
-                    alt={`${property.name} — view ${idx + 1}`}
-                    sizes={sizes}
-                    srcSet={slide.srcSet}
-                    className="property-gallery-image"
+                    src="/images/6849015224030513cdc67ac9_Property%20Icon-3.svg"
+                    alt=""
+                    className="property-icon"
                   />
+                  <span>{property.rooms}</span>
+                </span>
+                <span className="property-text-card__tag">
+                  <img
+                    loading="lazy"
+                    src="/images/6849015224030513cdc67ac5_Property%20Icon-1.svg"
+                    alt=""
+                    className="property-icon"
+                  />
+                  <span>{property.sqft}</span>
+                </span>
+              </div>
+
+              <ul className="property-text-card__highlights">
+                {property.highlights.slice(0, 3).map((item) => (
+                  <li key={item}>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="property-price-box property-text-card__footer">
+                <p className="property-price">{property.price}</p>
+                <p className="property-price-info">{property.sublabel}</p>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="property-image-box">
+              <div className={`property-badge${property.isNewLaunch ? ' property-badge--new-launch' : ''}`}>
+                {property.badge}
+              </div>
+              <div className="prop-card-slider">
+                <div
+                  className="prop-card-slider__track"
+                  style={{ transform: `translate3d(-${safeIdx * 100}%, 0, 0)` }}
+                >
+                  {property.slides.map((slide, idx) => (
+                    <div key={slide.src + idx} className="prop-card-slider__slide">
+                      <img
+                        loading="lazy"
+                        src={slide.src}
+                        alt={`${property.name} — view ${idx + 1}`}
+                        sizes={sizes}
+                        srcSet={slide.srcSet}
+                        className="property-gallery-image"
+                      />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-            {totalSlides > 1 && (
-              <>
-                <button
-                  type="button"
-                  aria-label={`Previous image of ${property.name}`}
-                  className="property-arrow left prop-card-slider__arrow prop-card-slider__arrow--left"
-                  onClick={showPrevSlide}
-                >
-                  <span className="property-arrow-icon" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M16 8L2 8" stroke="currentColor" strokeWidth="2" />
-                      <path d="M9 15L2 8L9 1" stroke="currentColor" strokeWidth="2" />
-                    </svg>
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  aria-label={`Next image of ${property.name}`}
-                  className="property-arrow right prop-card-slider__arrow prop-card-slider__arrow--right"
-                  onClick={showNextSlide}
-                >
-                  <span className="property-arrow-icon" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M0 8H14" stroke="currentColor" strokeWidth="2" />
-                      <path d="M7 1L14 8L7 15" stroke="currentColor" strokeWidth="2" />
-                    </svg>
-                  </span>
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-        <div className="property-content">
-          <div className="property-room-wrap">
-            <div className="property-specs-row">
-              <div className="property-spec-item property-spec-item--rooms">
-                <img
-                  loading="lazy"
-                  src="/images/6849015224030513cdc67ac9_Property%20Icon-3.svg"
-                  alt=""
-                  className="property-icon"
-                />
-                <p className="property-room-count">{property.rooms}</p>
-              </div>
-              <div className="property-spec-item property-spec-item--sqft">
-                <img
-                  loading="lazy"
-                  src="/images/6849015224030513cdc67ac5_Property%20Icon-1.svg"
-                  alt=""
-                  className="property-icon"
-                />
-                <p className="property-room-count">{property.sqft}</p>
+                {totalSlides > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label={`Previous image of ${property.name}`}
+                      className="property-arrow left prop-card-slider__arrow prop-card-slider__arrow--left"
+                      onClick={showPrevSlide}
+                    >
+                      <span className="property-arrow-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M16 8L2 8" stroke="currentColor" strokeWidth="2" />
+                          <path d="M9 15L2 8L9 1" stroke="currentColor" strokeWidth="2" />
+                        </svg>
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Next image of ${property.name}`}
+                      className="property-arrow right prop-card-slider__arrow prop-card-slider__arrow--right"
+                      onClick={showNextSlide}
+                    >
+                      <span className="property-arrow-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M0 8H14" stroke="currentColor" strokeWidth="2" />
+                          <path d="M7 1L14 8L7 15" stroke="currentColor" strokeWidth="2" />
+                        </svg>
+                      </span>
+                    </button>
+                  </>
+                )}
               </div>
             </div>
-            <div className="property-location-row">
-              <img
-                loading="lazy"
-                src="/images/6ad5f0689b764b5bab687967_maps-and-flags.png"
-                alt=""
-                className="property-icon property-icon--loc"
-              />
-              <p className="property-loc">{property.location}</p>
+            <div className="property-content">
+              <div className="property-card-head">
+                <Link to={detailPath} className="property-name-link w-inline-block">
+                  {variant === 'home' ? (
+                    <h3 className="property-name">{property.name}</h3>
+                  ) : (
+                    <h2 className="property-name">{property.name}</h2>
+                  )}
+                </Link>
+                <div className="property-location-row">
+                  <img
+                    loading="lazy"
+                    src="/images/6ad5f0689b764b5bab687967_maps-and-flags.png"
+                    alt=""
+                    className="property-icon property-icon--loc"
+                  />
+                  <p className="property-loc">{property.location}</p>
+                </div>
+              </div>
+
+              <div className="property-text-card__tags property-card-tags">
+                <span className="property-text-card__tag">
+                  <img
+                    loading="lazy"
+                    src="/images/6849015224030513cdc67ac9_Property%20Icon-3.svg"
+                    alt=""
+                    className="property-icon"
+                  />
+                  <span>{property.rooms}</span>
+                </span>
+                <span className="property-text-card__tag">
+                  <img
+                    loading="lazy"
+                    src="/images/6849015224030513cdc67ac5_Property%20Icon-1.svg"
+                    alt=""
+                    className="property-icon"
+                  />
+                  <span>{property.sqft}</span>
+                </span>
+              </div>
+
+              <div className="property-price-box property-card-footer">
+                <p className={`property-price${isOngoing ? ' property-price--location' : ''}`}>
+                  {property.price}
+                </p>
+                <p className="property-price-info">{property.sublabel}</p>
+              </div>
             </div>
-          </div>
-          <div className="property-name-box">
-            <Link to={detailPath} className="property-name-link w-inline-block">
-              {variant === 'home' ? (
-                <h3 className="property-name">{property.name}</h3>
-              ) : (
-                <h2 className="property-name">{property.name}</h2>
-              )}
-            </Link>
-            <div className="property-price-box">
-              <p className="property-price">{property.price}</p>
-              <p className="property-price-info">{`/\u00a0\u00a0${property.sublabel}`}</p>
-            </div>
-          </div>
-        </div>
+          </>
+        )}
         <Link to={detailPath} className="primary-button card w-inline-block">
           <div className="primary-button-flex property">
             <div className="primary-button-text-wrap">
@@ -511,7 +574,7 @@ export function PropertyCard({
                   loading="lazy"
                   src="/images/69e723100025a4ae58731b6a_0.svg"
                   alt=""
-                  className="primary-button-arrow"
+                  className="primary-button-arrow dark"
                 />
                 <img
                   loading="lazy"
@@ -650,40 +713,42 @@ export function PropertiesListingSection() {
               <span className="prop-detail__status">{selectedProperty.handover}</span>
             </div>
 
-            <div className="prop-detail__hero-grid">
-              <div className="prop-detail__gallery-wrap">
-                <button
-                  type="button"
-                  className="prop-detail__main-stage"
-                  onClick={() => setLightbox({ items: detailGalleryItems, index: safeSlideIdx })}
-                  aria-label={`Zoom ${selectedProperty.name} image`}
-                >
-                  <img
-                    src={selectedProperty.slides[safeSlideIdx].src}
-                    alt={`${selectedProperty.name} view ${safeSlideIdx + 1}`}
-                    className="prop-detail__main-img"
-                  />
-                  <span className="prop-detail__zoom-pill">Click to Zoom</span>
-                </button>
-                <div className="prop-detail__thumbs">
-                  {selectedProperty.slides.map((s, i) => (
-                    <button
-                      key={s.src}
-                      type="button"
-                      onClick={() => setActiveSlideIdx(i)}
-                      className={`prop-detail__thumb${i === safeSlideIdx ? ' is-active' : ''}`}
-                      aria-label={`Show image ${i + 1}`}
-                    >
-                      <img
-                        src={s.src}
-                        alt={`${selectedProperty.name} thumbnail ${i + 1}`}
-                        className="prop-detail__thumb-img"
-                        loading="lazy"
-                      />
-                    </button>
-                  ))}
+            <div className={`prop-detail__hero-grid${selectedProperty.slides.length === 0 ? ' prop-detail__hero-grid--no-media' : ''}`}>
+              {selectedProperty.slides.length > 0 && (
+                <div className="prop-detail__gallery-wrap">
+                  <button
+                    type="button"
+                    className="prop-detail__main-stage"
+                    onClick={() => setLightbox({ items: detailGalleryItems, index: safeSlideIdx })}
+                    aria-label={`Zoom ${selectedProperty.name} image`}
+                  >
+                    <img
+                      src={selectedProperty.slides[safeSlideIdx].src}
+                      alt={`${selectedProperty.name} view ${safeSlideIdx + 1}`}
+                      className="prop-detail__main-img"
+                    />
+                    <span className="prop-detail__zoom-pill">Click to Zoom</span>
+                  </button>
+                  <div className="prop-detail__thumbs">
+                    {selectedProperty.slides.map((s, i) => (
+                      <button
+                        key={s.src}
+                        type="button"
+                        onClick={() => setActiveSlideIdx(i)}
+                        className={`prop-detail__thumb${i === safeSlideIdx ? ' is-active' : ''}`}
+                        aria-label={`Show image ${i + 1}`}
+                      >
+                        <img
+                          src={s.src}
+                          alt={`${selectedProperty.name} thumbnail ${i + 1}`}
+                          className="prop-detail__thumb-img"
+                          loading="lazy"
+                        />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="prop-detail__info">
                 <p className="prop-detail__loc">Project Overview &amp; Specifications</p>
@@ -952,13 +1017,38 @@ export function PropertiesListingSection() {
               })()}
             </div>
             {visibleProperties.length > 0 ? (
-              <div className="w-dyn-list">
-                <div role="list" className="property-grid w-dyn-items">
-                  {visibleProperties.map((property) => (
-                    <PropertyCard key={property.slug} property={property} variant="properties" />
-                  ))}
+              isAll ? (
+                (() => {
+                  const mediaProperties = visibleProperties.filter((p) => p.slides.length > 0);
+                  const upcomingTextProperties = visibleProperties.filter((p) => p.slides.length === 0);
+                  return (
+                    <div className="w-dyn-list">
+                      {mediaProperties.length > 0 && (
+                        <div role="list" className="property-grid w-dyn-items">
+                          {mediaProperties.map((property) => (
+                            <PropertyCard key={property.slug} property={property} variant="properties" />
+                          ))}
+                        </div>
+                      )}
+                      {upcomingTextProperties.length > 0 && (
+                        <div role="list" className="property-grid property-grid--upcoming-row w-dyn-items">
+                          {upcomingTextProperties.map((property) => (
+                            <PropertyCard key={property.slug} property={property} variant="properties" />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()
+              ) : (
+                <div className="w-dyn-list">
+                  <div role="list" className="property-grid w-dyn-items">
+                    {visibleProperties.map((property) => (
+                      <PropertyCard key={property.slug} property={property} variant="properties" />
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )
             ) : (
               (() => {
                 const comingSoon = COMING_SOON_CATEGORIES[activeCategory] ?? {
