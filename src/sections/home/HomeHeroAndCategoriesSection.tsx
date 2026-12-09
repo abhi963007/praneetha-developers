@@ -10,23 +10,15 @@ const HERO_SLIDES = [
 
 const PRIMARY_CATEGORIES = [
   {
-    to: '/category/ongoing',
-    title: 'Ongoing',
-    subtitle: "Lakshmi Homes · Amity · The Patio · Santorini · Meridian",
-    tag: 'New Launch · Villas & Apartments',
+    to: '/property/lakshmi-nivas-kardanur',
+    title: 'New Launch',
+    subtitle: "Praneeta's Lakshmi Homes",
+    tag: 'New Launch · Villas',
     image: '/images/portfolio-villas-ongoing.jpg',
     links: [
       { label: 'Lakshmi Homes', to: '/property/lakshmi-nivas-kardanur' },
       { label: 'View All Ongoing', to: '/category/ongoing' },
     ],
-  },
-  {
-    to: '/category/upcoming',
-    title: 'Upcoming',
-    subtitle: 'Mall & Multiplex · Kodikal Villas · High-Rise · Plots',
-    tag: 'Upcoming Portfolio',
-    image: '/images/portfolio-apartments.jpg',
-    links: [{ label: 'Explore Upcoming', to: '/category/upcoming' }],
   },
   {
     to: '/category/completed',
@@ -35,6 +27,22 @@ const PRIMARY_CATEGORIES = [
     tag: 'Delivered',
     image: '/images/projects/pst1/showcase-card.png',
     links: [{ label: 'Singapore Town Phase I', to: '/property/singapur-town-phase-1' }],
+  },
+  {
+    to: '/category/ongoing',
+    title: 'Ongoing',
+    subtitle: 'Amity · The Patio · Santorini · Meridian',
+    tag: 'Ongoing Portfolio',
+    image: '/images/projects/amity/showcase-card.webp',
+    links: [{ label: 'Explore Ongoing', to: '/category/ongoing' }],
+  },
+  {
+    to: '/category/upcoming',
+    title: 'Upcoming',
+    subtitle: 'Mall & Multiplex · Kodikal Villas · High-Rise · Sheriguda Villas',
+    tag: 'Upcoming Portfolio',
+    image: '/images/portfolio-apartments.jpg',
+    links: [{ label: 'Explore Upcoming', to: '/category/upcoming' }],
   },
 ];
 
@@ -140,7 +148,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
           >
             <div className="hero-luxury-eyebrow">
               <span className="hero-luxury-rule hero-luxury-rule--left" aria-hidden="true" />
-              <span>NEW LAUNCH · KARDANUR</span>
+              <span>NEW LAUNCH</span>
               <span className="hero-luxury-rule hero-luxury-rule--right" aria-hidden="true" />
             </div>
             <p className="hero-luxury-headline">Praneeta&apos;s Lakshmi Homes</p>
@@ -167,17 +175,13 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
               </svg>
               <span className="hero-luxury-div-line hero-luxury-div-line--right" />
             </div>
-            <p className="hero-luxury-subtitle">
-              A premium gated villa lifestyle in Kardanur,
-              <br />
-              crafted for the extraordinary.
-            </p>
+            <p className="hero-luxury-subtitle">Kokapet - Kollur - Velimela - Kardanur</p>
           </Link>
           <div className="hero-end-card">
             <div className="hero-end-info">
               <div className="hero-end-eyebrow">
                 <span className="hero-end-dot" aria-hidden="true" />
-                <span>New Launch · Kardanur</span>
+                <span>New Launch</span>
               </div>
               <h1 className="hero-end-title">
                 <Link to="/property/lakshmi-nivas-kardanur" className="hero-end-title-link">
@@ -185,7 +189,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
                 </Link>
               </h1>
               <p className="hero-end-desc">
-                Kardanur – Isnapur – 100 Feet Radial Road
+                Kardanur - Isnapur, Radial Road
               </p>
             </div>
             <div className="hero-end-actions">

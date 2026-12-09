@@ -18,7 +18,7 @@ const CATEGORY_BANNER_META: Record<string, { title: string; subtitle: string }> 
   upcoming: {
     title: 'Upcoming Projects',
     subtitle:
-      'Next-generation commercial, gated villa, high-rise apartment, and plotted developments across Mokila & West Hyderabad.',
+      'Next-generation commercial, gated villa, and high-rise apartment developments across Mokila & West Hyderabad.',
   },
   completed: {
     title: 'Completed Projects',
@@ -37,12 +37,12 @@ const CATEGORY_BANNER_META: Record<string, { title: string; subtitle: string }> 
   'villas-upcoming': {
     title: 'Upcoming Projects',
     subtitle:
-      'Next-generation commercial, gated villa, high-rise apartment, and plotted developments across Mokila & West Hyderabad.',
+      'Next-generation commercial, gated villa, and high-rise apartment developments across Mokila & West Hyderabad.',
   },
   'plots-coming-soon': {
     title: 'Upcoming Projects',
     subtitle:
-      'Next-generation commercial, gated villa, high-rise apartment, and plotted developments across Mokila & West Hyderabad.',
+      'Next-generation commercial, gated villa, and high-rise apartment developments across Mokila & West Hyderabad.',
   },
   'villas-completed': {
     title: 'Completed Projects',

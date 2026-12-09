@@ -4,12 +4,6 @@ import './contact-cards.css';
 
 const PROPERTY_INTERESTS = [
   "Praneeta's Lakshmi Homes — Kardanur (New Launch)",
-  'Amity Villas — Mokila (5 BHK)',
-  'The Patio Villas — Mokila (5 BHK)',
-  'The Santorini Villas — Mokila (5 BHK)',
-  'Meridian Apartments — Kondakal (3 BHK)',
-  'Singapur Town Phase-2 (4 BHK)',
-  'Direct Collaboration / Joint Development',
 ] as const;
 
 type FieldErrors = Partial<
@@ -305,8 +299,8 @@ export function ContactFormSection() {
               <div className="contact-aside-item">
                 <span className="contact-aside-kicker">Direct Sales Desk</span>
                 <div className="contact-aside-links">
-                  <a href="tel:+919133637111" className="contact-aside-link">
-                    +91 91336 37111
+                  <a href="tel:+916293222333" className="contact-aside-link">
+                    +91 62932 22333
                   </a>
                   <span style={{ color: 'rgba(255,255,255,0.35)' }} aria-hidden="true">/</span>
                   <a href="tel:+917673929211" className="contact-aside-link">
@@ -322,7 +316,7 @@ export function ContactFormSection() {
                     info@praneeta.dev
                   </a>
                   <a
-                    href="https://wa.me/919133637111"
+                    href="https://wa.me/916293222333"
                     target="_blank"
                     rel="noreferrer"
                     className="contact-aside-wa"
@@ -568,7 +562,7 @@ export function ContactFormSection() {
               style={{ display: status === 'error' ? 'block' : undefined }}
             >
               <div className="text-block">
-                Oops! Something went wrong while submitting the form. Please call +91 91336 37111.
+                Oops! Something went wrong while submitting the form. Please call +91 62932 22333.
               </div>
             </div>
           </div>
@@ -625,14 +619,14 @@ export function ContactFormSection() {
             </div>
             <span className="contact-directory-kicker">Phone &amp; WhatsApp</span>
             <div className="contact-directory-body">
-              <a href="tel:+919133637111" className="contact-directory-primary">
-                +91 91336 37111
+              <a href="tel:+916293222333" className="contact-directory-primary">
+                +91 62932 22333
               </a>
               <a href="tel:+917673929211" className="contact-directory-secondary">
                 +91 76739 29211
               </a>
               <a
-                href="https://wa.me/919133637111"
+                href="https://wa.me/916293222333"
                 target="_blank"
                 rel="noreferrer"
                 className="contact-directory-action"
@@ -706,7 +700,6 @@ export function ContactFormSection() {
           style={{ '--reveal-delay': '180ms' } as React.CSSProperties}
           aria-label="Office Locations"
         >
-          {/* shortcut: Corporate Office address placeholder until client coordinator confirms updated address */}
           <article className="contact-office-card">
             <div className="contact-office-head">
               <div className="contact-directory-icon" aria-hidden="true">
@@ -722,18 +715,14 @@ export function ContactFormSection() {
               </div>
             </div>
             <p className="contact-office-address">
-              #B-506, The Platina Building, Jayabheri Enclave, Beside Radisson Hotel, Gachibowli, Hyderabad – 500032
+              Praneeta Developers Trendz Orbit, beside Preston Prime Mall, Lumbini Avenue, Gachibowli, Hyderabad, Telangana 500032
             </p>
-            <p className="contact-office-status">
-              Updated corporate address confirmation pending — please call ahead for executive meetings.
-            </p>
-            <a href="tel:+919133637111" className="contact-directory-action">
+            <a href="tel:+916293222333" className="contact-directory-action">
               <span>Schedule an Appointment</span>
               <ArrowIcon />
             </a>
           </article>
 
-          {/* shortcut: Sales & Marketing Office address placeholder until client coordinator provides exact address */}
           <article className="contact-office-card">
             <div className="contact-office-head">
               <div className="contact-directory-icon" aria-hidden="true">
@@ -748,18 +737,15 @@ export function ContactFormSection() {
               </div>
             </div>
             <p className="contact-office-address">
-              Address updating shortly — Site Experience Desk available at 6-109, Mokila Village, Shankarpally Mandal, Hyderabad – 501203.
-            </p>
-            <p className="contact-office-status">
-              Dedicated sales &amp; marketing office address will be published here shortly.
+              Praneeta Developers, 3rd Floor, Lumbini Enclave Spaces And More Business Park-7, Vista Hermosa, Plot No 57 &amp; 68, Gachibowli, Hyderabad, Telangana 500032
             </p>
             <a
-              href="https://www.google.com/maps?q=17.4264796,78.1912362"
+              href="https://www.google.com/maps/search/?api=1&query=Lumbini+Enclave+Spaces+And+More+Business+Park+Gachibowli+Hyderabad+500032"
               target="_blank"
               rel="noreferrer"
               className="contact-directory-action"
             >
-              <span>Get Directions to Site Desk</span>
+              <span>Get Directions</span>
               <ArrowIcon />
             </a>
           </article>
