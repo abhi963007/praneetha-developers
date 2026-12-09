@@ -302,10 +302,6 @@ export function ContactFormSection() {
                   <a href="tel:+916293222333" className="contact-aside-link">
                     +91 62932 22333
                   </a>
-                  <span style={{ color: 'rgba(255,255,255,0.35)' }} aria-hidden="true">/</span>
-                  <a href="tel:+917673929211" className="contact-aside-link">
-                    +91 76739 29211
-                  </a>
                 </div>
               </div>
 
@@ -621,9 +617,6 @@ export function ContactFormSection() {
             <div className="contact-directory-body">
               <a href="tel:+916293222333" className="contact-directory-primary">
                 +91 62932 22333
-              </a>
-              <a href="tel:+917673929211" className="contact-directory-secondary">
-                +91 76739 29211
               </a>
               <a
                 href="https://wa.me/916293222333"

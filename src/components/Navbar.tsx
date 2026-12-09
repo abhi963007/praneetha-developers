@@ -532,8 +532,8 @@ export function Navbar() {
               <div className="drawer-contact-top-row">
                 <div className="drawer-contact-brand">
                   <span className="drawer-contact-eyebrow">Praneeta Developers</span>
-                  <a href="tel:+919133637111" className="drawer-contact-phone">
-                    +91 91336 37111
+                  <a href="tel:+916293222333" className="drawer-contact-phone">
+                    +91 62932 22333
                   </a>
                   <a href="mailto:info@praneeta.dev" className="drawer-contact-email">
                     info@praneeta.dev
