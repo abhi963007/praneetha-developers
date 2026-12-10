@@ -37,6 +37,8 @@ export interface PropertyItem {
   mapUrl?: string;
   slides: PropertySlide[];
   floorPlans?: PropertyFloorPlan[];
+  /** Route / location map shown in its own "Location & Connectivity" section. */
+  routeMap?: PropertyFloorPlan;
 }
 
 const LEGACY_CATEGORY_MAP: Record<string, string> = {
@@ -79,13 +81,8 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       { src: '/video/hero-final.jpg', srcSet: '/video/hero-final.jpg 1200w' },
       { src: '/images/projects/lakshmi/villa-night.webp', srcSet: '/images/projects/lakshmi/villa-night.webp 1920w' },
       { src: '/images/projects/lakshmi/villa-day.webp', srcSet: '/images/projects/lakshmi/villa-day.webp 1920w' },
-      {
-        src: '/images/projects/lakshmi/route-map.webp',
-        srcSet: '/images/projects/lakshmi/route-map.webp 1279w',
-        fit: 'contain',
-        label: 'Route Map & Location Plan',
-      },
     ],
+    routeMap: { label: 'Route Map & Location Plan', src: '/images/projects/lakshmi/route-map.webp' },
   },
   {
     slug: 'amity-villas-mokila',
@@ -796,6 +793,34 @@ export function PropertiesListingSection() {
                 </div>
               </div>
             </div>
+
+            {selectedProperty.routeMap && (
+              <section className="prop-detail__location" aria-labelledby="prop-location-title">
+                <div className="prop-detail__plans-header">
+                  <h3 id="prop-location-title" className="prop-detail__plans-title">
+                    Location &amp; Connectivity
+                  </h3>
+                  <span className="prop-detail__plans-hint">Click the map to view full size</span>
+                </div>
+                <button
+                  type="button"
+                  className="prop-detail__location-card"
+                  onClick={() => setLightbox({ items: [selectedProperty.routeMap!], index: 0 })}
+                  aria-label={`Zoom ${selectedProperty.routeMap.label}`}
+                >
+                  <span className="prop-detail__location-frame">
+                    <img
+                      src={selectedProperty.routeMap.src}
+                      alt={selectedProperty.routeMap.label}
+                      className="prop-detail__location-img"
+                      loading="lazy"
+                    />
+                    <span className="prop-detail__plan-zoom">Zoom Map</span>
+                  </span>
+                  <span className="prop-detail__plan-label">{selectedProperty.routeMap.label}</span>
+                </button>
+              </section>
+            )}
 
             {selectedProperty.floorPlans && selectedProperty.floorPlans.length > 0 && (
               <div className="prop-detail__plans">
