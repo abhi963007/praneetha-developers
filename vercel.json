@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/property", "destination": "/properties", "permanent": false },
+    { "source": "/property/", "destination": "/properties", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
