@@ -77,8 +77,8 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     ],
     slides: [
       { src: '/video/hero-final.jpg', srcSet: '/video/hero-final.jpg 1200w' },
-      { src: '/images/how-we-work-villa.jpg', srcSet: '/images/how-we-work-villa.jpg 1200w' },
-      { src: '/images/portfolio-villas-ongoing.jpg', srcSet: '/images/portfolio-villas-ongoing.jpg 1200w' },
+      { src: '/images/projects/lakshmi/villa-night.webp', srcSet: '/images/projects/lakshmi/villa-night.webp 1920w' },
+      { src: '/images/projects/lakshmi/villa-day.webp', srcSet: '/images/projects/lakshmi/villa-day.webp 1920w' },
       {
         src: '/images/projects/lakshmi/route-map.webp',
         srcSet: '/images/projects/lakshmi/route-map.webp 1279w',
