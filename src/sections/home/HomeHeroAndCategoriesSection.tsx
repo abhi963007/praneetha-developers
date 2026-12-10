@@ -14,8 +14,7 @@ const PRIMARY_CATEGORIES = [
     title: 'New Launch',
     subtitle: "Praneeta's Lakshmi Homes",
     tag: 'New Launch · Villas',
-    image: '/video/hero-final.jpg',
-    imagePosition: '30% center',
+    image: '/images/projects/lakshmi/villa-night.webp',
     links: [
       { label: 'Lakshmi Homes', to: '/property/lakshmi-nivas-kardanur' },
       { label: 'View All Ongoing', to: '/category/ongoing' },
@@ -393,7 +392,6 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
                         loading="lazy"
                         alt={cat.title}
                         className="portfolio-cat-img"
-                        style={'imagePosition' in cat ? { objectPosition: cat.imagePosition } : undefined}
                       />
                       <div className="portfolio-cat-img-overlay" />
                     </Link>
