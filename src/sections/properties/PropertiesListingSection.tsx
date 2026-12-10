@@ -7,6 +7,10 @@ import './property-detail-panel.css';
 export interface PropertySlide {
   src: string;
   srcSet: string;
+  /** Use 'contain' for portrait/diagram images (e.g. route maps) so they are not cropped. */
+  fit?: 'cover' | 'contain';
+  /** Optional caption used in the lightbox and alt text. */
+  label?: string;
 }
 
 export interface PropertyFloorPlan {
@@ -75,6 +79,12 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       { src: '/video/hero-final.jpg', srcSet: '/video/hero-final.jpg 1200w' },
       { src: '/images/how-we-work-villa.jpg', srcSet: '/images/how-we-work-villa.jpg 1200w' },
       { src: '/images/portfolio-villas-ongoing.jpg', srcSet: '/images/portfolio-villas-ongoing.jpg 1200w' },
+      {
+        src: '/images/projects/lakshmi/route-map.webp',
+        srcSet: '/images/projects/lakshmi/route-map.webp 1279w',
+        fit: 'contain',
+        label: 'Route Map & Location Plan',
+      },
     ],
   },
   {
@@ -680,7 +690,7 @@ export function PropertiesListingSection() {
   const detailGalleryItems = selectedProperty
     ? selectedProperty.slides.map((s, idx) => ({
         src: s.src,
-        label: `${selectedProperty.name} — View ${idx + 1}`,
+        label: s.label ?? `${selectedProperty.name} — View ${idx + 1}`,
       }))
     : [];
   const safeSlideIdx = selectedProperty
@@ -710,8 +720,8 @@ export function PropertiesListingSection() {
                   >
                     <img
                       src={selectedProperty.slides[safeSlideIdx].src}
-                      alt={`${selectedProperty.name} view ${safeSlideIdx + 1}`}
-                      className="prop-detail__main-img"
+                      alt={selectedProperty.slides[safeSlideIdx].label ?? `${selectedProperty.name} view ${safeSlideIdx + 1}`}
+                      className={`prop-detail__main-img${selectedProperty.slides[safeSlideIdx].fit === 'contain' ? ' prop-detail__main-img--contain' : ''}`}
                     />
                     <span className="prop-detail__zoom-pill">Click to Zoom</span>
                   </button>
@@ -727,7 +737,7 @@ export function PropertiesListingSection() {
                         <img
                           src={s.src}
                           alt={`${selectedProperty.name} thumbnail ${i + 1}`}
-                          className="prop-detail__thumb-img"
+                          className={`prop-detail__thumb-img${s.fit === 'contain' ? ' prop-detail__thumb-img--contain' : ''}`}
                           loading="lazy"
                         />
                       </button>

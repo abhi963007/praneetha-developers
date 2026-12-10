@@ -147,6 +147,12 @@
   transition: transform 320ms ease;
 }
 
+.prop-detail__main-img--contain,
+.prop-detail__thumb-img--contain {
+  object-fit: contain;
+  background: #f5efe6;
+}
+
 .prop-detail__main-stage:hover .prop-detail__main-img {
   transform: scale(1.03);
 }
