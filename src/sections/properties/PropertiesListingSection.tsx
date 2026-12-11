@@ -284,7 +284,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     slides: [],
   },
   {
-    slug: 'villa-project-kodikal-sheriguda',
+    slug: 'villa-project-kodakal-sheriguda',
     categorySlug: 'upcoming',
     badge: 'Upcoming · Villas',
     rooms: 'Luxury Gated Villas',
