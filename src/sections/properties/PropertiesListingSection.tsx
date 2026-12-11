@@ -361,6 +361,13 @@ export function PropertyCard({
   const sizes =
     variant === 'home' ? '100vw' : '(max-width: 767px) 100vw, (max-width: 991px) 727px, 939px';
   const detailPath = `/property/${property.slug}`;
+  const navigate = useNavigate();
+
+  // Make the whole card open the detail page; links and slider arrows keep their own behaviour.
+  const openDetails = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('a, button')) return;
+    navigate(detailPath);
+  };
 
   const showPrevSlide = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -381,7 +388,11 @@ export function PropertyCard({
 
   return (
     <div role="listitem" className="w-dyn-item">
-      <div className={`property-box${isTextOnly ? ' property-box--text-only' : ''}`}>
+      <div
+        className={`property-box${isTextOnly ? ' property-box--text-only' : ''}`}
+        onClick={openDetails}
+        style={{ cursor: 'pointer' }}
+      >
         {isTextOnly ? (
           <div className="property-text-card">
             <div className="property-text-card__header">
