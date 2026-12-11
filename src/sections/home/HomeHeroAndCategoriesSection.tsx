@@ -39,7 +39,7 @@ const PRIMARY_CATEGORIES = [
   {
     to: '/category/upcoming',
     title: 'Upcoming',
-    subtitle: 'Mall & Multiplex\u00A0· Kodikal Villas\u00A0· High-Rise\u00A0· Sheriguda Villas',
+    subtitle: 'Mall & Multiplex\u00A0· Kodakal Villas\u00A0· High-Rise\u00A0· Sheriguda Villas',
     tag: 'Upcoming Portfolio',
     image: '/images/portfolio-apartments.jpg',
     links: [{ label: 'Explore Upcoming', to: '/category/upcoming' }],

@@ -9,7 +9,7 @@ const STATS = [
   {
     num: '2.5',
     suffix: 'M+ Sft',
-    label: 'Active & Delivered Developments across Mokila, Kondakal / Kodikal, Shankarpally, and near Kardanur',
+    label: 'Active & Delivered Developments across Mokila, Kondakal / Kodakal, Shankarpally, and near Kardanur',
   },
 ];
 
@@ -54,7 +54,7 @@ export function AboutStorySection() {
           </p>
 
           <p className="abt-story__body">
-            With deep land-bank strength, disciplined architectural engineering, and multi-phase execution scale, we create low-density luxury neighborhoods built for enduring family value across Mokila, Kondakal / Kodikal, Shankarpally, and near Kardanur.
+            With deep land-bank strength, disciplined architectural engineering, and multi-phase execution scale, we create low-density luxury neighborhoods built for enduring family value across Mokila, Kondakal / Kodakal, Shankarpally, and near Kardanur.
           </p>
 
           <div className="abt-story__stats">
