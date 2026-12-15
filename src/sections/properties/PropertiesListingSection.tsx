@@ -76,7 +76,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       'Bang on 100 ft Radial Road',
       '40 ft Spinal & 30 ft Internal Roads',
       'Grand Clubhouse & Open Greens',
-      'Quick Access to Kollur & Mokila',
+      'Easy Access to Kollur & Mokila',
     ],
     slides: [
       { src: '/video/hero-final.jpg', srcSet: '/video/hero-final.jpg 1200w' },

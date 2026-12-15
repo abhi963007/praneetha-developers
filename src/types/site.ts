@@ -22,7 +22,7 @@ export const PAGE_META: Record<PageKey, PageMeta> = {
     key: 'home',
     path: '/',
     label: 'Home',
-    title: 'Praneeta Developers — Luxury Gated Villas in Kardanur, Kollur & Mokila',
+    title: 'Praneeta Developers — Luxury Gated Villas near Kardanur, Kollur & Mokila',
     wfPage: '69e231c0aededb9fade4ee77',
   },
   about: {
@@ -36,14 +36,14 @@ export const PAGE_META: Record<PageKey, PageMeta> = {
     key: 'properties',
     path: '/properties',
     label: 'Properties',
-    title: 'Projects in Kardanur, Kollur & Mokila - Praneeta Developers',
+    title: 'Projects near Kardanur, Kollur & Mokila - Praneeta Developers',
     wfPage: '69e9f808e78c220e0b094809',
   },
   gallery: {
     key: 'gallery',
     path: '/gallery',
     label: 'Gallery',
-    title: 'Gallery - Villas in Kardanur, Kollur & Mokila - Praneeta Developers',
+    title: 'Gallery - Villas near Kardanur, Kollur & Mokila - Praneeta Developers',
     wfPage: '69e9f808e78c220e0b094809',
   },
   partner: {
