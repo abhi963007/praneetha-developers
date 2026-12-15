@@ -59,5 +59,17 @@
 @media (max-width: 767px) {
   .hero-slider__arrow { display: none; }
   /* keep the villa in frame on narrow screens */
-  .hero-slider__img { object-position: 26% center; }
+  .hero-slider__img { object-position: 24% center; }
+}
+
+/* The hero banner has its own light shade (.hero-launch::before), so the image stays bright */
+.hero-slider .scroll-hero__shade {
+  background: none;
+}
+
+/* Tablets held upright: keep the whole villa in view */
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero-slider__img {
+    object-position: 18% center;
+  }
 }

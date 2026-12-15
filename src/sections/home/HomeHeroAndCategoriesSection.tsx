@@ -4,7 +4,7 @@ import { HeroSlider } from '../../components/HeroSlider';
 import './home-portfolio.css';
 
 const HERO_SLIDES = [
-  '/video/hero-final.jpg',
+  '/video/hero-lakshmi-wide.webp',
 ];
 
 const PRIMARY_CATEGORIES = [

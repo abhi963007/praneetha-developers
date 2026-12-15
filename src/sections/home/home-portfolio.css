@@ -287,9 +287,8 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 58% at 74% 96%, rgba(12, 9, 5, 0.62) 0%, rgba(12, 9, 5, 0.42) 50%, rgba(12, 9, 5, 0) 100%),
-    linear-gradient(to top, rgba(12, 9, 5, 0.78) 0%, rgba(12, 9, 5, 0.34) 34%, rgba(12, 9, 5, 0) 62%);
+  /* light touch only: the image already has a dark road behind the text */
+  background: linear-gradient(to top, rgba(12, 9, 5, 0.5) 0%, rgba(12, 9, 5, 0.3) 26%, rgba(12, 9, 5, 0) 40%);
 }
 
 .hero-launch:focus-visible {
@@ -412,7 +411,7 @@
   }
 
   .hero-launch::before {
-    background: linear-gradient(to top, rgba(12, 9, 5, 0.86) 0%, rgba(12, 9, 5, 0.62) 38%, rgba(12, 9, 5, 0) 72%);
+    background: linear-gradient(to top, rgba(12, 9, 5, 0.6) 0%, rgba(12, 9, 5, 0.42) 28%, rgba(12, 9, 5, 0) 44%);
   }
 
   .hero-launch__text {
