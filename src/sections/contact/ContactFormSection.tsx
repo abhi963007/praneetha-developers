@@ -3,7 +3,7 @@ import { PAGE_META } from '../../types/site';
 import './contact-cards.css';
 
 const PROPERTY_INTERESTS = [
-  "Praneeta's Lakshmi Homes — Kardanur (New Launch)",
+  "Praneeta's Lakshmi Homes — near Kardanur (New Launch)",
 ] as const;
 
 type FieldErrors = Partial<

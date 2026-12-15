@@ -59,20 +59,21 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     categorySlug: 'ongoing',
     badge: 'New Launch',
     isNewLaunch: true,
-    rooms: 'G+2 Luxury Villas',
+    rooms: 'G+1 Luxury Villas',
     sqft: '40 ft Spinal · 30 ft Avenues',
-    location: 'Kardanur - Isnapur, Radial Road',
+    location: 'Kardanur - Isnapur Radial Road',
     name: "Praneeta's Lakshmi Homes",
-    price: 'Kardanur - Isnapur, Radial Road',
+    price: 'Kardanur - Isnapur Radial Road',
     sublabel: 'New Launch · Clubhouse',
-    scale: 'Master-Planned G+2 Gated Villa Community',
+    scale: 'Master-Planned G+1 Gated Villa Community',
     handover: 'Ongoing (New Launch)',
     rera: 'HMDA & TG-RERA Compliant',
     overview:
-      "Praneeta's Lakshmi Homes is our flagship newly launched G+2 luxury gated villa community in Kardanur, strategically positioned along the Kardanur–Kollur–Mokila growth belt of West Hyderabad. Designed around a 40 ft spinal master road, 30 ft internal residential avenues, landscaped green corridors, underground utilities, and a grand residents clubhouse, it brings low-density villa living minutes from ORR Exit 2, Kokapet Neopolis, and the Financial District.",
+      "Praneeta's Lakshmi Homes is our flagship newly launched G+1 luxury gated villa community near Kardanur, strategically positioned in the Kokapet - Velimela - Kardanur Growth Belt of West Hyderabad. It is Bang on 100 ft Radial Road, with the road running directly along the front of the project. Designed around a 40 ft spinal master road, 30 ft internal residential avenues, landscaped green corridors, underground utilities, and a grand residents clubhouse, it brings low-density villa living minutes from ORR Exit 2, Kokapet Neopolis, and the Financial District.",
     highlights: [
-      'New Launch · Kardanur',
-      'G+2 Luxury Villas',
+      'New Launch',
+      'G+1 Luxury Villas',
+      'Bang on 100 ft Radial Road',
       '40 ft Spinal & 30 ft Internal Roads',
       'Grand Clubhouse & Open Greens',
       'Quick Access to Kollur & Mokila',
@@ -82,6 +83,13 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       { src: '/images/projects/lakshmi/villa-night.webp', srcSet: '/images/projects/lakshmi/villa-night.webp 1920w' },
       { src: '/images/projects/lakshmi/villa-day.webp', srcSet: '/images/projects/lakshmi/villa-day.webp 1920w' },
     ],
+    // PENDING (Karthik): entrance arch visuals and updated project images. Add them to `slides` above.
+    // PENDING (Karthik): updated floor plans. Uncomment and set the files; the section appears by itself.
+    // floorPlans: [
+    //   { label: 'East Facing Villa Plan', src: '/images/projects/lakshmi/floor-plan-east.webp' },
+    //   { label: 'West Facing Villa Plan', src: '/images/projects/lakshmi/floor-plan-west.webp' },
+    // ],
+    // PENDING (Rajnikanth via Karthik): redesigned route map. Replace this file, the layout stays the same.
     routeMap: { label: 'Route Map & Location Plan', src: '/images/projects/lakshmi/route-map.webp' },
   },
   {
@@ -595,6 +603,30 @@ export function PropertyCard({
   );
 }
 
+/** Full-width new launch feature at the top of the Ongoing page. The whole section is one link. */
+function FeaturedLaunchSection({ property }: { property: PropertyItem }) {
+  return (
+    <section className="prop-launch" aria-label="New launch">
+      <Link to={`/property/${property.slug}`} className="prop-launch__link">
+        <img src={property.slides[1]?.src ?? property.slides[0]?.src} alt="" className="prop-launch__img" />
+        <div className="prop-launch__content">
+          <p className="prop-launch__eyebrow">
+            <span aria-hidden="true">✦</span> New Launch <span aria-hidden="true">✦</span>
+          </p>
+          <h2 className="prop-launch__title">{property.name}</h2>
+          <p className="prop-launch__location">{property.location}</p>
+          <ul className="prop-launch__points">
+            {property.highlights.slice(1).map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+          <span className="prop-launch__cta">View Project →</span>
+        </div>
+      </Link>
+    </section>
+  );
+}
+
 export function PropertiesListingSection() {
   const { pathname } = useLocation();
   const { slug } = useParams<{ slug?: string }>();
@@ -685,9 +717,16 @@ export function PropertiesListingSection() {
   };
 
   const isAll = activeCategory === 'all';
+  // The Ongoing page opens with the new launch on its own; the grid below then lists the rest.
+  const featuredLaunch =
+    !selectedProperty && activeCategory === 'ongoing'
+      ? PROPERTIES_DATA.find((p) => p.isNewLaunch && p.categorySlug === 'ongoing')
+      : undefined;
   const visibleProperties = isAll
     ? PROPERTIES_DATA
-    : PROPERTIES_DATA.filter((p) => p.categorySlug === activeCategory);
+    : PROPERTIES_DATA.filter(
+        (p) => p.categorySlug === activeCategory && p.slug !== featuredLaunch?.slug,
+      );
 
   const otherProperties = selectedProperty
     ? PROPERTIES_DATA.filter((p) => p.slug !== selectedProperty.slug)
@@ -706,6 +745,8 @@ export function PropertiesListingSection() {
     : 0;
 
   return (
+    <>
+    {featuredLaunch && <FeaturedLaunchSection property={featuredLaunch} />}
     <section className="section home-properties-section">
       <div className="w-layout-blockcontainer container w-container">
         {selectedProperty && (
@@ -1074,6 +1115,9 @@ export function PropertiesListingSection() {
                 })()
               ) : (
                 <div className="w-dyn-list">
+                  {featuredLaunch && (
+                    <h2 className="prop-carousel__title prop-other-title">Other Ongoing Projects</h2>
+                  )}
                   <div role="list" className="property-grid w-dyn-items">
                     {visibleProperties.map((property) => (
                       <PropertyCard key={property.slug} property={property} variant="properties" />
@@ -1221,5 +1265,6 @@ export function PropertiesListingSection() {
         )}
       </div>
     </section>
+    </>
   );
 }

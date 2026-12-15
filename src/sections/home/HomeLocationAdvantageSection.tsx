@@ -108,7 +108,7 @@ export function HomeLocationAdvantageSection() {
             Kokapet – Kollur – Kardanur – Lakshmi Homes
           </h2>
           <p className="home-loc-lead">
-            Anchored in Kardanur with effortless access to Kollur and Mokila—connecting low-density villa living with West Hyderabad’s prime financial and technology hubs.
+            Anchored near Kardanur with effortless access to Kollur and Mokila—connecting low-density villa living with West Hyderabad’s prime financial and technology hubs.
           </p>
         </div>
 

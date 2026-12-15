@@ -58,4 +58,6 @@
 }
 @media (max-width: 767px) {
   .hero-slider__arrow { display: none; }
+  /* keep the villa in frame on narrow screens */
+  .hero-slider__img { object-position: 26% center; }
 }
