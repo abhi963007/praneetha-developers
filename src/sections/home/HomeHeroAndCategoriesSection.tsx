@@ -94,6 +94,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
             </h1>
             <span className="hero-launch__rule" aria-hidden="true" />
             <p className="hero-launch__subtitle">Kardanur - Isnapur Radial Road</p>
+            <p className="hero-launch__drive">5 mins drive from Exit 2A</p>
           </div>
           <p className="hero-launch__corridor">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
