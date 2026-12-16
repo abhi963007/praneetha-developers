@@ -1437,23 +1437,24 @@
 }
 
 /* ═══════════════════════════════════════════════════════════
-   HOME HEADER — sits directly on the hero picture (white menu,
-   Explore Projects on the right), turns solid once scrolled.
-   Other pages keep the cream tab header above.
+   HOME HEADER — only while the page is at the top: the menu sits
+   directly on the hero picture (white text, Explore Projects on the
+   right). Once scrolled it goes back to the normal cream notch tab
+   used on every other page.
    ═══════════════════════════════════════════════════════════ */
-.main-header--home .header-line,
-.main-header--home .header-icon {
+.header-explore-btn {
   display: none;
 }
 
-.main-header--home .header-main-box {
-  width: 100%;
-  max-width: none;
-  border-radius: 0;
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+.main-header--home:not(.is-scrolled) .header-line,
+.main-header--home:not(.is-scrolled) .header-icon {
+  display: none;
 }
 
 .main-header--home:not(.is-scrolled) .header-main-box {
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
   background-color: transparent;
   box-shadow: none;
 }
@@ -1463,37 +1464,24 @@
   display: none;
 }
 
-.header-explore-btn {
-  display: none;
-}
-
 @media screen and (min-width: 992px) {
-  .main-header--home .header-main-box {
+  .main-header--home:not(.is-scrolled) .header-main-box {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     gap: 16px;
     padding: 24px 4vw;
   }
 
-  .main-header--home.is-scrolled .header-main-box {
-    padding-top: 11px;
-    padding-bottom: 11px;
-  }
-
   /* let the menu and the button take their own grid columns */
-  .main-header--home .header-right-morph {
+  .main-header--home:not(.is-scrolled) .header-right-morph {
     display: contents;
   }
 
-  .main-header--home .site-logo-img {
+  .main-header--home:not(.is-scrolled) .site-logo-img {
     height: clamp(40px, 3.6vw, 60px);
   }
 
-  .main-header--home.is-scrolled .site-logo-img {
-    height: 40px;
-  }
-
-  .main-header--home .desktop-nav-links {
+  .main-header--home:not(.is-scrolled) .desktop-nav-links {
     gap: clamp(12px, 2.1vw, 40px);
   }
 
@@ -1509,7 +1497,7 @@
     border-bottom-color: #a5c90f;
   }
 
-  .header-explore-btn {
+  .main-header--home:not(.is-scrolled) .header-explore-btn {
     justify-self: end;
     display: inline-flex;
     align-items: center;
@@ -1528,22 +1516,22 @@
     transition: background-color 0.25s ease;
   }
 
-  .header-explore-btn:hover {
+  .main-header--home:not(.is-scrolled) .header-explore-btn:hover {
     background-color: #007b3e;
   }
 
-  .header-explore-btn svg {
+  .main-header--home:not(.is-scrolled) .header-explore-btn svg {
     flex-shrink: 0;
     transition: transform 0.25s ease;
   }
 
-  .header-explore-btn:hover svg {
+  .main-header--home:not(.is-scrolled) .header-explore-btn:hover svg {
     transform: translateX(3px);
   }
 }
 
 @media screen and (max-width: 991px) {
-  .main-header--home .header-main-box {
+  .main-header--home:not(.is-scrolled) .header-main-box {
     padding: 12px 18px;
   }
 }
