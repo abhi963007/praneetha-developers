@@ -1435,3 +1435,115 @@
     animation: none !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   HOME HEADER — sits directly on the hero picture (white menu,
+   Explore Projects on the right), turns solid once scrolled.
+   Other pages keep the cream tab header above.
+   ═══════════════════════════════════════════════════════════ */
+.main-header--home .header-line,
+.main-header--home .header-icon {
+  display: none;
+}
+
+.main-header--home .header-main-box {
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.main-header--home:not(.is-scrolled) .header-main-box {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.main-header--home:not(.is-scrolled) .site-logo-img:not(.site-logo-img--light),
+.main-header--home.is-scrolled .site-logo-img--light {
+  display: none;
+}
+
+.header-explore-btn {
+  display: none;
+}
+
+@media screen and (min-width: 992px) {
+  .main-header--home .header-main-box {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    padding: 24px 4vw;
+  }
+
+  .main-header--home.is-scrolled .header-main-box {
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+
+  /* let the menu and the button take their own grid columns */
+  .main-header--home .header-right-morph {
+    display: contents;
+  }
+
+  .main-header--home .site-logo-img {
+    height: clamp(40px, 3.6vw, 60px);
+  }
+
+  .main-header--home.is-scrolled .site-logo-img {
+    height: 40px;
+  }
+
+  .main-header--home .desktop-nav-links {
+    gap: clamp(12px, 2.1vw, 40px);
+  }
+
+  .main-header--home:not(.is-scrolled) .desktop-nav-link {
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(10, 18, 30, 0.55);
+  }
+
+  .main-header--home:not(.is-scrolled) .desktop-nav-link:hover,
+  .main-header--home:not(.is-scrolled) .desktop-nav-link.w--current,
+  .main-header--home:not(.is-scrolled) .nav-dropdown-trigger.is-open {
+    color: #ffe9a8;
+    border-bottom-color: #a5c90f;
+  }
+
+  .header-explore-btn {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px clamp(14px, 1.6vw, 26px);
+    border: 1px solid rgba(255, 224, 138, 0.6);
+    border-radius: 999px;
+    background-color: #10281b;
+    color: #fff3d0;
+    font-family: var(--_font-family---primary-font, inherit);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.25s ease;
+  }
+
+  .header-explore-btn:hover {
+    background-color: #007b3e;
+  }
+
+  .header-explore-btn svg {
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+
+  .header-explore-btn:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .main-header--home .header-main-box {
+    padding: 12px 18px;
+  }
+}

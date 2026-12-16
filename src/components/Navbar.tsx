@@ -187,7 +187,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`main-header${isScrolled ? ' is-scrolled' : ''}${isPastHero ? ' is-past-hero' : ''}${isOpen ? ' is-menu-open' : ''}`}
+        className={`main-header${isHome ? ' main-header--home' : ''}${isScrolled ? ' is-scrolled' : ''}${isPastHero ? ' is-past-hero' : ''}${isOpen ? ' is-menu-open' : ''}`}
       >
         <div className="header-line" />
         <div className="header-wrap">
@@ -207,6 +207,15 @@ export function Navbar() {
                   alt="Praneeta Developers"
                   className="site-logo-img"
                 />
+                {isHome && (
+                  <img
+                    loading="eager"
+                    src="/images/praneeta-logo-light.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="site-logo-img site-logo-img--light"
+                  />
+                )}
               </Link>
             </div>
 
@@ -330,6 +339,15 @@ export function Navbar() {
                   );
                 })}
               </nav>
+
+              {isHome && (
+                <Link to="/properties" className="header-explore-btn">
+                  <span>Explore Projects</span>
+                  <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M1 7h16M11 1l6 6-6 6" />
+                  </svg>
+                </Link>
+              )}
 
               <div
                 id="w-node-_852defd0-ddd4-4a2b-97f2-b45445b02d4d-45b02d3b"

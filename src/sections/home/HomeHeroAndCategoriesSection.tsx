@@ -4,7 +4,10 @@ import { HeroSlider } from '../../components/HeroSlider';
 import './home-portfolio.css';
 
 const HERO_SLIDES = [
-  '/video/hero-lakshmi-wide.webp',
+  {
+    src: '/video/hero-lakshmi-launch.webp',
+    portraitSrc: '/video/hero-lakshmi-launch-portrait.webp',
+  },
 ];
 
 const PRIMARY_CATEGORIES = [
@@ -45,17 +48,17 @@ const PRIMARY_CATEGORIES = [
   },
 ];
 
-/** Pair of glowing four-point stars shown on each side of the NEW LAUNCH label. */
-function HeroSparkles({ flip = false }: { flip?: boolean }) {
+/** Tapered gold line and four-point star shown on each side of the NEW LAUNCH label. */
+function HeroFlourish({ flip = false }: { flip?: boolean }) {
   return (
     <svg
-      className={`hero-launch__sparkles${flip ? ' hero-launch__sparkles--flip' : ''}`}
-      viewBox="0 0 44 28"
+      className={`hero-launch__flourish${flip ? ' hero-launch__flourish--flip' : ''}`}
+      viewBox="0 0 124 28"
       fill="currentColor"
       aria-hidden="true"
     >
-      <path className="hero-launch__star" d="M30 2c1.2 7.6 4.4 10.8 12 12-7.6 1.2-10.8 4.4-12 12-1.2-7.6-4.4-10.8-12-12 7.6-1.2 10.8-4.4 12-12z" />
-      <path className="hero-launch__star hero-launch__star--small" d="M9 8c.6 3.8 2.2 5.4 6 6-3.8.6-5.4 2.2-6 6-.6-3.8-2.2-5.4-6-6 3.8-.6 5.4-2.2 6-6z" />
+      <path d="M0 14 70 11.6 72 10.4 77 14 72 17.6 70 16.4z" />
+      <path className="hero-launch__star" d="M110 1c1.3 8.4 4.6 11.7 13 13-8.4 1.3-11.7 4.6-13 13-1.3-8.4-4.6-11.7-13-13 8.4-1.3 11.7-4.6 13-13z" />
     </svg>
   );
 }
@@ -72,15 +75,24 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
         <Link
           to="/property/lakshmi-nivas-kardanur"
           className="hero-launch"
-          aria-label="New Launch: Praneeta's Lakshmi Homes, Kardanur - Isnapur Radial Road. View project"
+          aria-label="New Launch: Praneeta's Lakshmi Homes, Kardanur - Isnapur Radial Road. Kokapet - Velimala - Kardanur, Growth Belt of West Hyderabad. View project"
         >
+          <div className="hero-launch__plaque">
+            <p className="hero-launch__plaque-title">Kokapet - Velimala - Kardanur</p>
+            <p className="hero-launch__plaque-sub">
+              <span>Growth Belt of West Hyderabad</span>
+            </p>
+          </div>
           <div className="hero-launch__text">
             <p className="hero-launch__eyebrow">
-              <HeroSparkles />
+              <HeroFlourish />
               <span>NEW LAUNCH</span>
-              <HeroSparkles flip />
+              <HeroFlourish flip />
             </p>
-            <h1 className="hero-launch__headline">Praneeta&apos;s Lakshmi Homes</h1>
+            <h1 className="hero-launch__headline">
+              Praneeta&rsquo;s <span>Lakshmi Homes</span>
+            </h1>
+            <span className="hero-launch__rule" aria-hidden="true" />
             <p className="hero-launch__subtitle">Kardanur - Isnapur Radial Road</p>
           </div>
           <p className="hero-launch__corridor">

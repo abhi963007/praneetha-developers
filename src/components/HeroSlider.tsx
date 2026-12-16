@@ -4,12 +4,21 @@ import './hero-slider.css';
 
 const SLIDE_INTERVAL_MS = 5500;
 
+export interface HeroSlide {
+  src: string;
+  /** Taller crop for phones and upright tablets. */
+  portraitSrc?: string;
+}
+
+/** Keep in step with the portrait media queries in hero-slider.css and home-portfolio.css. */
+const PORTRAIT_MEDIA = '(max-width: 767px), (max-width: 1100px) and (orientation: portrait)';
+
 /**
  * Full-screen image slider hero. `children` (the New Launch content) stays
  * fixed on top while the background images cross-fade.
  * Reuses the .scroll-hero--static layout from scroll-hero.css.
  */
-export function HeroSlider({ images, children }: { images: string[]; children: ReactNode }) {
+export function HeroSlider({ images, children }: { images: HeroSlide[]; children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = images.length;
@@ -31,15 +40,17 @@ export function HeroSlider({ images, children }: { images: string[]; children: R
     >
       <div className="scroll-hero__stage">
         <div className="scroll-hero__box">
-          {images.map((src, i) => (
-            <img
-              key={src}
-              src={src}
-              alt=""
-              aria-hidden="true"
-              className={`hero-slider__img${i === index ? ' is-active' : ''}`}
-              loading={i === 0 ? 'eager' : 'lazy'}
-            />
+          {images.map(({ src, portraitSrc }, i) => (
+            <picture key={src}>
+              {portraitSrc && <source media={PORTRAIT_MEDIA} srcSet={portraitSrc} />}
+              <img
+                src={src}
+                alt=""
+                aria-hidden="true"
+                className={`hero-slider__img${i === index ? ' is-active' : ''}`}
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+            </picture>
           ))}
           <div className="scroll-hero__shade" />
           <div className="scroll-hero__content">{children}</div>
@@ -52,7 +63,7 @@ export function HeroSlider({ images, children }: { images: string[]; children: R
                 ›
               </button>
               <div className="hero-slider__dots">
-                {images.map((src, i) => (
+                {images.map(({ src }, i) => (
                   <button
                     key={src}
                     type="button"
