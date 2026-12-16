@@ -1459,6 +1459,12 @@
   box-shadow: none;
 }
 
+/* soft white glow that follows the logo shape (no box), so it reads over the trees */
+.main-header--home:not(.is-scrolled) .site-logo-img {
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 18px rgba(255, 255, 255, 0.6)) !important;
+}
+
 @media screen and (min-width: 992px) {
   .main-header--home:not(.is-scrolled) .header-main-box {
     display: grid;
