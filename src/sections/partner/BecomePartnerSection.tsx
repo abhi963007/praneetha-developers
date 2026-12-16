@@ -308,8 +308,8 @@ export function BecomePartnerSection() {
                   <span style={{ color: 'rgba(255,255,255,0.35)' }} aria-hidden="true">
                     /
                   </span>
-                  <a href="mailto:info@praneeta.dev" className="partner-aside-link">
-                    info@praneeta.dev
+                  <a href="mailto:info@praneetadevelopers.in" className="partner-aside-link">
+                    info@praneetadevelopers.in
                   </a>
                 </div>
               </div>

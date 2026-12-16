@@ -553,8 +553,8 @@ export function Navbar() {
                   <a href="tel:+916293222333" className="drawer-contact-phone">
                     +91 62932 22333
                   </a>
-                  <a href="mailto:info@praneeta.dev" className="drawer-contact-email">
-                    info@praneeta.dev
+                  <a href="mailto:info@praneetadevelopers.in" className="drawer-contact-email">
+                    info@praneetadevelopers.in
                   </a>
                 </div>
 

@@ -26,7 +26,7 @@ try {
   assert.equal(siteRes.status, 200);
   const siteData = await siteRes.json();
   assert.equal(siteData.company.name, 'Praneeta Developers');
-  assert.equal(siteData.company.email, 'info@praneeta.dev');
+  assert.equal(siteData.company.email, 'info@praneetadevelopers.in');
   assert.equal(siteData.pages.length, 7);
 
   const badContactRes = await fetch(`${baseUrl}/api/contact`, {

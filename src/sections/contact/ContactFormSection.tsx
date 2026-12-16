@@ -308,8 +308,8 @@ export function ContactFormSection() {
               <div className="contact-aside-item">
                 <span className="contact-aside-kicker">Email &amp; Instant Chat</span>
                 <div className="contact-aside-links">
-                  <a href="mailto:info@praneeta.dev" className="contact-aside-link">
-                    info@praneeta.dev
+                  <a href="mailto:info@praneetadevelopers.in" className="contact-aside-link">
+                    info@praneetadevelopers.in
                   </a>
                   <a
                     href="https://wa.me/916293222333"
@@ -641,8 +641,8 @@ export function ContactFormSection() {
             </div>
             <span className="contact-directory-kicker">Email &amp; Online Desk</span>
             <div className="contact-directory-body">
-              <a href="mailto:info@praneeta.dev" className="contact-directory-primary">
-                info@praneeta.dev
+              <a href="mailto:info@praneetadevelopers.in" className="contact-directory-primary">
+                info@praneetadevelopers.in
               </a>
               <p className="contact-directory-note">
                 Request project brochures, floor plans &amp; RERA documentation.

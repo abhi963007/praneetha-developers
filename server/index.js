@@ -55,7 +55,7 @@ export function createServer(options = {}) {
       company: {
         name: 'Praneeta Developers',
         legalName: 'V Praneeta Developers Pvt. Ltd.',
-        email: 'info@praneeta.dev',
+        email: 'info@praneetadevelopers.in',
         supportEmail: 'sales@praneeta.dev',
         phone: '+91 62932 22333',
         altPhone: '+91 62932 22333',

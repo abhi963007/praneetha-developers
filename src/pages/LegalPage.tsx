@@ -221,7 +221,7 @@ function LegalPageLayout({ config }: { config: LegalPageConfig }) {
               <span className="legal-contact-kicker">Official Compliance Desk</span>
               <h3 className="legal-contact-title">V Praneeta Developers Pvt. Ltd.</h3>
               <p className="legal-contact-meta">
-                Email: <a href="mailto:info@praneeta.dev">info@praneeta.dev</a> · Phone:{' '}
+                Email: <a href="mailto:info@praneetadevelopers.in">info@praneetadevelopers.in</a> · Phone:{' '}
                 <a href="tel:+916293222333">+91 62932 22333</a>
                 <br />
                 Corporate Office: #B-506, The Platina Building, Jayabheri Enclave, Gachibowli, Hyderabad – 500032
