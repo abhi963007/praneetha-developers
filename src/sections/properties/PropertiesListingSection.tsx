@@ -71,7 +71,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     handover: 'Ongoing (New Launch)',
     rera: 'HMDA & TG-RERA Compliant',
     overview:
-      "Praneeta's Lakshmi Homes is our flagship newly launched G+1 luxury gated villa community near Kardanur, strategically positioned in the Kokapet - Velimela - Kardanur Growth Belt of West Hyderabad. It is Bang on 100 ft Radial Road, with the road running directly along the front of the project. Designed around a 40 ft spinal master road, 30 ft internal residential avenues, landscaped green corridors, underground utilities, and a grand residents clubhouse, it brings low-density villa living minutes from ORR Exit 2, Kokapet Neopolis, and the Financial District.",
+      "Praneeta's Lakshmi Homes is our flagship newly launched G+1 luxury gated villa community near Kardanur, strategically positioned in the Kokapet - Velimela - Kardanur Growth Belt of West Hyderabad. It is Bang on 100 ft Radial Road, with the road running directly along the front of the project. Designed around a 40 ft spinal master road, 30 ft internal residential avenues, landscaped green corridors, underground utilities, and a grand residents clubhouse, it brings low-density villa living just a 5-minute drive from ORR Exit 2A, with Kokapet Neopolis and the Financial District close by.",
     highlights: [
       'New Launch',
       'G+1 Luxury Villas',
@@ -84,6 +84,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     // PENDING (Karthik): entrance arch visuals. Add them to `slides` below.
     detailHighlights: [
       'Bang on 100 ft Radial Road',
+      '5 mins drive from Exit 2A',
       '40 ft Spinal & 30 ft Internal Roads',
       'Grand Clubhouse & Open Greens',
       'Easy Access to Kollur & Mokila',

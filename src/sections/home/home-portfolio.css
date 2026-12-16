@@ -297,6 +297,13 @@
   filter: drop-shadow(0 8px 20px rgba(40, 24, 4, 0.3));
 }
 
+/* Wide screens: plaque sits above the right-hand title block, clear of the villa */
+@media (min-width: 768px) and (orientation: landscape), (min-width: 1101px) {
+  .hero-launch__plaque {
+    left: 77%;
+  }
+}
+
 /* plate with scooped corners */
 .hero-launch__plaque::before {
   content: "";
