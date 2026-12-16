@@ -34,6 +34,8 @@ export interface PropertyItem {
   rera?: string;
   overview: string;
   highlights: string[];
+  /** Optional shorter chip list for the detail page (the cards keep using `highlights`). */
+  detailHighlights?: string[];
   mapUrl?: string;
   slides: PropertySlide[];
   floorPlans?: PropertyFloorPlan[];
@@ -78,17 +80,33 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       'Grand Clubhouse & Open Greens',
       'Easy Access to Kollur & Mokila',
     ],
-    slides: [
-      { src: '/video/hero-final.jpg', srcSet: '/video/hero-final.jpg 1200w' },
-      { src: '/images/projects/lakshmi/villa-night.webp', srcSet: '/images/projects/lakshmi/villa-night.webp 1920w' },
-      { src: '/images/projects/lakshmi/villa-day.webp', srcSet: '/images/projects/lakshmi/villa-day.webp 1920w' },
+    // Renders supplied by Karthik on 16 Dec 2026 (replace the earlier elevations).
+    // PENDING (Karthik): entrance arch visuals. Add them to `slides` below.
+    detailHighlights: [
+      'Bang on 100 ft Radial Road',
+      '40 ft Spinal & 30 ft Internal Roads',
+      'Grand Clubhouse & Open Greens',
+      'Easy Access to Kollur & Mokila',
     ],
-    // PENDING (Karthik): entrance arch visuals and updated project images. Add them to `slides` above.
-    // PENDING (Karthik): updated floor plans. Uncomment and set the files; the section appears by itself.
-    // floorPlans: [
-    //   { label: 'East Facing Villa Plan', src: '/images/projects/lakshmi/floor-plan-east.webp' },
-    //   { label: 'West Facing Villa Plan', src: '/images/projects/lakshmi/floor-plan-west.webp' },
-    // ],
+    slides: [
+      { src: '/images/projects/lakshmi/elevation-east-day.webp', srcSet: '/images/projects/lakshmi/elevation-east-day.webp 2400w', label: 'East Facing Villa — Day View' },
+      { src: '/images/projects/lakshmi/elevation-east-night.webp', srcSet: '/images/projects/lakshmi/elevation-east-night.webp 2400w', label: 'East Facing Villa — Night View' },
+      { src: '/images/projects/lakshmi/elevation-west-day.webp', srcSet: '/images/projects/lakshmi/elevation-west-day.webp 2400w', label: 'West Facing Villa — Day View' },
+      { src: '/images/projects/lakshmi/elevation-west-night.webp', srcSet: '/images/projects/lakshmi/elevation-west-night.webp 2400w', label: 'West Facing Villa — Night View' },
+      { src: '/images/projects/lakshmi/street-east-day.webp', srcSet: '/images/projects/lakshmi/street-east-day.webp 2400w', label: 'East Facing Villas — Street View (Day)' },
+      { src: '/images/projects/lakshmi/street-east-night.webp', srcSet: '/images/projects/lakshmi/street-east-night.webp 2400w', label: 'East Facing Villas — Street View (Night)' },
+      { src: '/images/projects/lakshmi/street-west-day.webp', srcSet: '/images/projects/lakshmi/street-west-day.webp 2400w', label: 'West Facing Villas — Street View (Day)' },
+      { src: '/images/projects/lakshmi/street-west-night.webp', srcSet: '/images/projects/lakshmi/street-west-night.webp 2400w', label: 'West Facing Villas — Street View (Night)' },
+      { src: '/images/projects/lakshmi/clubhouse-day.webp', srcSet: '/images/projects/lakshmi/clubhouse-day.webp 2400w', label: 'Clubhouse — Day View' },
+      { src: '/images/projects/lakshmi/clubhouse-night.webp', srcSet: '/images/projects/lakshmi/clubhouse-night.webp 2400w', label: 'Clubhouse — Night View' },
+    ],
+    floorPlans: [
+      { label: 'Total Layout Plan', src: '/images/projects/lakshmi/total-layout-plan.webp' },
+      { label: 'East Facing Villa Plan', src: '/images/projects/lakshmi/floor-plan-east.webp' },
+      { label: 'West Facing Villa Plan', src: '/images/projects/lakshmi/floor-plan-west.webp' },
+      { label: 'East Facing Villa — 3D Floor Plan', src: '/images/projects/lakshmi/floor-plan-east-3d.webp' },
+      { label: 'West Facing Villa — 3D Floor Plan', src: '/images/projects/lakshmi/floor-plan-west-3d.webp' },
+    ],
     // PENDING (Rajnikanth via Karthik): redesigned route map. Replace this file, the layout stays the same.
     routeMap: { label: 'Route Map & Location Plan', src: '/images/projects/lakshmi/route-map.webp' },
   },
@@ -645,6 +663,7 @@ export function PropertiesListingSection() {
   const [carouselIdx, setCarouselIdx] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(3);
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+  const thumbsRef = useRef<HTMLDivElement>(null);
   const [lightbox, setLightbox] = useState<{
     items: { src: string; label: string }[];
     index: number;
@@ -744,6 +763,14 @@ export function PropertiesListingSection() {
     ? Math.min(activeSlideIdx, selectedProperty.slides.length - 1)
     : 0;
 
+  // Keep the active thumbnail centred in the single-row strip as the gallery moves.
+  useEffect(() => {
+    const strip = thumbsRef.current;
+    const thumb = strip?.children[safeSlideIdx] as HTMLElement | undefined;
+    if (!strip || !thumb) return;
+    strip.scrollTo({ left: thumb.offsetLeft - (strip.clientWidth - thumb.clientWidth) / 2, behavior: 'smooth' });
+  }, [safeSlideIdx]);
+
   return (
     <>
     {featuredLaunch && <FeaturedLaunchSection property={featuredLaunch} />}
@@ -768,29 +795,56 @@ export function PropertiesListingSection() {
                     aria-label={`Zoom ${selectedProperty.name} image`}
                   >
                     <img
+                      key={safeSlideIdx}
                       src={selectedProperty.slides[safeSlideIdx].src}
                       alt={selectedProperty.slides[safeSlideIdx].label ?? `${selectedProperty.name} view ${safeSlideIdx + 1}`}
                       className={`prop-detail__main-img${selectedProperty.slides[safeSlideIdx].fit === 'contain' ? ' prop-detail__main-img--contain' : ''}`}
                     />
                     <span className="prop-detail__zoom-pill">Click to Zoom</span>
                   </button>
-                  <div className="prop-detail__thumbs">
-                    {selectedProperty.slides.map((s, i) => (
+                  <div className="prop-detail__thumbs-row">
+                    {selectedProperty.slides.length > 3 && (
                       <button
-                        key={s.src}
                         type="button"
-                        onClick={() => setActiveSlideIdx(i)}
-                        className={`prop-detail__thumb${i === safeSlideIdx ? ' is-active' : ''}`}
-                        aria-label={`Show image ${i + 1}`}
+                        className="prop-detail__thumbs-arrow"
+                        aria-label="Previous image"
+                        onClick={() => setActiveSlideIdx((safeSlideIdx - 1 + selectedProperty.slides.length) % selectedProperty.slides.length)}
                       >
-                        <img
-                          src={s.src}
-                          alt={`${selectedProperty.name} thumbnail ${i + 1}`}
-                          className={`prop-detail__thumb-img${s.fit === 'contain' ? ' prop-detail__thumb-img--contain' : ''}`}
-                          loading="lazy"
-                        />
+                        <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                          <path d="M11.25 13.5L6.75 9L11.25 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
                       </button>
-                    ))}
+                    )}
+                    <div className="prop-detail__thumbs" ref={thumbsRef}>
+                      {selectedProperty.slides.map((s, i) => (
+                        <button
+                          key={s.src}
+                          type="button"
+                          onClick={() => setActiveSlideIdx(i)}
+                          className={`prop-detail__thumb${i === safeSlideIdx ? ' is-active' : ''}`}
+                          aria-label={s.label ?? `Show image ${i + 1}`}
+                        >
+                          <img
+                            src={s.src}
+                            alt={`${selectedProperty.name} thumbnail ${i + 1}`}
+                            className={`prop-detail__thumb-img${s.fit === 'contain' ? ' prop-detail__thumb-img--contain' : ''}`}
+                            loading="lazy"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                    {selectedProperty.slides.length > 3 && (
+                      <button
+                        type="button"
+                        className="prop-detail__thumbs-arrow"
+                        aria-label="Next image"
+                        onClick={() => setActiveSlideIdx((safeSlideIdx + 1) % selectedProperty.slides.length)}
+                      >
+                        <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                          <path d="M6.75 4.5L11.25 9L6.75 13.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </button>
+                    )}
                   </div>
                 </div>
               )}
@@ -821,7 +875,7 @@ export function PropertiesListingSection() {
                 </div>
 
                 <div className="prop-detail__chips">
-                  {selectedProperty.highlights.map((h) => (
+                  {(selectedProperty.detailHighlights ?? selectedProperty.highlights).map((h) => (
                     <span key={h} className="prop-detail__chip">
                       {h}
                     </span>
