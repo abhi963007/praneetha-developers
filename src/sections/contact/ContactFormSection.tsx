@@ -730,10 +730,10 @@ export function ContactFormSection() {
               </div>
             </div>
             <p className="contact-office-address">
-              Praneeta Developers, 3rd Floor, Lumbini Enclave Spaces And More Business Park-7, Vista Hermosa, Plot No 57 &amp; 68, Gachibowli, Hyderabad, Telangana 500032
+              Praneeta Developers, Vista Hermosa – Lumbini Enclave, Backside Preston Mall, Gachibowli, Hyderabad, Telangana 500032
             </p>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Lumbini+Enclave+Spaces+And+More+Business+Park+Gachibowli+Hyderabad+500032"
+              href="https://www.google.com/maps/search/?api=1&query=Vista+Hermosa+Lumbini+Enclave+Backside+Preston+Mall+Gachibowli+Hyderabad+500032"
               target="_blank"
               rel="noreferrer"
               className="contact-directory-action"
