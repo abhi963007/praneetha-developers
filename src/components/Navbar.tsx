@@ -207,6 +207,15 @@ export function Navbar() {
                   alt="Praneeta Developers"
                   className="site-logo-img"
                 />
+                {isHome && (
+                  <img
+                    loading="eager"
+                    src="/images/praneeta-logo-white-text.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="site-logo-img site-logo-img--hero"
+                  />
+                )}
               </Link>
             </div>
 
