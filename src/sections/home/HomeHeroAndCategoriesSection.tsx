@@ -16,7 +16,7 @@ const PRIMARY_CATEGORIES = [
     title: 'New Launch',
     subtitle: "Praneeta's Lakshmi Homes",
     tag: 'New Launch · Villas',
-    image: '/images/projects/lakshmi/villa-night.webp',
+    image: '/images/projects/lakshmi/showcase-card.webp',
     links: [
       { label: 'Lakshmi Homes', to: '/property/lakshmi-nivas-kardanur' },
       { label: 'View All Ongoing', to: '/category/ongoing' },
