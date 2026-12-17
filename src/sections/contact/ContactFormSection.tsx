@@ -708,7 +708,7 @@ export function ContactFormSection() {
               </div>
             </div>
             <p className="contact-office-address">
-              Praneeta Developers Trendz Orbit, beside Preston Prime Mall, Lumbini Avenue, Gachibowli, Hyderabad, Telangana 500032
+              Praneeta Developers Trendz Orbit, Lumbini Avenue, Gachibowli, Hyderabad, Telangana 500032
             </p>
             <a href="tel:+916293222333" className="contact-directory-action">
               <span>Schedule an Appointment</span>
@@ -730,10 +730,10 @@ export function ContactFormSection() {
               </div>
             </div>
             <p className="contact-office-address">
-              Praneeta Developers, Vista Hermosa – Lumbini Enclave, Backside Preston Mall, Gachibowli, Hyderabad, Telangana 500032
+              Praneeta Developers, Vista Hermosa – Lumbini Enclave, Backside Preston Prime Mall, Gachibowli, Hyderabad, Telangana 500032
             </p>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Vista+Hermosa+Lumbini+Enclave+Backside+Preston+Mall+Gachibowli+Hyderabad+500032"
+              href="https://www.google.com/maps/search/?api=1&query=Vista+Hermosa+Lumbini+Enclave+Backside+Preston+Prime+Mall+Gachibowli+Hyderabad+500032"
               target="_blank"
               rel="noreferrer"
               className="contact-directory-action"
