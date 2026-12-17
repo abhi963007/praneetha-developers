@@ -359,7 +359,7 @@
 /* ── Project title ── */
 .hero-launch__text {
   position: absolute;
-  top: 39%;
+  top: 24%;
   right: 3.8%;
   width: 38.5%;
   text-align: center;
@@ -373,6 +373,20 @@
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(closest-side, rgba(255, 232, 190, 0.5), rgba(255, 232, 190, 0));
+}
+
+.hero-launch__quote {
+  margin: 0 0 clamp(14px, 2.4vh, 30px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(18px, min(2.05vw, 3.7vh), 40px);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.18;
+  color: var(--hero-green);
+}
+
+.hero-launch__quote span {
+  display: block;
 }
 
 .hero-launch__eyebrow {
@@ -479,7 +493,7 @@
 }
 
 @media (max-aspect-ratio: 3/2) {
-  .hero-launch__text { top: 31%; }
+  .hero-launch__text { top: 19%; }
 }
 
 /* Phones and upright tablets: plaque, title, villa, strip stacked from the top */
@@ -506,7 +520,7 @@
   }
 
   .hero-launch__text {
-    top: 19%;
+    top: 14%;
     right: auto;
     left: 50%;
     width: min(600px, calc(100% - 32px));
@@ -515,6 +529,11 @@
 
   .hero-launch__headline {
     font-size: clamp(30px, min(9.4vw, 6vh), 66px);
+  }
+
+  .hero-launch__quote {
+    font-size: clamp(17px, 4.9vw, 32px);
+    margin-bottom: clamp(12px, 2.2vw, 22px);
   }
 
   .hero-launch__eyebrow {

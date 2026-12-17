@@ -75,7 +75,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
         <Link
           to="/property/lakshmi-nivas-kardanur"
           className="hero-launch"
-          aria-label="New Launch: Praneeta's Lakshmi Homes, Kardanur - Isnapur Radial Road. Kokapet - Kollur - Velimela - Kardanur - Lakshmi Homes, Growth Belt of West Hyderabad. View project"
+          aria-label="A Millionaire's Neighbourhood. A Middle-Class Family's Dream Home. New Launch: Praneeta's Lakshmi Homes, Kardanur - Isnapur Radial Road. Kokapet - Kollur - Velimela - Kardanur - Lakshmi Homes, Growth Belt of West Hyderabad. View project"
         >
           <div className="hero-launch__plaque">
             <p className="hero-launch__plaque-title">Kokapet - Kollur - Velimela - Kardanur - Lakshmi Homes</p>
@@ -84,6 +84,10 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
             </p>
           </div>
           <div className="hero-launch__text">
+            <p className="hero-launch__quote">
+              <span>A Millionaire&rsquo;s Neighbourhood.</span>
+              <span>A Middle-Class Family&rsquo;s Dream Home.</span>
+            </p>
             <p className="hero-launch__eyebrow">
               <HeroFlourish />
               <span>NEW LAUNCH</span>
