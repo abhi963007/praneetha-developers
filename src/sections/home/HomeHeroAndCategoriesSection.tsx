@@ -75,10 +75,10 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
         <Link
           to="/property/lakshmi-nivas-kardanur"
           className="hero-launch"
-          aria-label="New Launch: Praneeta's Lakshmi Homes, Kardanur - Isnapur Radial Road. Kokapet - Velimela - Kardanur - Lakshmi Homes, Growth Belt of West Hyderabad. View project"
+          aria-label="New Launch: Praneeta's Lakshmi Homes, Kardanur - Isnapur Radial Road. Kokapet - Kollur - Velimela - Kardanur - Lakshmi Homes, Growth Belt of West Hyderabad. View project"
         >
           <div className="hero-launch__plaque">
-            <p className="hero-launch__plaque-title">Kokapet - Velimela - Kardanur - Lakshmi Homes</p>
+            <p className="hero-launch__plaque-title">Kokapet - Kollur - Velimela - Kardanur - Lakshmi Homes</p>
             <p className="hero-launch__plaque-sub">
               <span>Growth Belt of West Hyderabad</span>
             </p>

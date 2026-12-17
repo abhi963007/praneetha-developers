@@ -494,7 +494,7 @@
   }
 
   .hero-launch__plaque-title {
-    font-size: clamp(14px, 4.3vw, 29px);
+    font-size: clamp(12px, 3.7vw, 27px);
     white-space: nowrap;
   }
 
@@ -568,5 +568,13 @@
     min-height: calc(2 * 1.4em) !important;
     display: flex !important;
     align-items: flex-end !important;
+  }
+}
+
+/* Safety net on very narrow phones: wrap rather than overflow the plaque */
+@media (max-width: 479px) {
+  .hero-launch__plaque-title {
+    white-space: normal;
+    text-wrap: balance;
   }
 }
