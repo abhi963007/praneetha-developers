@@ -75,10 +75,10 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
         <Link
           to="/property/lakshmi-nivas-kardanur"
           className="hero-launch"
-          aria-label="New Launch: Praneeta's Lakshmi Homes, Kardanur - Isnapur Radial Road. Kokapet - Velimala - Kardanur, Growth Belt of West Hyderabad. View project"
+          aria-label="New Launch: Praneeta's Lakshmi Homes, Kardanur - Isnapur Radial Road. Kokapet - Velimela - Kardanur - Lakshmi Homes, Growth Belt of West Hyderabad. View project"
         >
           <div className="hero-launch__plaque">
-            <p className="hero-launch__plaque-title">Kokapet - Velimala - Kardanur</p>
+            <p className="hero-launch__plaque-title">Kokapet - Velimela - Kardanur - Lakshmi Homes</p>
             <p className="hero-launch__plaque-sub">
               <span>Growth Belt of West Hyderabad</span>
             </p>
@@ -96,13 +96,6 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
             <p className="hero-launch__subtitle">Kardanur - Isnapur Radial Road</p>
             <p className="hero-launch__drive">5 mins drive from Exit 2A</p>
           </div>
-          <p className="hero-launch__corridor">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z" />
-              <circle cx="12" cy="9.5" r="2.5" />
-            </svg>
-            <span>Kokapet - Kollur - Velimela - Kardanur - Lakshmi Homes</span>
-          </p>
         </Link>
       </HeroSlider>
       {afterHero}
