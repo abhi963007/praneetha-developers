@@ -2,7 +2,8 @@
   "redirects": [
     { "source": "/property", "destination": "/properties", "permanent": false },
     { "source": "/property/", "destination": "/properties", "permanent": false },
-    { "source": "/property/villa-project-kodikal-sheriguda", "destination": "/property/villa-project-kodakal-sheriguda", "permanent": true }
+    { "source": "/property/villa-project-kodikal-sheriguda", "destination": "/property/villa-project-kondakal-sheriguda", "permanent": true },
+    { "source": "/property/villa-project-kodakal-sheriguda", "destination": "/property/villa-project-kondakal-sheriguda", "permanent": true }
   ],
   "rewrites": [
     { "source": "/((?!api/).*)", "destination": "/index.html" }
