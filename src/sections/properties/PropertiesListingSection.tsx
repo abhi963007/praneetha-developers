@@ -78,7 +78,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       'Bang on 100 ft Radial Road',
       '40 ft Spinal & 30 ft Internal Roads',
       'Grand Clubhouse & Open Greens',
-      'Easy Access to Kollur & Mokila',
+      'Easy access to Kollur, Mokila, and Kardanur',
     ],
     // Renders supplied by Karthik on 16 Dec 2026 (replace the earlier elevations).
     // PENDING (Karthik): entrance arch visuals. Add them to `slides` below.
@@ -87,7 +87,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       '5 mins drive from Exit 2A',
       '40 ft Spinal & 30 ft Internal Roads',
       'Grand Clubhouse & Open Greens',
-      'Easy Access to Kollur & Mokila',
+      'Easy access to Kollur, Mokila, and Kardanur',
     ],
     slides: [
       { src: '/images/projects/lakshmi/elevation-east-day.webp', srcSet: '/images/projects/lakshmi/elevation-east-day.webp 2400w', label: 'East Facing Villa — Day View' },
