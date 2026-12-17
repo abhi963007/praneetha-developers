@@ -733,7 +733,7 @@ export function ContactFormSection() {
               Praneeta Developers, Vista Hermosa – Lumbini Enclave, Backside Preston Prime Mall, Gachibowli, Hyderabad, Telangana 500032
             </p>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Vista+Hermosa+Lumbini+Enclave+Backside+Preston+Prime+Mall+Gachibowli+Hyderabad+500032"
+              href="https://www.google.com/maps/search/?api=1&query=17.432022,78.374023"
               target="_blank"
               rel="noreferrer"
               className="contact-directory-action"
