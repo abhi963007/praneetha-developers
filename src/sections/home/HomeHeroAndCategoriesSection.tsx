@@ -98,7 +98,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
             </h1>
             <span className="hero-launch__rule" aria-hidden="true" />
             <p className="hero-launch__subtitle">Kardanur - Isnapur Radial Road</p>
-            <p className="hero-launch__drive">5 mins drive from Exit 2A</p>
+            <p className="hero-launch__drive">5 mins from ORR Exit 2A</p>
           </div>
         </Link>
       </HeroSlider>
