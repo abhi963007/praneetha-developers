@@ -572,13 +572,13 @@ export function ContactFormSection() {
           <div className="contact-map-header">
             <div className="contact-map-heading-wrap">
               <span className="contact-map-eyebrow">Location &amp; Directions</span>
-              <h3 className="contact-map-title">Explore Mokila – Shankarpally Corridor</h3>
+              <h3 className="contact-map-title">Praneeta&rsquo;s Lakshmi Homes, Kardanur</h3>
               <p className="contact-map-subtitle">
-                10–15 min from ORR Exit 2 (Kollur) &amp; Kokapet Neopolis · Pin: 17.4560614, 78.1985395
+                5 mins from ORR Exit 2A · Kardanur – Isnapur Radial Road · Pin: 17.522731, 78.196989
               </p>
             </div>
             <a
-              href="https://maps.app.goo.gl/NThjHwjhG3vtiV83A?g_st=ic"
+              href="https://maps.app.goo.gl/7WyuP9pUnumiJ32u6"
               target="_blank"
               rel="noreferrer"
               className="contact-map-cta"
@@ -589,8 +589,8 @@ export function ContactFormSection() {
           </div>
           <div className="contact-map-iframe-wrap">
             <iframe
-              title="Praneeta Developers Location Map"
-              src="https://www.google.com/maps?q=17.4560614,78.1985395&z=16&output=embed"
+              title="Praneeta Lakshmi Homes Location Map"
+              src="https://www.google.com/maps?q=17.522731,78.196989&z=16&output=embed"
               className="contact-map-iframe"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
