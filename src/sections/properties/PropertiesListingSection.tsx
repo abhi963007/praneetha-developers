@@ -39,6 +39,8 @@ export interface PropertyItem {
   mapUrl?: string;
   slides: PropertySlide[];
   floorPlans?: PropertyFloorPlan[];
+  /** Set to false to hide the Floor Plans & Master Layout block (data is kept). */
+  showFloorPlans?: boolean;
   /** Route / location map shown in its own "Location & Connectivity" section. */
   routeMap?: PropertyFloorPlan;
 }
@@ -101,6 +103,8 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       { src: '/images/projects/lakshmi/clubhouse-day.webp', srcSet: '/images/projects/lakshmi/clubhouse-day.webp 2400w', label: 'Clubhouse — Day View' },
       { src: '/images/projects/lakshmi/clubhouse-night.webp', srcSet: '/images/projects/lakshmi/clubhouse-night.webp 2400w', label: 'Clubhouse — Night View' },
     ],
+    // Floor Plans & Master Layout section temporarily hidden on the page (images kept for later).
+    showFloorPlans: false,
     floorPlans: [
       { label: 'Total Layout Plan', src: '/images/projects/lakshmi/total-layout-plan.webp' },
       { label: 'East Facing Villa Plan', src: '/images/projects/lakshmi/floor-plan-east.webp' },
@@ -929,7 +933,9 @@ export function PropertiesListingSection() {
               </section>
             )}
 
-            {selectedProperty.floorPlans && selectedProperty.floorPlans.length > 0 && (
+            {selectedProperty.showFloorPlans !== false &&
+              selectedProperty.floorPlans &&
+              selectedProperty.floorPlans.length > 0 && (
               <div className="prop-detail__plans">
                 <div className="prop-detail__plans-header">
                   <h3 className="prop-detail__plans-title">Floor Plans &amp; Master Layout</h3>
