@@ -105,7 +105,8 @@ export function HomeLocationAdvantageSection() {
             <p className="section-subtitle">Location Advantage</p>
           </div>
           <h2 id="home-location-heading" className="section-title">
-            Kokapet - Kollur - Velimela - Kardanur - Lakshmi Homes
+            <span className="home-loc-heading-line">Kokapet - Kollur - Velimela - Kardanur</span>
+            <span className="home-loc-heading-line">Lakshmi Homes</span>
           </h2>
           <p className="home-loc-lead">
             Anchored near Kardanur with effortless access to Kollur and Mokila—connecting low-density villa living with West Hyderabad’s prime financial and technology hubs.
