@@ -571,7 +571,7 @@ export function ContactFormSection() {
         >
           <div className="contact-map-header">
             <div className="contact-map-heading-wrap">
-              <span className="contact-map-eyebrow">Location &amp; Directions</span>
+              <span className="contact-map-eyebrow">Lakshmi Homes Project Location</span>
               <h3 className="contact-map-title">Praneeta&rsquo;s Lakshmi Homes, Kardanur</h3>
               <p className="contact-map-subtitle">
                 5 mins from ORR Exit 2A · Kardanur – Isnapur Radial Road · Pin: 17.522731, 78.196989

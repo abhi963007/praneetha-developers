@@ -60,7 +60,7 @@ export function createServer(options = {}) {
         phone: '+91 62932 22333',
         altPhone: '+91 62932 22333',
         address: '6-109, Mokila Village, Shankarpally Mandal, Hyderabad – 501203',
-        rera: ['P02400009246', 'P02400006593', 'P02400009069'],
+        rera: ['P02400009246', 'P02400006593', 'P02400009069', 'P02400011518'],
       },
       pages: ['/', '/about-us', '/properties', '/gallery', '/become-a-partner', '/blogs', '/contact-us'],
     });

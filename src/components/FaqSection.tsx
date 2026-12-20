@@ -14,7 +14,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What are the key highlights and road infrastructure of Praneeta's Lakshmi Homes?",
-    a: "Praneeta's Lakshmi Homes is a master-planned G+1 luxury gated villa community featuring a 40 ft spinal master road, 30 ft internal residential avenues, underground utilities, landscaped green corridors, and a grand residents clubhouse.",
+    a: "Praneeta's Lakshmi Homes is a master-planned G+1 luxury gated villa community featuring a 60 ft spinal master road with 40 ft and 30 ft internal residential avenues, underground utilities, landscaped green corridors, and a grand residents clubhouse.",
   },
   {
     q: "Is Praneeta's Lakshmi Homes HMDA and TG-RERA compliant with home loan options?",

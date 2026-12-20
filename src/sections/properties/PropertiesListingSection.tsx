@@ -64,21 +64,21 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     badge: 'New Launch',
     isNewLaunch: true,
     rooms: 'G+1 Luxury Villas',
-    sqft: '40 ft Spinal · 30 ft Avenues',
+    sqft: '60 ft, 40 ft & 30 ft Roads',
     location: 'Kardanur - Isnapur Radial Road',
     name: "Praneeta's Lakshmi Homes",
     price: 'Kardanur - Isnapur Radial Road',
     sublabel: 'New Launch · Clubhouse',
     scale: 'Master-Planned G+1 Gated Villa Community',
     handover: 'Ongoing (New Launch)',
-    rera: 'HMDA & TG-RERA Compliant',
+    rera: 'File No: 028775/HMDA/05772/SWDL/SKP2/2026',
     overview:
-      "Praneeta's Lakshmi Homes is our flagship, newly launched G+1 luxury gated villa community, strategically positioned in the Kokapet – Velimela – Kardanur growth belt of West Hyderabad. It is Bang on 100 ft Radial Road, with the road running directly along the front of the project. Designed around a 40 ft spinal master road, 30 ft internal residential avenues, landscaped green corridors, underground utilities, and a grand residents clubhouse, it brings low-density villa living just a 5-minute drive from ORR Exit 2A, with Kokapet Neopolis and the Financial District close by.",
+      "Praneeta's Lakshmi Homes is our flagship, newly launched G+1 luxury gated villa community, strategically positioned in the Kokapet - Kollur - Velimela - Kardanur - Lakshmi Homes growth belt of West Hyderabad. It is Bang on 100 ft Radial Road, with the road running directly along the front of the project. Designed around a 60 ft spinal master road with 40 ft and 30 ft internal residential avenues, landscaped green corridors, underground utilities, and a grand residents clubhouse, it brings low-density villa living just a 5-minute drive from ORR Exit 2A, with Kokapet Neopolis and the Financial District close by.",
     highlights: [
       'New Launch',
       'G+1 Luxury Villas',
       'Bang on 100 ft Radial Road',
-      '40 ft Spinal & 30 ft Internal Roads',
+      '60 ft Spinal, 40 ft & 30 ft Roads',
       'Grand Clubhouse & Open Greens',
       'Easy access to Kollur, Mokila, and Kardanur',
     ],
@@ -87,7 +87,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     detailHighlights: [
       'Bang on 100 ft Radial Road',
       '5 mins drive from Exit 2A',
-      '40 ft Spinal & 30 ft Internal Roads',
+      '60 ft Spinal, 40 ft & 30 ft Roads',
       'Grand Clubhouse & Open Greens',
       'Easy access to Kollur, Mokila, and Kardanur',
     ],
@@ -172,7 +172,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
   {
     slug: 'santorini-villas-mokila',
     categorySlug: 'ongoing',
-    badge: 'Dec 2027 · Under-Construction',
+    badge: 'Dec 2027 · RERA P02400009246',
     rooms: '5 BHK · 231 Villas',
     sqft: '3,277–4,051 sqft',
     location: 'Mokila, West Hyderabad',
@@ -181,6 +181,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     sublabel: '23 Acres · Home Theatre',
     scale: '23 Acres · 231 Villas',
     handover: 'December 2027 (Under-Construction)',
+    rera: 'TG-RERA: P02400009246',
     overview:
       'Inspired by the iconic Greek architecture of Santorini, this 23-acre Mokila community offers whitewashed facades, blue accents, landscaped parks, and dedicated in-villa home theatre rooms.',
     highlights: ['222 & 267 Sq.Yds', '3,277 & 4,051 Sft', 'Dedicated Home Theatre', 'EV Charging & Clubhouse', '10 Min to ORR Exit 2'],
@@ -197,7 +198,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
   {
     slug: 'meridian-kondakal',
     categorySlug: 'ongoing',
-    badge: 'Dec 2028 · Under-Construction',
+    badge: 'Dec 2028 · RERA P02400011518',
     rooms: '3 BHK · 88 Flats',
     sqft: '1,900 / 2,250 / 2,750 sqft',
     location: 'Kondakal, Near Mokila, Hyderabad',
@@ -206,6 +207,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     sublabel: '11 Floors · 243 Parks',
     scale: '0.98 Acre · 1 Tower · 11 Floors · 88 Units',
     handover: 'December 2028 (Under-Construction)',
+    rera: 'TG-RERA: P02400011518',
     overview:
       'An 11-floor luxury 3 BHK residential tower in Kondakal Extension near Mokila featuring 8 spacious flats per floor, 3 high-speed passenger lifts + 1 fire lift, exclusive clubhouse, 7m perimeter driveway, and 243 car parks across 2 basements.',
     highlights: ['8 Flats / Floor', '3 High-Speed + 1 Fire Lift', '1,900 / 2,250 / 2,750 Sft', '243 Basement Car Parks', 'Exclusive Clubhouse'],
