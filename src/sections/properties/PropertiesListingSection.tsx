@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { Fragment, useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CATEGORY_LINKS } from '../../types/site';
 import '../home/home-properties.css';
@@ -876,7 +876,9 @@ export function PropertiesListingSection() {
                   <div>
                     <span className="prop-detail__spec-label">Approvals / Handover</span>
                     <span className="prop-detail__spec-val">
-                      {selectedProperty.rera || selectedProperty.handover}
+                      {(selectedProperty.rera || selectedProperty.handover || '')
+                        .split('/')
+                        .map((part, i) => (i === 0 ? part : <Fragment key={i}>/<wbr />{part}</Fragment>))}
                     </span>
                   </div>
                 </div>
