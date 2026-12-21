@@ -303,7 +303,7 @@ export function BecomePartnerSection() {
                 <span className="partner-aside-kicker">Direct Leadership Desk</span>
                 <div className="partner-aside-links">
                   <a href="tel:+916293222333" className="partner-aside-link">
-                    +91 62932 22333
+                    +91 6293 222 333
                   </a>
                   <span style={{ color: 'rgba(255,255,255,0.35)' }} aria-hidden="true">
                     /
@@ -496,7 +496,7 @@ export function BecomePartnerSection() {
 
             {status === 'error' && (
               <div className="partner-status-box partner-status-box--error" role="alert">
-                Something went wrong while submitting your inquiry. Please call +91 62932 22333.
+                Something went wrong while submitting your inquiry. Please call +91 6293 222 333.
               </div>
             )}
           </div>

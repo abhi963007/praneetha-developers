@@ -71,7 +71,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     sublabel: 'New Launch · Clubhouse',
     scale: 'Master-Planned G+1 Gated Villa Community',
     handover: 'Ongoing (New Launch)',
-    rera: 'HMDA Submission File No: 028775/HMDA/05772/SWDL/SKP2/2026',
+    rera: 'HMDA Permission Submission File No: 028775/HMDA/05772/SWDL/SKP2/2026',
     overview:
       "Praneeta's Lakshmi Homes is our flagship, newly launched G+1 luxury gated villa community, strategically positioned in the Kokapet - Kollur - Velimela - Kardanur - Lakshmi Homes growth belt of West Hyderabad. It is Bang on 100 ft Radial Road, with the road running directly along the front of the project. Designed around a 60 ft spinal master road with 40 ft and 30 ft internal residential avenues, landscaped green corridors, underground utilities, and a grand residents clubhouse, it brings low-density villa living just a 5-minute drive from ORR Exit 2A, with Kokapet Neopolis and the Financial District close by.",
     highlights: [

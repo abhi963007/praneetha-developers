@@ -300,7 +300,7 @@ export function ContactFormSection() {
                 <span className="contact-aside-kicker">Direct Sales Desk</span>
                 <div className="contact-aside-links">
                   <a href="tel:+916293222333" className="contact-aside-link">
-                    +91 62932 22333
+                    +91 6293 222 333
                   </a>
                 </div>
               </div>
@@ -558,7 +558,7 @@ export function ContactFormSection() {
               style={{ display: status === 'error' ? 'block' : undefined }}
             >
               <div className="text-block">
-                Oops! Something went wrong while submitting the form. Please call +91 62932 22333.
+                Oops! Something went wrong while submitting the form. Please call +91 6293 222 333.
               </div>
             </div>
           </div>
@@ -616,7 +616,7 @@ export function ContactFormSection() {
             <span className="contact-directory-kicker">Phone &amp; WhatsApp</span>
             <div className="contact-directory-body">
               <a href="tel:+916293222333" className="contact-directory-primary">
-                +91 62932 22333
+                +91 6293 222 333
               </a>
               <a
                 href="https://wa.me/916293222333"

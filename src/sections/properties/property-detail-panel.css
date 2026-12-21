@@ -322,6 +322,7 @@
   font-size: 14.5px;
   font-weight: 400;
   color: #1c1c1a;
+  overflow-wrap: anywhere;
 }
 
 .prop-detail__chips {
