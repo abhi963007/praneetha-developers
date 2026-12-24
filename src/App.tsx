@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { LeadSourceTracker } from './lib/leadSource';
 import { AboutPage } from './pages/AboutPage';
 import { BecomePartnerPage } from './pages/BecomePartnerPage';
 import { ContactPage } from './pages/ContactPage';
@@ -11,6 +12,7 @@ import { PropertiesPage } from './pages/PropertiesPage';
 export function App() {
   return (
     <BrowserRouter>
+      <LeadSourceTracker />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/home" element={<HomePage />} />

@@ -1,41 +1,30 @@
 import cors from 'cors';
 import express from 'express';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { storeFromEnv, submitLead } from './lib/leads.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const DEFAULT_DATA_FILE = path.join(__dirname, 'data', 'submissions.json');
-const EMAIL_RE = /^\S+@\S+\.\S+$/;
+const DEFAULT_DATA_FILE = path.join(__dirname, 'data', 'leads.json');
 
-function readStore(dataFile) {
-  try {
-    if (!fs.existsSync(dataFile)) {
-      return { contacts: [], newsletter: [], channelPartners: [] };
-    }
-    const parsed = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
-    return {
-      contacts: Array.isArray(parsed.contacts) ? parsed.contacts : [],
-      newsletter: Array.isArray(parsed.newsletter) ? parsed.newsletter : [],
-      channelPartners: Array.isArray(parsed.channelPartners) ? parsed.channelPartners : [],
-    };
-  } catch {
-    return { contacts: [], newsletter: [], channelPartners: [] };
-  }
-}
-
-function writeStore(dataFile, store) {
-  fs.mkdirSync(path.dirname(dataFile), { recursive: true });
-  const tmpFile = `${dataFile}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(store, null, 2) + '\n', 'utf8');
-  fs.renameSync(tmpFile, dataFile);
+/** Local development without Supabase: leads go to a JSON file. Never used on Vercel. */
+function fileStore(dataFile) {
+  const read = () => (fs.existsSync(dataFile) ? JSON.parse(fs.readFileSync(dataFile, 'utf8')) : []);
+  return {
+    async insert(row) {
+      fs.mkdirSync(path.dirname(dataFile), { recursive: true });
+      fs.writeFileSync(dataFile, JSON.stringify([...read(), row], null, 2) + '\n', 'utf8');
+    },
+  };
 }
 
 export function createServer(options = {}) {
-  const dataFile = options.dataFile || DEFAULT_DATA_FILE;
+  const store = options.dataFile
+    ? fileStore(options.dataFile)
+    : storeFromEnv() || fileStore(DEFAULT_DATA_FILE);
   const app = express();
 
   app.use(cors());
@@ -66,121 +55,17 @@ export function createServer(options = {}) {
     });
   });
 
-  app.post('/api/contact', (req, res) => {
-    const body = req.body && typeof req.body === 'object' ? req.body : {};
-    const firstName = String(body.firstName || '').trim();
-    const lastName = String(body.lastName || '').trim();
-    const email = String(body.email || '').trim();
-    const phone = String(body.phone || '').trim();
-    const interest = String(body.interest || '').trim();
-    const message = String(body.message || '').trim();
-    const consent = body.consent === true;
-
-    if (!firstName || !lastName || !EMAIL_RE.test(email) || !phone || !interest || !message || !consent) {
-      return res.status(400).json({
-        ok: false,
-        error: 'All contact fields, valid email, and consent are required.',
-      });
-    }
-
-    const entry = {
-      id: crypto.randomUUID(),
-      firstName,
-      lastName,
-      email,
-      phone,
-      interest,
-      message,
-      consent: true,
-      createdAt: new Date().toISOString(),
-    };
-
-    const store = readStore(dataFile);
-    store.contacts.push(entry);
-    writeStore(dataFile, store);
-
-    return res.status(201).json({
-      ok: true,
-      id: entry.id,
-      createdAt: entry.createdAt,
+  const forms = {
+    '/api/contact': 'enquiry',
+    '/api/channel-partners': 'partner',
+    '/api/newsletter': 'newsletter',
+  };
+  for (const [route, form] of Object.entries(forms)) {
+    app.post(route, async (req, res) => {
+      const out = await submitLead(form, req.body, store);
+      res.status(out.status).json(out.json);
     });
-  });
-
-  app.post('/api/newsletter', (req, res) => {
-    const body = req.body && typeof req.body === 'object' ? req.body : {};
-    const email = String(body.email || '').trim();
-
-    if (!EMAIL_RE.test(email)) {
-      return res.status(400).json({
-        ok: false,
-        error: 'A valid email address is required.',
-      });
-    }
-
-    const entry = {
-      id: crypto.randomUUID(),
-      email,
-      createdAt: new Date().toISOString(),
-    };
-
-    const store = readStore(dataFile);
-    store.newsletter.push(entry);
-    writeStore(dataFile, store);
-
-    return res.status(201).json({
-      ok: true,
-      id: entry.id,
-      createdAt: entry.createdAt,
-    });
-  });
-
-  app.post('/api/channel-partners', (req, res) => {
-    const body = req.body && typeof req.body === 'object' ? req.body : {};
-    const fullName = String(body.fullName || '').trim();
-    const phone = String(body.phone || '').trim();
-    const email = String(body.email || '').trim();
-    const opportunity = String(body.opportunity || body.partnerType || '').trim();
-    const projectDetails = String(body.projectDetails || body.preferredProject || body.notes || '').trim();
-    const notes = String(body.notes || '').trim();
-    const consent = body.consent === true;
-
-    if (
-      !fullName ||
-      !phone ||
-      phone.replace(/\D/g, '').length < 7 ||
-      !EMAIL_RE.test(email) ||
-      !opportunity ||
-      !projectDetails ||
-      !consent
-    ) {
-      return res.status(400).json({
-        ok: false,
-        error: 'Full name, valid phone, valid email, collaboration opportunity, land/project details, and consent are required.',
-      });
-    }
-
-    const entry = {
-      id: crypto.randomUUID(),
-      fullName,
-      phone,
-      email,
-      opportunity,
-      projectDetails,
-      notes,
-      consent: true,
-      createdAt: new Date().toISOString(),
-    };
-
-    const store = readStore(dataFile);
-    store.channelPartners.push(entry);
-    writeStore(dataFile, store);
-
-    return res.status(201).json({
-      ok: true,
-      id: entry.id,
-      createdAt: entry.createdAt,
-    });
-  });
+  }
 
   const distDir = path.join(PROJECT_ROOT, 'dist');
   const distIndex = path.join(distDir, 'index.html');

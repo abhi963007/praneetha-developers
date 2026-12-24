@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { PAGE_META } from '../../types/site';
+import { getLeadSource } from '../../lib/leadSource';
 import './contact-cards.css';
 
 const PROPERTY_INTERESTS = [
@@ -249,6 +250,7 @@ export function ContactFormSection() {
           interest,
           message,
           consent,
+          source: getLeadSource(true),
         }),
       });
       if (!response.ok) {

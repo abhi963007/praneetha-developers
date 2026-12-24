@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FOOTER_CATEGORY_LINKS, FOOTER_LINKS, isRouteActive } from '../types/site';
 import './footer-custom.css';
+import { getLeadSource } from '../lib/leadSource';
 
 interface FooterProps {
   variant?: 'base' | 'sticky';
@@ -31,7 +32,7 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim() }),
+        body: JSON.stringify({ email: email.trim(), source: getLeadSource(false) }),
       });
       if (!res.ok) throw new Error('Request failed');
       setStatus('success');

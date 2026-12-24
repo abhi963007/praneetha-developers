@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import './become-partner.css';
+import { getLeadSource } from '../../lib/leadSource';
 
 const COLLABORATION_PILLARS = [
   {
@@ -230,6 +231,7 @@ export function BecomePartnerSection() {
           opportunity,
           projectDetails: projectDetails.trim(),
           consent: true,
+          source: getLeadSource(true),
         }),
       });
 

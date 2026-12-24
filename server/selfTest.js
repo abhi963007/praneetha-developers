@@ -47,6 +47,7 @@ try {
       interest: 'Buying a Property',
       message: 'Looking for a coastal villa.',
       consent: true,
+      source: { formPage: '/contact-us', sourcePage: '/property/lakshmi-nivas-kardanur' },
     }),
   });
   assert.equal(goodContactRes.status, 201);
@@ -95,13 +96,13 @@ try {
   assert.equal(partnerJson.ok, true);
   assert.ok(partnerJson.id);
 
-  const persisted = JSON.parse(fs.readFileSync(tempFile, 'utf8'));
-  assert.equal(persisted.contacts.length, 1);
-  assert.equal(persisted.contacts[0].email, 'arjun@example.com');
-  assert.equal(persisted.newsletter.length, 1);
-  assert.equal(persisted.newsletter[0].email, 'reader@example.com');
-  assert.equal(persisted.channelPartners.length, 1);
-  assert.equal(persisted.channelPartners[0].email, 'partner@example.com');
+  const leads = JSON.parse(fs.readFileSync(tempFile, 'utf8'));
+  assert.equal(leads.length, 3);
+  const enquiry = leads.find((l) => l.form === 'enquiry');
+  assert.equal(enquiry.name, 'Arjun Nair');
+  assert.equal(enquiry.source_page, '/property/lakshmi-nivas-kardanur');
+  assert.equal(leads.find((l) => l.form === 'partner').email, 'partner@example.com');
+  assert.equal(leads.find((l) => l.form === 'newsletter').email, 'reader@example.com');
 
   const spaRes = await fetch(`${baseUrl}/blogs`);
   assert.equal(spaRes.status, 200);
