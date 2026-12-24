@@ -29,7 +29,7 @@ a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .top :focus-visible { outline-color: #fff; }
 
-.wrap { width: min(1360px, 100%); margin: 0 auto; padding: 0 28px; }
+.wrap { width: 100%; padding: 0 20px; }
 .nowrap { white-space: nowrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .print-only { display: none; }
@@ -122,7 +122,7 @@ select {
 .bars b { font-weight: 600; }
 .none, .more { color: var(--muted); margin-top: 14px; }
 
-.list { margin: 16px 0 48px; }
+.list { margin: 16px 0 20px; }
 .tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .tools input { width: 260px; }
 .warn { margin-top: 12px; color: #9c2f22; }
@@ -157,6 +157,15 @@ mark { margin-left: 8px; padding: 1px 7px; border-radius: 5px; background: #dcef
 @media (min-width: 1101px) {
   .pie { flex-direction: column; align-items: stretch; gap: 14px; }
   .pie svg { width: 176px; align-self: center; }
+}
+
+/* Large monitors: use the extra width for the page list instead of stretching every card */
+@media (min-width: 1600px) {
+  .wrap { padding: 0 24px; }
+  .grid-charts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .grid-charts .card:last-child { grid-column: span 2; }
+  .grid-charts .card.two:last-child { grid-column: span 3; }
+  .chart { height: 320px; }
 }
 
 @media (max-width: 1100px) {

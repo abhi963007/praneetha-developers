@@ -44,7 +44,7 @@ export function TimeChart({ buckets, forms }: { buckets: Bucket[]; forms: LeadFo
   const [ref, width] = useWidth();
   const [active, setActive] = useState<number | null>(null);
 
-  const height = 260;
+  const height = window.innerWidth >= 1600 ? 320 : 260;
   const pad = { top: 14, right: 6, bottom: 28, left: 34 };
   const plotW = Math.max(0, width - pad.left - pad.right);
   const plotH = height - pad.top - pad.bottom;
