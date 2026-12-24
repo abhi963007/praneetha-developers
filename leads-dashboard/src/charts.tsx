@@ -15,16 +15,16 @@ export const CHANNEL_COLOR: Record<string, string> = {
 
 const percent = (n: number, total: number) => (total ? `${Math.round((n / total) * 100)}%` : '0%');
 
-function useWidth() {
+function useSize() {
   const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
+  const [size, setSize] = useState({ width: 0, height: 0 });
   useEffect(() => {
     if (!ref.current) return;
-    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
+    const ro = new ResizeObserver(([e]) => setSize({ width: e.contentRect.width, height: e.contentRect.height }));
     ro.observe(ref.current);
     return () => ro.disconnect();
   }, []);
-  return [ref, width] as const;
+  return [ref, size] as const;
 }
 
 /** Round axis steps so whole leads are never shown as fractions. */
@@ -41,13 +41,12 @@ function columnPath(x: number, y: number, w: number, h: number, rounded: boolean
 }
 
 export function TimeChart({ buckets, forms }: { buckets: Bucket[]; forms: LeadForm[] }) {
-  const [ref, width] = useWidth();
+  const [ref, { width, height }] = useSize();
   const [active, setActive] = useState<number | null>(null);
 
-  const height = window.innerWidth >= 1600 ? 320 : 260;
   const pad = { top: 14, right: 6, bottom: 28, left: 34 };
   const plotW = Math.max(0, width - pad.left - pad.right);
-  const plotH = height - pad.top - pad.bottom;
+  const plotH = Math.max(0, height - pad.top - pad.bottom);
   const ticks = axisTicks(Math.max(1, ...buckets.map((b) => b.total)));
   const max = ticks[ticks.length - 1];
   const band = plotW / buckets.length;
@@ -58,7 +57,7 @@ export function TimeChart({ buckets, forms }: { buckets: Bucket[]; forms: LeadFo
 
   return (
     <div className="chart" ref={ref} onMouseLeave={() => setActive(null)}>
-      {width > 0 && (
+      {width > 0 && height > 0 && (
         <svg width={width} height={height} role="img" aria-label="Leads over time">
           {ticks.map((t) => (
             <g key={t}>
@@ -189,7 +188,7 @@ export function BarList({ rows, onPick }: { rows: { label: string; count: number
     <ul className="bars">
       {rows.map((r) => (
         <li key={r.label}>
-          <button type="button" onClick={() => onPick(r.label)} title={`Show only leads from ${r.label}`}>
+          <button type="button" onClick={() => onPick(r.label)} title={`Show the leads from ${r.label}`}>
             <span className="bars-label">{r.label}</span>
             <span className="bars-track">
               <i style={{ width: `${(r.count / max) * 100}%` }} />

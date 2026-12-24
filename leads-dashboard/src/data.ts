@@ -16,6 +16,7 @@ export interface Lead {
   utm_source: string;
   utm_medium: string;
   utm_campaign: string;
+  deleted_at: string | null;
 }
 
 export const FORM_LABEL: Record<LeadForm, string> = {
@@ -88,7 +89,9 @@ export function periodRange(id: PeriodId, custom: Range, firstDay: string): Rang
 }
 
 export const rangeLabel = ({ from, to }: Range) =>
-  from === to ? formatDay(from) : `${formatDay(from)} to ${formatDay(to)}`;
+  from === to
+    ? formatDay(from)
+    : `${from.slice(0, 4) === to.slice(0, 4) ? shortDay.format(new Date(from)) : formatDay(from)} to ${formatDay(to)}`;
 
 /* ---------- Grouping over time ---------- */
 
@@ -224,3 +227,18 @@ export async function fetchAll(): Promise<Lead[]> {
   }
   return [...byId.values()];
 }
+
+/* ---------- Changing ---------- */
+
+async function change(method: 'PATCH' | 'DELETE', body: object) {
+  const res = await fetch('/api/leads', {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  }).catch(() => null);
+  if (res?.ok) return;
+  throw new Error(res?.status === 401 ? 'signed-out' : 'failed');
+}
+
+export const setTrashed = (ids: string[], deleted: boolean) => change('PATCH', { ids, deleted });
+export const eraseLeads = (ids: string[]) => change('DELETE', { ids });

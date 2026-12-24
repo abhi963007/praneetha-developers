@@ -29,5 +29,5 @@ export function App() {
 
   if (screen === 'sign-in') return <SignIn onDone={open} />;
   if (screen === 'set-passcode') return <SetPasscode setupKey={setupKey} onDone={open} onCancel={open} />;
-  return <Dashboard onSignedOut={toSignIn} onChangePasscode={() => setScreen('set-passcode')} />;
+  return <Dashboard onSignedOut={toSignIn} />;
 }

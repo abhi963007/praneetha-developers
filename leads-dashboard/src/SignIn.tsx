@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
-import { setPasscode, signIn } from './auth';
+import { WRONG, setPasscode, signIn } from './auth';
 
 const MIN_LENGTH = 8;
 
@@ -96,31 +96,63 @@ export function SignIn({ onDone }: { onDone: () => void }) {
   );
 }
 
-/** First-time setup (with the key from the setup link) and later passcode changes. */
-export function SetPasscode({ setupKey, onDone, onCancel }: { setupKey?: string; onDone: () => void; onCancel: () => void }) {
+/** First-time setup, with the key from the setup link. */
+export function SetPasscode({ setupKey, onDone, onCancel }: { setupKey: string; onDone: () => void; onCancel: () => void }) {
+  const form = usePasscodeForm(setupKey, onDone);
+  return (
+    <Shell title="Set your passcode" intro="You will use this passcode to open the leads dashboard from now on." onSubmit={form.submit}>
+      {form.fields}
+      <button type="button" className="link back" onClick={onCancel}>
+        I already have a passcode
+      </button>
+    </Shell>
+  );
+}
+
+/** The change form on the settings page. */
+export function ChangePasscode({ onDone }: { onDone: () => void }) {
+  const form = usePasscodeForm('', onDone);
+  return (
+    <form
+      className="passcode-form"
+      onSubmit={(e) => {
+        e.preventDefault();
+        form.submit();
+      }}
+    >
+      <input type="text" name="username" value="praneeta-leads" autoComplete="username" readOnly hidden />
+      {form.fields}
+    </form>
+  );
+}
+
+function usePasscodeForm(setupKey: string, onDone: () => void) {
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [again, setAgain] = useState('');
   const [problem, setProblem] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const submit = async () => {
+  const save = async () => {
     if (next.length < MIN_LENGTH) return setProblem(`Use at least ${MIN_LENGTH} characters.`);
-    if (next !== again) return setProblem('The two passcodes do not match.');
+    if (next !== again) return setProblem('The two new passcodes do not match.');
     setBusy(true);
     const failed = await setPasscode(setupKey || current, next);
     setBusy(false);
-    if (!failed) return onDone();
-    setProblem(setupKey && failed.startsWith('That passcode') ? 'This setup link has already been used. Sign in with your passcode.' : failed);
+    if (failed) {
+      const used = setupKey && failed === WRONG;
+      return setProblem(used ? 'This setup link has already been used. Sign in with your passcode.' : failed);
+    }
+    setProblem('');
+    setCurrent('');
+    setNext('');
+    setAgain('');
+    onDone();
   };
 
-  return (
-    <Shell
-      title={setupKey ? 'Set your passcode' : 'Change passcode'}
-      intro={setupKey ? 'You will use this passcode to open the leads dashboard from now on.' : 'Everyone will be signed out and will need the new passcode.'}
-      onSubmit={() => void submit()}
-    >
-      {!setupKey && <PasscodeField label="Current passcode" value={current} onChange={setCurrent} autoComplete="current-password" autoFocus />}
+  const fields = (
+    <>
+      {!setupKey && <PasscodeField label="Current passcode" value={current} onChange={setCurrent} autoComplete="current-password" />}
       <PasscodeField
         label="New passcode"
         value={next}
@@ -138,9 +170,7 @@ export function SetPasscode({ setupKey, onDone, onCancel }: { setupKey?: string;
       <button type="submit" className="btn solid submit" disabled={busy || !next || !again || (!setupKey && !current)}>
         {busy ? 'Saving…' : 'Save passcode'}
       </button>
-      <button type="button" className="link back" onClick={onCancel}>
-        {setupKey ? 'I already have a passcode' : 'Cancel'}
-      </button>
-    </Shell>
+    </>
   );
+  return { fields, submit: () => void save() };
 }
