@@ -6,7 +6,7 @@ import { ContactFormSection } from '../sections/contact/ContactFormSection';
 import { PAGE_META } from '../types/site';
 
 export function ContactPage() {
-  useWebflowPage(PAGE_META.contact.wfPage, PAGE_META.contact.title);
+  useWebflowPage(PAGE_META.contact.wfPage);
 
   return (
     <>

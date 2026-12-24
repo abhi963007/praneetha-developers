@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { LeadSourceTracker } from './lib/leadSource';
 import { AboutPage } from './pages/AboutPage';
 import { BecomePartnerPage } from './pages/BecomePartnerPage';
@@ -8,10 +9,20 @@ import { HomePage } from './pages/HomePage';
 import { InsightsPage } from './pages/InsightsPage';
 import { DisclaimerPage, PrivacyPolicyPage } from './pages/LegalPage';
 import { PropertiesPage } from './pages/PropertiesPage';
+import { applyHead } from './seo/head';
+import { getSeo } from './seo/meta';
 
-export function App() {
+/** Keeps the title, description and structured data right when moving between pages. */
+function SeoHead() {
+  const { pathname } = useLocation();
+  useEffect(() => applyHead(getSeo(pathname)), [pathname]);
+  return null;
+}
+
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
+      <SeoHead />
       <LeadSourceTracker />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -40,6 +51,14 @@ export function App() {
         <Route path="/instructions" element={<HomePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+    </>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

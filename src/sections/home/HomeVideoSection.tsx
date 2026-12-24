@@ -1,15 +1,36 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './home-video.css';
 
 export function HomeVideoSection() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
+
+  // The video is large, so it is fetched only when the visitor is about to reach it.
+  useEffect(() => {
+    if (!video.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: '1500px 0px' }
+    );
+    observer.observe(video.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="section p-zero home-video-sec">
       <div className="cta-wrap">
         <div className="cta-image-box">
           <div className="parallax-wrapper">
             <video
+              ref={video}
               className="parallax-image"
-              src="/video/timeless-architecture.mp4"
+              src={near ? '/video/timeless-architecture.mp4' : undefined}
+              poster={near ? '/video/timeless-architecture.webp' : undefined}
               autoPlay
               loop
               muted

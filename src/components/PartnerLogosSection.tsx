@@ -7,7 +7,7 @@ interface PartnerLogosSectionProps {
 
 const PROJECT_LOGOS = [
   { id: 'amity', name: 'Praneeta Amity Villas', logo: '/images/logos/amity-villas.png', to: '/property/amity-villas-mokila' },
-  { id: 'patio', name: 'The Patio Villas', logo: '/images/logos/the-patio.png', to: '/property/the-patio-mokila' },
+  { id: 'patio', name: 'The Patio Villas', logo: '/images/logos/the-patio.webp', to: '/property/the-patio-mokila' },
   { id: 'santorini', name: 'Santorini Villas', logo: '/images/logos/santorini-villas.png', to: '/property/santorini-villas-mokila' },
   { id: 'meridian', name: 'Praneeta Meridian', logo: '/images/logos/praneeta-meridian.svg', to: '/property/meridian-kondakal' },
   { id: 'singapore', name: 'Singapore Town', logo: '/images/logos/singapore-town.png', to: '/property/singapur-town-phase-2' },

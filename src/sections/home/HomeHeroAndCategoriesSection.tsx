@@ -12,13 +12,13 @@ const HERO_SLIDES = [
 
 const PRIMARY_CATEGORIES = [
   {
-    to: '/property/lakshmi-nivas-kardanur',
+    to: '/property/lakshmi-homes-kardanur',
     title: 'New Launch',
     subtitle: "Praneeta's Lakshmi Homes",
     tag: 'New Launch · Villas',
     image: '/images/projects/lakshmi/showcase-card.webp',
     links: [
-      { label: 'Lakshmi Homes', to: '/property/lakshmi-nivas-kardanur' },
+      { label: 'Lakshmi Homes', to: '/property/lakshmi-homes-kardanur' },
       { label: 'View All Ongoing', to: '/category/ongoing' },
     ],
   },
@@ -43,7 +43,7 @@ const PRIMARY_CATEGORIES = [
     title: 'Upcoming',
     subtitle: 'Mall & Multiplex\u00A0· Kondakal Villas\u00A0· High-Rise\u00A0· Sheriguda Villas',
     tag: 'Upcoming Portfolio',
-    image: '/images/portfolio-apartments.jpg',
+    image: '/images/portfolio-apartments.webp',
     links: [{ label: 'Explore Upcoming', to: '/category/upcoming' }],
   },
 ];
@@ -73,7 +73,7 @@ export function HomeHeroAndCategoriesSection({ afterHero }: HomeHeroAndCategorie
       <HeroSlider images={HERO_SLIDES}>
         {/* The whole banner is one link to the Lakshmi Homes project page. */}
         <Link
-          to="/property/lakshmi-nivas-kardanur"
+          to="/property/lakshmi-homes-kardanur"
           className="hero-launch"
           aria-label="A Millionaire's Neighbourhood. A Middle-Class Family's Dream Home. New Launch: Praneeta's Lakshmi Homes, Kardanur - Isnapur Radial Road. Kokapet - Kollur - Velimela - Kardanur - Lakshmi Homes, Growth Belt of West Hyderabad. View project"
         >

@@ -72,7 +72,7 @@ export function HomeHowWeWorkSection() {
         <div className="work-image-box">
           <div data-parallax="trigger" className="parallax-wrapper">
             <img
-              src="/images/how-we-work-villa.jpg"
+              src="/images/how-we-work-villa.webp"
               loading="lazy"
               data-parallax="target"
               alt="Praneeta Luxury Villa in Mokila"

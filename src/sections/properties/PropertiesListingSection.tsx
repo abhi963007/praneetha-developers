@@ -16,6 +16,8 @@ export interface PropertySlide {
 export interface PropertyFloorPlan {
   label: string;
   src: string;
+  /** What the image shows, when the label alone does not say it. */
+  alt?: string;
 }
 
 export interface PropertyItem {
@@ -45,6 +47,12 @@ export interface PropertyItem {
   routeMap?: PropertyFloorPlan;
 }
 
+/** Describes a project image for screen readers and image search. */
+function slideAlt(property: PropertyItem, index: number) {
+  const label = property.slides[index]?.label;
+  return `${label ? `${label}, ` : ''}${property.name}, ${property.location}${label ? '' : ` (image ${index + 1})`}`;
+}
+
 const LEGACY_CATEGORY_MAP: Record<string, string> = {
   'villas-ongoing': 'ongoing',
   apartments: 'ongoing',
@@ -59,7 +67,7 @@ function normalizeCategorySlug(raw: string): string {
 
 export const PROPERTIES_DATA: PropertyItem[] = [
   {
-    slug: 'lakshmi-nivas-kardanur',
+    slug: 'lakshmi-homes-kardanur',
     categorySlug: 'ongoing',
     badge: 'New Launch',
     isNewLaunch: true,
@@ -113,7 +121,7 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       { label: 'West Facing Villa — 3D Floor Plan', src: '/images/projects/lakshmi/floor-plan-west-3d.webp' },
     ],
     // PENDING (Rajnikanth via Karthik): redesigned route map. Replace this file, the layout stays the same.
-    routeMap: { label: 'Route Map & Location Plan', src: '/images/projects/lakshmi/route-map.webp' },
+    routeMap: { label: 'Route Map & Location Plan', src: '/images/projects/lakshmi/route-map.webp', alt: "Route map to Praneeta's Lakshmi Homes on the 100 ft Radial Road near Kardanur, showing ORR Exits 1, 2, 2A and 3, Isnapur, Muthangi, Patancheru, Nandigama, Shankarpally, Velimela, Kollur, Tellapur, Kokapet, the Financial District and Gachibowli toll gate" },
   },
   {
     slug: 'amity-villas-mokila',
@@ -215,13 +223,13 @@ export const PROPERTIES_DATA: PropertyItem[] = [
     slides: [
       { src: '/images/projects/meridian/showcase-card.webp', srcSet: '/images/projects/meridian/showcase-card.webp 1200w' },
       { src: '/images/projects/meridian/exterior-render.jpeg', srcSet: '/images/projects/meridian/exterior-render.jpeg 1200w' },
-      { src: '/images/projects/meridian/living-room.jpeg', srcSet: '/images/projects/meridian/living-room.jpeg 1200w' },
+      { src: '/images/projects/meridian/living-room.webp', srcSet: '/images/projects/meridian/living-room.webp 1200w' },
     ],
     floorPlans: [
-      { label: 'Master Floor Plan (8 Flats / Floor)', src: '/images/projects/meridian/master-plan.png' },
-      { label: 'Unit 01 — 2,750 Sq.ft (3 BHK)', src: '/images/projects/meridian/unit-01-2750.png' },
-      { label: 'Unit 02 & 03 — 1,900 Sq.ft (3 BHK)', src: '/images/projects/meridian/unit-02-03-1900.png' },
-      { label: 'Unit 06 & 07 — 2,250 Sq.ft (3 BHK)', src: '/images/projects/meridian/unit-06-07-2250.png' },
+      { label: 'Master Floor Plan (8 Flats / Floor)', src: '/images/projects/meridian/master-plan.webp' },
+      { label: 'Unit 01 — 2,750 Sq.ft (3 BHK)', src: '/images/projects/meridian/unit-01-2750.webp' },
+      { label: 'Unit 02 & 03 — 1,900 Sq.ft (3 BHK)', src: '/images/projects/meridian/unit-02-03-1900.webp' },
+      { label: 'Unit 06 & 07 — 2,250 Sq.ft (3 BHK)', src: '/images/projects/meridian/unit-06-07-2250.webp' },
     ],
   },
   {
@@ -241,14 +249,14 @@ export const PROPERTIES_DATA: PropertyItem[] = [
       'Crafted in association with Tricore Projects Pvt Ltd in West Hyderabad, Phase-2 features 35 HMDA & TS-RERA approved G+2 4 BHK villas on 150 Sq.Yds plots with terrace home theatre, gym, banquet hall, yoga area, and convenient connectivity to the Kondakal IT SEZ and Mokila corridor.',
     highlights: ['G+2 4 BHK (150 Sq.Yds)', 'East 2,290 / West 2,323 Sft', 'Home Theatre on Terrace', 'Gym & Banquet Hall', '12 Min to Kondakal IT SEZ'],
     slides: [
-      { src: '/images/projects/pst2/street-view.png', srcSet: '/images/projects/pst2/street-view.png 1200w' },
-      { src: '/images/projects/pst2/villa-09.png', srcSet: '/images/projects/pst2/villa-09.png 1200w' },
-      { src: '/images/projects/pst2/amenity-banquet.png', srcSet: '/images/projects/pst2/amenity-banquet.png 1200w' },
+      { src: '/images/projects/pst2/street-view.webp', srcSet: '/images/projects/pst2/street-view.webp 1200w' },
+      { src: '/images/projects/pst2/villa-09.webp', srcSet: '/images/projects/pst2/villa-09.webp 1200w' },
+      { src: '/images/projects/pst2/amenity-banquet.webp', srcSet: '/images/projects/pst2/amenity-banquet.webp 1200w' },
     ],
     floorPlans: [
-      { label: 'Approved Site Layout (35 Plots)', src: '/images/projects/pst2/master-layout.png' },
-      { label: 'East Facing — 2,290 Sq.ft (G+2)', src: '/images/projects/pst2/floor-plan-east.png' },
-      { label: 'West Facing — 2,323 Sq.ft (G+2)', src: '/images/projects/pst2/floor-plan-west.png' },
+      { label: 'Approved Site Layout (35 Plots)', src: '/images/projects/pst2/master-layout.webp' },
+      { label: 'East Facing — 2,290 Sq.ft (G+2)', src: '/images/projects/pst2/floor-plan-east.webp' },
+      { label: 'West Facing — 2,323 Sq.ft (G+2)', src: '/images/projects/pst2/floor-plan-west.webp' },
     ],
   },
   {
@@ -371,7 +379,7 @@ const COMING_SOON_CATEGORIES: Record<
     title: 'Upcoming Mokila Villa Enclave',
     description:
       'A landmark gated community of G+2 luxury villas along the Mokila–Kardanur corridor, master-planned around expansive open greens, wide internal avenues, and a grand residents clubhouse.',
-    image: '/images/how-we-work-villa.jpg',
+    image: '/images/how-we-work-villa.webp',
     specs: [
       { label: 'Typology', value: 'G+2 Luxury Villas' },
       { label: 'Road Network', value: '40 ft Spinal · 30 ft Avenues' },
@@ -509,7 +517,7 @@ export function PropertyCard({
                       <img
                         loading="lazy"
                         src={slide.src}
-                        alt={`${property.name} — view ${idx + 1}`}
+                        alt={slideAlt(property, idx)}
                         sizes={sizes}
                         srcSet={slide.srcSet}
                         className="property-gallery-image"
@@ -804,7 +812,7 @@ export function PropertiesListingSection() {
                     <img
                       key={safeSlideIdx}
                       src={selectedProperty.slides[safeSlideIdx].src}
-                      alt={selectedProperty.slides[safeSlideIdx].label ?? `${selectedProperty.name} view ${safeSlideIdx + 1}`}
+                      alt={slideAlt(selectedProperty, safeSlideIdx)}
                       className={`prop-detail__main-img${selectedProperty.slides[safeSlideIdx].fit === 'contain' ? ' prop-detail__main-img--contain' : ''}`}
                     />
                     <span className="prop-detail__zoom-pill">Click to Zoom</span>
@@ -926,7 +934,7 @@ export function PropertiesListingSection() {
                   <span className="prop-detail__location-frame">
                     <img
                       src={selectedProperty.routeMap.src}
-                      alt={selectedProperty.routeMap.label}
+                      alt={selectedProperty.routeMap.alt ?? selectedProperty.routeMap.label}
                       className="prop-detail__location-img"
                       loading="lazy"
                     />
@@ -1198,7 +1206,7 @@ export function PropertiesListingSection() {
                   title: 'New Community Launching Soon',
                   description:
                     'Architectural master plans for this community are currently underway. Connect with our advisory team for pre-launch details or explore our active gated enclaves.',
-                  image: '/images/hero-properties.png',
+                  image: '/images/hero-properties.webp',
                   specs: [
                     { label: 'Location', value: 'Kardanur · Kollur · Mokila Belt' },
                     { label: 'Standards', value: 'HMDA & TG-RERA Compliant' },

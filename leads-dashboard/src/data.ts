@@ -153,6 +153,7 @@ const PAGE_LABELS: Record<string, string> = {
   '/contact-us': 'Contact',
   '/disclaimer': 'Disclaimer',
   '/privacy-policy': 'Privacy policy',
+  '/property/lakshmi-homes-kardanur': 'Lakshmi Homes',
   '/property/lakshmi-nivas-kardanur': 'Lakshmi Homes',
   '/property/amity-villas-mokila': 'Amity Villas',
   '/property/the-patio-mokila': 'The Patio',

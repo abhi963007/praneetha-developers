@@ -75,7 +75,7 @@ const GALLERY_ENTRIES: GalleryEntry[] = [
     subtitle: 'Shankarpally · 35 Premium 4 BHK Villas',
     category: 'Elevations & Interiors',
     project: 'Singapur Town',
-    src: '/images/projects/pst2/street-view.png',
+    src: '/images/projects/pst2/street-view.webp',
   },
   {
     id: 'g6',
@@ -83,7 +83,7 @@ const GALLERY_ENTRIES: GalleryEntry[] = [
     subtitle: 'Kondakal Extension · Interior Render',
     category: 'Elevations & Interiors',
     project: 'Praneeta Meridian',
-    src: '/images/projects/meridian/living-room.jpeg',
+    src: '/images/projects/meridian/living-room.webp',
   },
   {
     id: 'g7',
@@ -107,7 +107,7 @@ const GALLERY_ENTRIES: GalleryEntry[] = [
     subtitle: 'Mokila · October 2026 Progress',
     category: 'Site Progress',
     project: 'The Patio Villas',
-    src: '/images/gallery/site-patio-oct-2026.jpeg',
+    src: '/images/gallery/site-patio-oct-2026.webp',
   },
   {
     id: 'g10',
@@ -115,7 +115,7 @@ const GALLERY_ENTRIES: GalleryEntry[] = [
     subtitle: 'Mokila · October 2026 Progress',
     category: 'Site Progress',
     project: 'The Patio Villas',
-    src: '/images/gallery/site-patio-oct-2026-2.jpeg',
+    src: '/images/gallery/site-patio-oct-2026-2.webp',
   },
   {
     id: 'g11',
@@ -131,7 +131,7 @@ const GALLERY_ENTRIES: GalleryEntry[] = [
     subtitle: 'Mokila · October 2026 Progress',
     category: 'Site Progress',
     project: 'Santorini Villas',
-    src: '/images/gallery/site-santorini-oct-2026-2.jpeg',
+    src: '/images/gallery/site-santorini-oct-2026-2.webp',
   },
   {
     id: 'g13',
@@ -152,7 +152,7 @@ const GALLERY_ENTRIES: GalleryEntry[] = [
     title: 'NRI ONE EXPO — USA Showcase',
     subtitle: 'Connecting Global Telugu & NRI Buyers',
     category: 'Events & Expos',
-    src: '/images/gallery/expo-nri-usa-1.jpeg',
+    src: '/images/gallery/expo-nri-usa-1.webp',
   },
   {
     id: 'g16',
@@ -166,7 +166,7 @@ const GALLERY_ENTRIES: GalleryEntry[] = [
     title: 'NRI ONE EXPO — Singapore 2026',
     subtitle: 'West Hyderabad Investment Opportunities',
     category: 'Events & Expos',
-    src: '/images/gallery/expo-nri-singapore-2026-1.jpeg',
+    src: '/images/gallery/expo-nri-singapore-2026-1.webp',
   },
   {
     id: 'g18',

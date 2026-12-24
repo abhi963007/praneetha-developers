@@ -13,7 +13,6 @@ export interface PageMeta {
   key: PageKey;
   path: string;
   label: string;
-  title: string;
   wfPage: string;
 }
 
@@ -22,63 +21,54 @@ export const PAGE_META: Record<PageKey, PageMeta> = {
     key: 'home',
     path: '/',
     label: 'Home',
-    title: 'Praneeta Developers — Luxury Gated Villas near Kardanur, Kollur & Mokila',
     wfPage: '69e231c0aededb9fade4ee77',
   },
   about: {
     key: 'about',
     path: '/about-us',
     label: 'About Us',
-    title: 'About Us - Praneeta Developers - West Hyderabad Luxury Villas',
     wfPage: '69e9f117401297ec309073a9',
   },
   properties: {
     key: 'properties',
     path: '/properties',
     label: 'Properties',
-    title: 'Projects near Kardanur, Kollur & Mokila - Praneeta Developers',
     wfPage: '69e9f808e78c220e0b094809',
   },
   gallery: {
     key: 'gallery',
     path: '/gallery',
     label: 'Gallery',
-    title: 'Gallery - Villas near Kardanur, Kollur & Mokila - Praneeta Developers',
     wfPage: '69e9f808e78c220e0b094809',
   },
   partner: {
     key: 'partner',
     path: '/become-a-partner',
     label: 'Become a Partner',
-    title: 'Become a Partner - Direct Collaboration with Praneeta Group',
     wfPage: '69eb130b0dc620c786c35d6f',
   },
   insights: {
     key: 'insights',
     path: '/blogs',
     label: 'Blogs',
-    title: 'Blogs - West Hyderabad Villas & RERA Insights - Praneeta Developers',
     wfPage: '69eb11f7835e1712deb99121',
   },
   contact: {
     key: 'contact',
     path: '/contact-us',
     label: 'Contact Us',
-    title: 'Contact Us - Praneeta Developers - Luxury Villas in Hyderabad',
     wfPage: '69e231c0aededb9fade4ee7e',
   },
   disclaimer: {
     key: 'disclaimer',
     path: '/disclaimer',
     label: 'Disclaimer',
-    title: 'Disclaimer - Praneeta Developers - Luxury Villas in Hyderabad',
     wfPage: '69e9f117401297ec309073a9',
   },
   privacy: {
     key: 'privacy',
     path: '/privacy-policy',
     label: 'Privacy Policy',
-    title: 'Privacy Policy - Praneeta Developers - Luxury Villas in Hyderabad',
     wfPage: '69e9f117401297ec309073a9',
   },
 };

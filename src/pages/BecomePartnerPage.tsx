@@ -5,7 +5,7 @@ import { BecomePartnerSection } from '../sections/partner/BecomePartnerSection';
 import { PAGE_META } from '../types/site';
 
 export function BecomePartnerPage() {
-  useWebflowPage(PAGE_META.partner.wfPage, PAGE_META.partner.title);
+  useWebflowPage(PAGE_META.partner.wfPage);
 
   return (
     <>

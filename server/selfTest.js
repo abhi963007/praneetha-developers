@@ -48,7 +48,7 @@ try {
       message: 'Looking for a coastal villa.',
       consent: true,
       check: { seconds: 20 },
-      source: { formPage: '/contact-us', sourcePage: '/property/lakshmi-nivas-kardanur' },
+      source: { formPage: '/contact-us', sourcePage: '/property/lakshmi-homes-kardanur' },
     }),
   });
   assert.equal(goodContactRes.status, 201);
@@ -111,7 +111,7 @@ try {
   assert.equal(leads.length, 3);
   const enquiry = leads.find((l) => l.form === 'enquiry');
   assert.equal(enquiry.name, 'Arjun Nair');
-  assert.equal(enquiry.source_page, '/property/lakshmi-nivas-kardanur');
+  assert.equal(enquiry.source_page, '/property/lakshmi-homes-kardanur');
   assert.equal(leads.find((l) => l.form === 'partner').email, 'partner@example.com');
   assert.equal(leads.find((l) => l.form === 'newsletter').email, 'reader@example.com');
 

@@ -104,8 +104,8 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       'Interior finishes feature 2x4 and 2x2 Varmora glazed vitrified tiles, granite staircases with SS and glass railings, kiln-dried Teak wood PU-polished door frames, and UPVC windows with mosquito mesh tracks.',
       'Wet areas and electrical systems are equipped with Hindware concealed flush tanks and CP fittings, RAK Ceramics wall and anti-skid floor tiles, Finolex/Havells concealed copper wiring, and Legrand modular switches and MCBs with inverter backup.',
     ],
-    image: '/images/blogs/blog-specifications-build.jpg',
-    srcSet: '/images/blogs/blog-specifications-build.jpg 1200w',
+    image: '/images/blogs/blog-specifications-build.webp',
+    srcSet: '/images/blogs/blog-specifications-build.webp 1200w',
   },
   {
     slug: 'naredco-nri-one-expos-global-outreach',

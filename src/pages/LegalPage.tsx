@@ -95,7 +95,7 @@ const PRIVACY_CONFIG: LegalPageConfig = {
 };
 
 function LegalPageLayout({ config }: { config: LegalPageConfig }) {
-  useWebflowPage(config.meta.wfPage, config.meta.title);
+  useWebflowPage(config.meta.wfPage);
   const navigate = useNavigate();
   const isDisclaimer = config.meta.key === 'disclaimer';
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

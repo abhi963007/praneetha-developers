@@ -23,11 +23,8 @@ export function InsightsPage() {
     ? selectedArticle.summary
     : 'Insights, Real Estate Trends & West Hyderabad Market Analysis';
   const bannerImage = selectedArticle ? selectedArticle.image : undefined;
-  const docTitle = selectedArticle
-    ? `${selectedArticle.title} - Praneeta Developers`
-    : 'Blogs - Praneeta Developers - Luxury Villas in Hyderabad';
 
-  useWebflowPage(PAGE_META.insights.wfPage, docTitle);
+  useWebflowPage(PAGE_META.insights.wfPage);
 
   return (
     <>

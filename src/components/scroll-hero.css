@@ -33,7 +33,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: url('/video/hero-intro-clouds.jpg') center center / cover no-repeat;
+  background: url('/video/hero-intro-clouds.webp') center center / cover no-repeat;
   pointer-events: none;
   will-change: opacity, transform;
 }
@@ -341,5 +341,5 @@
 }
 .scroll-hero--static .scroll-hero__box {
   min-height: calc(100vh - 24px);
-  background-image: url('/video/hero-final.jpg');
+  background-image: url('/video/hero-final.webp');
 }

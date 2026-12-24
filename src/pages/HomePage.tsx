@@ -12,7 +12,7 @@ import { HomeWhyChooseSection } from '../sections/home/HomeWhyChooseSection';
 import { PAGE_META } from '../types/site';
 
 export function HomePage() {
-  useWebflowPage(PAGE_META.home.wfPage, PAGE_META.home.title);
+  useWebflowPage(PAGE_META.home.wfPage);
 
   return (
     <>

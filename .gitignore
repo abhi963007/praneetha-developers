@@ -8,3 +8,4 @@ reference/
 .DS_Store
 Thumbs.db
 server/data/
+dist-server/

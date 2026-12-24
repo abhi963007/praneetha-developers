@@ -6,7 +6,7 @@ import { GalleryShowcaseSection } from '../sections/gallery/GalleryShowcaseSecti
 import { PAGE_META } from '../types/site';
 
 export function GalleryPage() {
-  useWebflowPage(PAGE_META.gallery.wfPage, PAGE_META.gallery.title);
+  useWebflowPage(PAGE_META.gallery.wfPage);
 
   return (
     <>

@@ -1,11 +1,137 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
-    { "source": "/property", "destination": "/properties", "permanent": false },
-    { "source": "/property/", "destination": "/properties", "permanent": false },
-    { "source": "/property/villa-project-kodikal-sheriguda", "destination": "/property/villa-project-kondakal-sheriguda", "permanent": true },
-    { "source": "/property/villa-project-kodakal-sheriguda", "destination": "/property/villa-project-kondakal-sheriguda", "permanent": true }
+    {
+      "source": "/property",
+      "destination": "/properties",
+      "permanent": true
+    },
+    {
+      "source": "/property/villa-project-kodikal-sheriguda",
+      "destination": "/property/villa-project-kondakal-sheriguda",
+      "permanent": true
+    },
+    {
+      "source": "/property/villa-project-kodakal-sheriguda",
+      "destination": "/property/villa-project-kondakal-sheriguda",
+      "permanent": true
+    },
+    {
+      "source": "/property/lakshmi-nivas-kardanur",
+      "destination": "/property/lakshmi-homes-kardanur",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/licenses",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/changelog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/style-guide",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/instructions",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/advisers/:slug",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/partner",
+      "destination": "/become-a-partner",
+      "permanent": true
+    },
+    {
+      "source": "/channel-partner",
+      "destination": "/become-a-partner",
+      "permanent": true
+    },
+    {
+      "source": "/insights",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
+      "source": "/insights/:slug",
+      "destination": "/blogs/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact-us",
+      "permanent": true
+    },
+    {
+      "source": "/category/villas-ongoing",
+      "destination": "/category/ongoing",
+      "permanent": true
+    },
+    {
+      "source": "/category/apartments",
+      "destination": "/category/ongoing",
+      "permanent": true
+    },
+    {
+      "source": "/category/villas-upcoming",
+      "destination": "/category/upcoming",
+      "permanent": true
+    },
+    {
+      "source": "/category/plots-coming-soon",
+      "destination": "/category/upcoming",
+      "permanent": true
+    },
+    {
+      "source": "/category/villas-completed",
+      "destination": "/category/completed",
+      "permanent": true
+    }
   ],
-  "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "praneetha-developers.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }

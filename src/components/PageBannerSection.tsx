@@ -24,19 +24,19 @@ const DEFAULT_SUBTITLES: Record<string, string> = {
 };
 
 const PAGE_HERO_IMAGES: Record<string, string> = {
-  'About Us': '/images/hero-about.png',
-  Properties: '/images/hero-properties.png',
-  'Projects by Praneeta Developers': '/images/hero-properties.png',
-  Gallery: '/images/hero-gallery.png',
-  'Become a Partner': '/images/service-channel-partner.jpg',
-  Insights: '/images/hero-insights.png',
-  Blogs: '/images/hero-insights.png',
-  'Contact Us': '/images/hero-contact.png',
-  Disclaimer: '/images/hero-about.png',
-  'Privacy Policy': '/images/hero-contact.png',
+  'About Us': '/images/hero-about.webp',
+  Properties: '/images/hero-properties.webp',
+  'Projects by Praneeta Developers': '/images/hero-properties.webp',
+  Gallery: '/images/hero-gallery.webp',
+  'Become a Partner': '/images/service-channel-partner.webp',
+  Insights: '/images/hero-insights.webp',
+  Blogs: '/images/hero-insights.webp',
+  'Contact Us': '/images/hero-contact.webp',
+  Disclaimer: '/images/hero-about.webp',
+  'Privacy Policy': '/images/hero-contact.webp',
 };
 
-const FALLBACK_POSTER = '/images/hero-about.png';
+const FALLBACK_POSTER = '/images/hero-about.webp';
 
 export function PageBannerSection({
   title,

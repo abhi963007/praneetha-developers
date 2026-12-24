@@ -7,7 +7,7 @@ interface FaqSectionProps {
   ptZero?: boolean;
 }
 
-const FAQ_ITEMS = [
+export const FAQ_ITEMS = [
   {
     q: "Where is Praneeta's Lakshmi Homes located and how well is Kardanur connected?",
     a: "Praneeta's Lakshmi Homes is located near Kardanur, West Hyderabad—positioned right along the fast-growing Kardanur, Kollur, and Mokila belt with quick access to ORR Exit 2, Kokapet Neopolis, and the Financial District.",

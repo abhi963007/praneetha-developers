@@ -7,7 +7,7 @@
     "dev": "concurrently -n API,WEB -c green,cyan \"node server/index.js\" \"vite --port 5174 --host\"",
     "server": "node server/index.js",
     "client": "vite --port 5174 --host",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server --logLevel warn && node scripts/prerender.mjs",
     "preview": "vite preview --port 4174",
     "test": "node server/selfTest.js"
   },

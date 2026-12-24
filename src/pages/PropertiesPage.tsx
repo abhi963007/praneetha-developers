@@ -81,16 +81,10 @@ export function PropertiesPage() {
   const bannerImage = selectedProperty
     ? selectedProperty.slides[0]?.src
     : categoryMeta
-      ? '/images/hero-properties.png'
+      ? '/images/hero-properties.webp'
       : undefined;
 
-  const docTitle = selectedProperty
-    ? `${selectedProperty.name} - Praneeta Developers`
-    : categoryMeta
-      ? `${categoryMeta.title} - Praneeta Developers`
-      : PAGE_META.properties.title;
-
-  useWebflowPage(PAGE_META.properties.wfPage, docTitle);
+  useWebflowPage(PAGE_META.properties.wfPage);
 
   return (
     <>

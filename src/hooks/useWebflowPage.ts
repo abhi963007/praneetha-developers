@@ -21,15 +21,14 @@ function scrollToTopImmediate() {
 }
 
 /**
- * Synchronizes document title, Webflow `data-wf-page` ID, scroll position,
+ * Synchronizes Webflow `data-wf-page` ID, scroll position,
  * and initializes Webflow IX2/IX3 + GSAP ScrollTrigger once per route change.
  */
-export function useWebflowPage(wfPageId: string, title: string) {
+export function useWebflowPage(wfPageId: string) {
   const location = useLocation();
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    document.title = title;
     document.documentElement.setAttribute('data-wf-page', wfPageId);
 
     const hasTarget = location.hash ? Boolean(document.getElementById(location.hash.slice(1))) : false;
@@ -77,5 +76,5 @@ export function useWebflowPage(wfPageId: string, title: string) {
         window.clearTimeout(timerRef.current);
       }
     };
-  }, [wfPageId, title, location.pathname, location.hash]);
+  }, [wfPageId, location.pathname, location.hash]);
 }

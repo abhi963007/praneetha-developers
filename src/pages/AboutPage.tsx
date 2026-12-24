@@ -9,7 +9,7 @@ import { PAGE_META } from '../types/site';
 import './about-page.css';
 
 export function AboutPage() {
-  useWebflowPage(PAGE_META.about.wfPage, PAGE_META.about.title);
+  useWebflowPage(PAGE_META.about.wfPage);
 
   return (
     <div className="about-page-wrapper">
