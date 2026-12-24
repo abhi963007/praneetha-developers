@@ -198,12 +198,12 @@ export function countBy<T extends string>(leads: Lead[], pick: (l: Lead) => T): 
 
 /* ---------- Loading ---------- */
 
-export type LoadError = 'bad-link' | 'not-configured' | 'database';
+export type LoadError = 'signed-out' | 'not-configured' | 'database';
 
-export async function fetchPage(key: string, offset: number): Promise<{ leads: Lead[]; more: boolean }> {
+export async function fetchPage(offset: number): Promise<{ leads: Lead[]; more: boolean }> {
   let res: Response;
   try {
-    res = await fetch(`/api/leads?offset=${offset}`, { headers: { 'x-dashboard-key': key } });
+    res = await fetch(`/api/leads?offset=${offset}`);
   } catch {
     throw new Error('database');
   }
@@ -214,10 +214,10 @@ export async function fetchPage(key: string, offset: number): Promise<{ leads: L
   return { leads, more: json.more };
 }
 
-export async function fetchAll(key: string): Promise<Lead[]> {
+export async function fetchAll(): Promise<Lead[]> {
   const byId = new Map<string, Lead>();
   for (let offset = 0, more = true; more; ) {
-    const page = await fetchPage(key, offset);
+    const page = await fetchPage(offset);
     page.leads.forEach((l) => byId.set(l.id, l));
     offset += page.leads.length;
     more = page.more;

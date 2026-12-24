@@ -27,9 +27,10 @@ import {
   type PeriodId,
   type Range,
 } from './data';
+import { Select } from './Select';
+import { signOut } from './auth';
 import { exportExcel, exportPdf, needsPrint, type ReportInfo } from './exports';
 
-const KEY_STORE = 'praneeta-dashboard-key';
 const SEEN_STORE = 'praneeta-dashboard-seen';
 const REFRESH_MS = 60_000;
 const ROWS = 25;
@@ -54,23 +55,7 @@ const write = (k: string, v: string) => {
   }
 };
 
-/** The private link is /dashboard#<key>. The part after # is never sent to servers or logs. */
-function useDashboardKey() {
-  const get = () => decodeURIComponent(window.location.hash.slice(1)) || read(KEY_STORE);
-  const [key, setKey] = useState(get);
-  useEffect(() => {
-    const onHash = () => setKey(get());
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
-  }, []);
-  return key;
-}
-
-const ERRORS: Record<LoadError, { title: string; body: string }> = {
-  'bad-link': {
-    title: 'Open this page with your private link',
-    body: 'The address you used is missing its private part, or it has been changed. Use the full link your team shared with you.',
-  },
+const ERRORS: Record<Exclude<LoadError, 'signed-out'>, { title: string; body: string }> = {
   'not-configured': {
     title: 'The dashboard is not connected yet',
     body: 'The database settings still need to be added in Vercel. Leads will appear here once that is done.',
@@ -80,6 +65,11 @@ const ERRORS: Record<LoadError, { title: string; body: string }> = {
     body: 'The database did not answer. Check your connection and try again. If this continues, check whether the Supabase project is paused.',
   },
 };
+
+const withAll = (all: string, names: readonly string[]) => [
+  { value: '', label: all },
+  ...names.map((n) => ({ value: n, label: n })),
+];
 
 function Tile({ label, value, before, beforeLabel }: { label: string; value: number; before?: number; beforeLabel: string }) {
   const diff = before === undefined ? 0 : value - before;
@@ -94,10 +84,14 @@ function Tile({ label, value, before, beforeLabel }: { label: string; value: num
   );
 }
 
-export function Dashboard() {
-  const key = useDashboardKey();
+interface DashboardProps {
+  onSignedOut: () => void;
+  onChangePasscode: () => void;
+}
+
+export function Dashboard({ onSignedOut, onChangePasscode }: DashboardProps) {
   const [leads, setLeads] = useState<Lead[] | null>(null);
-  const [error, setError] = useState<LoadError | null>(null);
+  const [error, setError] = useState<keyof typeof ERRORS | null>(null);
   const [updated, setUpdated] = useState('');
   const [stale, setStale] = useState(false);
   const [seen] = useState(() => read(SEEN_STORE));
@@ -120,18 +114,18 @@ export function Dashboard() {
   const load = useCallback(async () => {
     setError(null);
     try {
-      const all = await fetchAll(key);
+      const all = await fetchAll();
       setLeads(all);
       setUpdated(new Date().toISOString());
       setStale(false);
-      if (key) write(KEY_STORE, key);
       write(SEEN_STORE, new Date().toISOString());
     } catch (err) {
-      const code = (err as Error).message as LoadError;
+      const code = (err as Error).message;
+      if (code === 'signed-out') return onSignedOut();
       setLeads(null);
-      setError(code in ERRORS ? code : 'database');
+      setError(code === 'not-configured' ? code : 'database');
     }
-  }, [key]);
+  }, [onSignedOut]);
 
   useEffect(() => {
     void load();
@@ -143,7 +137,7 @@ export function Dashboard() {
     const refresh = async () => {
       if (document.hidden) return;
       try {
-        const latest = await fetchPage(key, 0);
+        const latest = await fetchPage(0);
         setLeads((old) => {
           const known = new Set((old || []).map((l) => l.id));
           const fresh = latest.leads.filter((l) => !known.has(l.id));
@@ -151,8 +145,9 @@ export function Dashboard() {
         });
         setUpdated(new Date().toISOString());
         setStale(false);
-      } catch {
-        setStale(true);
+      } catch (err) {
+        if ((err as Error).message === 'signed-out') onSignedOut();
+        else setStale(true);
       }
     };
     const timer = window.setInterval(refresh, REFRESH_MS);
@@ -161,7 +156,7 @@ export function Dashboard() {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', refresh);
     };
-  }, [ready, key]);
+  }, [ready, onSignedOut]);
 
   const inView = useMemo(
     () => (leads || []).filter((l) => (view === 'newsletter') === (l.form === 'newsletter')),
@@ -327,6 +322,14 @@ export function Dashboard() {
           <p className={stale ? 'live stale' : 'live'} role="status">
             {stale ? 'Not updating. Last checked' : 'Updated'} {formatTime(updated)}
           </p>
+          <div className="account">
+            <button type="button" onClick={onChangePasscode}>
+              Change passcode
+            </button>
+            <button type="button" onClick={() => void signOut().finally(onSignedOut)}>
+              Sign out
+            </button>
+          </div>
         </div>
       </header>
 
@@ -361,27 +364,10 @@ export function Dashboard() {
             </div>
           )}
           {view === 'leads' && (
-            <select aria-label="Form" value={form} onChange={(e) => setForm(e.target.value as LeadForm | '')}>
-              <option value="">All forms</option>
-              {LEAD_FORMS.map((f) => (
-                <option key={f} value={f}>
-                  {FORM_LABEL[f]}
-                </option>
-              ))}
-            </select>
+            <Select label="Form" value={form} onChange={(v) => setForm(v as LeadForm | '')} options={[{ value: '', label: 'All forms' }, ...LEAD_FORMS.map((f) => ({ value: f, label: FORM_LABEL[f] }))]} />
           )}
-          <select aria-label="Page" value={page} onChange={(e) => setPage(e.target.value)}>
-            <option value="">All pages</option>
-            {pageOptions.map((p) => (
-              <option key={p}>{p}</option>
-            ))}
-          </select>
-          <select aria-label="How they found the site" value={channel} onChange={(e) => setChannel(e.target.value)}>
-            <option value="">All sources</option>
-            {CHANNELS.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
+          <Select label="Page" value={page} onChange={setPage} options={withAll('All pages', pageOptions)} />
+          <Select label="How they found the site" value={channel} onChange={setChannel} options={withAll('All sources', CHANNELS)} />
           {hasFilters && (
             <button type="button" className="link" onClick={clearFilters}>
               Clear filters

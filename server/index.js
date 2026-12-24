@@ -17,6 +17,7 @@ function fileStore(dataFile) {
     async insert(row) {
       fs.mkdirSync(path.dirname(dataFile), { recursive: true });
       fs.writeFileSync(dataFile, JSON.stringify([...read(), row], null, 2) + '\n', 'utf8');
+      return true;
     },
   };
 }

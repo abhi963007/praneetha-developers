@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import './become-partner.css';
+import { useFormCheck } from '../../lib/formCheck';
 import { getLeadSource } from '../../lib/leadSource';
 
 const COLLABORATION_PILLARS = [
@@ -175,6 +176,7 @@ export function BecomePartnerSection() {
   const [projectDetails, setProjectDetails] = useState('');
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<PartnerFieldErrors>({});
+  const { trapField, check } = useFormCheck();
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
@@ -232,6 +234,7 @@ export function BecomePartnerSection() {
           projectDetails: projectDetails.trim(),
           consent: true,
           source: getLeadSource(true),
+          check: check(),
         }),
       });
 
@@ -339,6 +342,7 @@ export function BecomePartnerSection() {
             </p>
 
             <form className="partner-form" onSubmit={handleSubmit} noValidate>
+              {trapField}
               <div className="partner-form-grid">
                 <div className="partner-field">
                   <label htmlFor="Partner-Full-Name" className="partner-field-label">

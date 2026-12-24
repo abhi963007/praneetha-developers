@@ -47,6 +47,7 @@ try {
       interest: 'Buying a Property',
       message: 'Looking for a coastal villa.',
       consent: true,
+      check: { seconds: 20 },
       source: { formPage: '/contact-us', sourcePage: '/property/lakshmi-nivas-kardanur' },
     }),
   });
@@ -65,7 +66,7 @@ try {
   const goodNewsRes = await fetch(`${baseUrl}/api/newsletter`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: 'reader@example.com' }),
+    body: JSON.stringify({ email: 'reader@example.com', check: { seconds: 20 } }),
   });
   assert.equal(goodNewsRes.status, 201);
   const newsJson = await goodNewsRes.json();
@@ -89,12 +90,22 @@ try {
       opportunity: 'Joint Development (Landowner Collaboration)',
       projectDetails: '5-acre clear-title land parcel near Kardanur ready for gated villa development.',
       consent: true,
+      check: { seconds: 20 },
     }),
   });
   assert.equal(goodPartnerRes.status, 201);
   const partnerJson = await goodPartnerRes.json();
   assert.equal(partnerJson.ok, true);
   assert.ok(partnerJson.id);
+
+  for (const check of [undefined, { seconds: 1 }, { seconds: 20, trap: 'x' }]) {
+    const spamRes = await fetch(`${baseUrl}/api/newsletter`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'bot@example.com', check }),
+    });
+    assert.equal(spamRes.status, 422);
+  }
 
   const leads = JSON.parse(fs.readFileSync(tempFile, 'utf8'));
   assert.equal(leads.length, 3);
@@ -109,7 +120,7 @@ try {
   const spaHtml = await spaRes.text();
   assert.ok(spaHtml.includes('<div id="root"'), 'SPA fallback should serve root app HTML');
 
-  console.log('All Praneeta Developers API and SPA self-tests passed (9/9 checks).');
+  console.log('All Praneeta Developers API and SPA self-tests passed (12/12 checks).');
 } finally {
   await new Promise((resolve) => server.close(resolve));
   if (fs.existsSync(tempFile)) {

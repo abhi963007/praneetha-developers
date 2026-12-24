@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { PAGE_META } from '../../types/site';
+import { useFormCheck } from '../../lib/formCheck';
 import { getLeadSource } from '../../lib/leadSource';
 import './contact-cards.css';
 
@@ -168,6 +169,7 @@ export function ContactFormSection() {
   const [interest, setInterest] = useState<string>(PROPERTY_INTERESTS[0]);
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(false);
+  const { trapField, check } = useFormCheck();
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -251,6 +253,7 @@ export function ContactFormSection() {
           message,
           consent,
           source: getLeadSource(true),
+          check: check(),
         }),
       });
       if (!response.ok) {
@@ -346,6 +349,7 @@ export function ContactFormSection() {
               onSubmit={handleSubmit}
               noValidate
             >
+              {trapField}
               <div className="contact-form-grid">
                 <div className="contact-field">
                   <label htmlFor="First-Name" className="contact-field-label">

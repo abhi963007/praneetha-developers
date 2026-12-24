@@ -63,28 +63,55 @@ const PARSERS = {
   },
 };
 
-/** Supabase over its REST API. The publishable key may add a lead but cannot read any. */
+/** Supabase over its REST API. The publishable key can only add leads, through add_lead. */
 export function storeFromEnv(env = process.env) {
   const { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } = env;
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return null;
   return {
-    async insert(row) {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+    /** Resolves to true, or to false when this visitor has sent too many forms. */
+    async insert(row, visitor) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/add_lead`, {
         method: 'POST',
-        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify(row),
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_lead: row, p_ip: visitor }),
         signal: AbortSignal.timeout(8000),
       });
       if (!res.ok) throw new Error(`Supabase ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      const { error } = await res.json();
+      if (error && error !== 'limit') throw new Error(`add_lead: ${error}`);
+      return !error;
     },
   };
 }
 
+const MIN_SECONDS = 3;
+const MAX_LINKS = 2;
+
+/** Signs of an automated form: the hidden field was filled, it was sent instantly, or it is full of links. */
+function looksAutomated(body, lead) {
+  const check = body.check && typeof body.check === 'object' ? body.check : {};
+  if (check.trap) return 'hidden field filled';
+  if (!(Number(check.seconds) >= MIN_SECONDS)) return 'sent too fast';
+  if ((`${lead.name} ${lead.message}`.match(/https?:\/\/|www\./gi) || []).length > MAX_LINKS) return 'too many links';
+  return '';
+}
+
+/** Used only to limit repeats, so the visitor's address itself is not stored. */
+function visitorId(req) {
+  const ip = String(req.headers['x-vercel-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim();
+  return crypto.createHash('sha256').update(`praneeta-forms:${ip}`).digest('hex').slice(0, 32);
+}
+
 /** Saves one form submission. `form` is enquiry, partner or newsletter. */
-export async function submitLead(form, rawBody, store) {
+export async function submitLead(form, rawBody, store, visitor = '') {
   const body = rawBody && typeof rawBody === 'object' ? rawBody : {};
   const { lead, error } = PARSERS[form](body);
   if (error) return { status: 400, json: { ok: false, error } };
+  const spam = looksAutomated(body, lead);
+  if (spam) {
+    console.warn(`Blocked ${form} form: ${spam}`);
+    return { status: 422, json: { ok: false, error: 'Your submission could not be accepted. Please call us.' } };
+  }
   if (!store) {
     console.error('Lead NOT saved: SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY are not set.');
     return { status: 503, json: { ok: false, error: 'Submissions are not available right now.' } };
@@ -98,7 +125,8 @@ export async function submitLead(form, rawBody, store) {
     ...readSource(body),
   };
   try {
-    await store.insert(row);
+    const saved = await store.insert(row, visitor);
+    if (!saved) return { status: 429, json: { ok: false, error: 'Too many submissions. Please call us or try later.' } };
   } catch (err) {
     console.error('Lead NOT saved:', err.message);
     return { status: 502, json: { ok: false, error: 'Could not save your submission. Please try again.' } };
@@ -119,7 +147,7 @@ export function formHandler(form) {
     } catch {
       return res.status(400).json({ ok: false, error: 'Invalid request.' });
     }
-    const out = await submitLead(form, body, storeFromEnv());
+    const out = await submitLead(form, body, storeFromEnv(), visitorId(req));
     return res.status(out.status).json(out.json);
   };
 }

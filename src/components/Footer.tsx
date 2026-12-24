@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FOOTER_CATEGORY_LINKS, FOOTER_LINKS, isRouteActive } from '../types/site';
 import './footer-custom.css';
+import { useFormCheck } from '../lib/formCheck';
 import { getLeadSource } from '../lib/leadSource';
 
 interface FooterProps {
@@ -14,6 +15,7 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
   const isHome = isRouteActive(pathname, '/');
 
   const [email, setEmail] = useState('');
+  const { trapField, check } = useFormCheck();
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
@@ -32,7 +34,7 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), source: getLeadSource(false) }),
+        body: JSON.stringify({ email: email.trim(), source: getLeadSource(false), check: check() }),
       });
       if (!res.ok) throw new Error('Request failed');
       setStatus('success');
@@ -85,6 +87,7 @@ export function Footer({ variant = 'base', wfPageId }: FooterProps) {
                   onSubmit={handleNewsletterSubmit}
                   style={{ display: status === 'success' ? 'none' : undefined }}
                 >
+              {trapField}
                   <input
                     className="newsletter-input w-input"
                     maxLength={256}
