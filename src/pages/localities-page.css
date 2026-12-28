@@ -1,0 +1,48 @@
+.loc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.legal-clause-card.loc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loc-card .legal-clause-title {
+  margin: 0 !important;
+}
+
+.loc-link {
+  margin-top: auto;
+  font-family: "Inter Tight", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #007b3e;
+  text-decoration: none;
+}
+
+.loc-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.loc-areas li {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background-color: #f5efe6;
+  font-family: "Inter Tight", sans-serif;
+  font-size: 0.88rem;
+  color: #191d19;
+}
+
+@media screen and (max-width: 767px) {
+  .loc-grid {
+    grid-template-columns: 1fr;
+  }
+}

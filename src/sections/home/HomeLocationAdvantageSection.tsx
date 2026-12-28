@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import './home-location.css';
 
 interface CommuteItem {
@@ -109,7 +110,8 @@ export function HomeLocationAdvantageSection() {
             <span className="home-loc-heading-line">Lakshmi Homes</span>
           </h2>
           <p className="home-loc-lead">
-            Anchored near Kardanur with effortless access to Kollur and Mokila—connecting low-density villa living with West Hyderabad’s prime financial and technology hubs.
+            Anchored near Kardanur with effortless access to Kollur and Mokila—connecting low-density villa living with West Hyderabad’s prime financial and technology hubs.{' '}
+            <Link to="/villas-in-west-hyderabad">See all villas by location</Link>.
           </p>
         </div>
 

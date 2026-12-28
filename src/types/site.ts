@@ -127,6 +127,7 @@ export const FOOTER_CATEGORY_LINKS: { label: string; to: string }[] = [
   { label: 'Ongoing Projects', to: '/category/ongoing' },
   { label: 'Upcoming Projects', to: '/category/upcoming' },
   { label: 'Completed Projects', to: '/category/completed' },
+  { label: 'Villas by Location', to: '/villas-in-west-hyderabad' },
 ];
 
 export const CATEGORY_LINKS: { label: string; to: string }[] = [

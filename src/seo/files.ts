@@ -1,5 +1,6 @@
 import { INSIGHT_ARTICLES } from '../sections/insights/InsightsGridSection';
 import { PROPERTIES_DATA } from '../sections/properties/PropertiesListingSection';
+import { LOCALITY_FAQS, NEARBY_AREAS } from './localities';
 import { CONFIRMED_FAQS, ROUTES, SITE_URL, absolute, getSeo } from './meta';
 
 const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -60,9 +61,13 @@ ${group('Upcoming projects', 'upcoming')}
 
 ${group('Completed projects', 'completed')}
 
+## Areas
+
+Buyers searching for villas in ${NEARBY_AREAS.join(', ')} can compare Praneeta communities in Kardanur, Mokila and Shankarpally: ${absolute('/villas-in-west-hyderabad')}
+
 ## Common questions
 
-${CONFIRMED_FAQS.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
+${[...CONFIRMED_FAQS, ...LOCALITY_FAQS].map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 
 ## Guides
 

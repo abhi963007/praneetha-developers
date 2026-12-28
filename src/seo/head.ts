@@ -13,6 +13,7 @@ export function headTags(seo: Seo): Tag[] {
   const meta = (key: 'name' | 'property', id: string, content: string): Tag => ({ tag: 'meta', attrs: { [key]: id, content } });
   return [
     meta('name', 'description', seo.description),
+    ...(seo.keywords ? [meta('name', 'keywords', seo.keywords)] : []),
     meta('name', 'robots', seo.index ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'),
     ...(seo.index ? [{ tag: 'link' as const, attrs: { rel: 'canonical', href: url } }] : []),
     meta('property', 'og:site_name', SITE_NAME),

@@ -1,4 +1,5 @@
 import { FAQ_ITEMS } from '../components/FaqSection';
+import { LOCALITY_FAQS, LOCALITY_KEYWORDS, NEARBY_AREAS, PROJECT_AREAS } from './localities';
 import { INSIGHT_ARTICLES, type InsightArticle } from '../sections/insights/InsightsGridSection';
 import { PROPERTIES_DATA, type PropertyItem } from '../sections/properties/PropertiesListingSection';
 
@@ -17,6 +18,8 @@ export interface Seo {
   path: string;
   title: string;
   description: string;
+  /** Google ignores this tag; kept because the client asked for the keywords on the pages. */
+  keywords?: string;
   image: string;
   imageAlt: string;
   type: 'website' | 'article';
@@ -73,6 +76,12 @@ const PAGES: Record<string, PageText> = {
     title: 'Completed Villa Projects in Hyderabad | Praneeta',
     description:
       'Singapore Town Phase 1 in Shankarpally: 39 gated 3 BHK villas by Praneeta Developers, handed over in 2023 and fully sold out.',
+  },
+  '/villas-in-west-hyderabad': {
+    name: 'Villas by Location',
+    title: 'Villas in West Hyderabad near Kokapet, Kollur & ORR',
+    description:
+      'Gated villas in Kardanur, Mokila and Shankarpally for buyers searching Kokapet, Kollur, Velimala, Patancheru, Isnapur and ORR villas in West Hyderabad.',
   },
   '/gallery': {
     name: 'Gallery',
@@ -244,7 +253,7 @@ const ORGANIZATION: Json = {
     geo: { '@type': 'GeoCoordinates', latitude: 17.432022, longitude: 78.374023 },
   },
   founder: { '@type': 'Person', name: 'V. Devula Nayak', jobTitle: 'Founder & Managing Director' },
-  areaServed: ['Kardanur', 'Isnapur', 'Mokila', 'Kollur', 'Kondakal', 'Shankarpally', 'West Hyderabad'].map((name) => ({ '@type': 'Place', name })),
+  areaServed: [...new Set(['Kardanur', 'Mokila', 'Shankarpally', 'Kondakal', 'Sheriguda', ...NEARBY_AREAS, 'West Hyderabad'])].map((name) => ({ '@type': 'Place', name })),
 };
 
 const WEBSITE: Json = {
@@ -270,10 +279,14 @@ const projectList = (items: PropertyItem[]): Json => ({
 const isConfirmed = (item: { q: string }) => !/TG-RERA compliant/.test(item.q);
 export const CONFIRMED_FAQS = FAQ_ITEMS.filter(isConfirmed);
 
-const FAQ: Json = {
+const faqPage = (items: { q: string; a: string }[]): Json => ({
   '@type': 'FAQPage',
-  mainEntity: CONFIRMED_FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+  mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+
+/** Pages that carry the locality keywords. */
+const keywordsFor = (path: string) =>
+  ['/', '/properties', '/villas-in-west-hyderabad'].includes(path) ? LOCALITY_KEYWORDS.join(', ') : undefined;
 
 function projectSchema(p: PropertyItem, text: ProjectText): Json {
   const type =
@@ -399,7 +412,14 @@ export function getSeo(pathname: string): Seo {
     return { ...base, path: '/', title: PAGES['/'].title, description: PAGES['/'].description, index: false, schema: [] };
   }
   const extra: Json[] = [];
-  if (path === '/') extra.push(FAQ);
+  if (path === '/') extra.push(faqPage(CONFIRMED_FAQS));
+  if (path === '/villas-in-west-hyderabad') {
+    extra.push(faqPage(LOCALITY_FAQS));
+    extra.push({
+      '@type': 'ItemList',
+      itemListElement: PROJECT_AREAS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: `Villas in ${p.area}`, url: absolute(p.to) })),
+    });
+  }
   if (path === '/properties') extra.push(projectList(PROPERTIES_DATA));
   if (path.startsWith('/category/')) extra.push(projectList(PROPERTIES_DATA.filter((p) => path === `/category/${p.categorySlug}`)));
   if (path !== '/') {
@@ -407,7 +427,7 @@ export function getSeo(pathname: string): Seo {
     extra.push(breadcrumbs([home, ...parent, { name: page.name, path }]));
   }
   const type = { '/about-us': 'AboutPage', '/contact-us': 'ContactPage', '/properties': 'CollectionPage', '/blogs': 'CollectionPage' }[path];
-  return { ...base, title: page.title, description: page.description, schema: graph(webPage(page.title, page.description, type), ...extra) };
+  return { ...base, title: page.title, description: page.description, keywords: keywordsFor(path), schema: graph(webPage(page.title, page.description, type), ...extra) };
 }
 
 /** Every address that should be in search results. */

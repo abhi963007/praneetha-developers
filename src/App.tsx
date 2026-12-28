@@ -7,6 +7,7 @@ import { ContactPage } from './pages/ContactPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
 import { InsightsPage } from './pages/InsightsPage';
+import { LocalitiesPage } from './pages/LocalitiesPage';
 import { DisclaimerPage, PrivacyPolicyPage } from './pages/LegalPage';
 import { PropertiesPage } from './pages/PropertiesPage';
 import { applyHead } from './seo/head';
@@ -33,6 +34,7 @@ export function AppRoutes() {
         <Route path="/properties" element={<PropertiesPage />} />
         <Route path="/category/:slug" element={<PropertiesPage />} />
         <Route path="/property/:slug" element={<PropertiesPage />} />
+        <Route path="/villas-in-west-hyderabad" element={<LocalitiesPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/become-a-partner" element={<BecomePartnerPage />} />
         <Route path="/partner" element={<BecomePartnerPage />} />
