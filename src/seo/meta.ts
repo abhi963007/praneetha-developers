@@ -1,5 +1,5 @@
 import { FAQ_ITEMS } from '../components/FaqSection';
-import { LOCALITY_FAQS, LOCALITY_KEYWORDS, NEARBY_AREAS, PROJECT_AREAS } from './localities';
+import { LOCALITY_FAQS, LOCALITY_KEYWORDS, MARKET_KEYWORDS, NEARBY_AREAS, PROJECT_AREAS } from './localities';
 import { INSIGHT_ARTICLES, type InsightArticle } from '../sections/insights/InsightsGridSection';
 import { PROPERTIES_DATA, type PropertyItem } from '../sections/properties/PropertiesListingSection';
 
@@ -286,7 +286,7 @@ const faqPage = (items: { q: string; a: string }[]): Json => ({
 
 /** Pages that carry the locality keywords. */
 const keywordsFor = (path: string) =>
-  ['/', '/properties', '/villas-in-west-hyderabad'].includes(path) ? LOCALITY_KEYWORDS.join(', ') : undefined;
+  ['/', '/properties', '/villas-in-west-hyderabad'].includes(path) ? [...LOCALITY_KEYWORDS, ...MARKET_KEYWORDS].join(', ') : undefined;
 
 function projectSchema(p: PropertyItem, text: ProjectText): Json {
   const type =
