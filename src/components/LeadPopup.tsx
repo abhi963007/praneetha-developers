@@ -6,12 +6,12 @@ import { readPopupState, savePopupState } from '../lib/popupState';
 import './lead-popup.css';
 
 /** Time the visitor must have the site in front of them before the popup opens. */
-const DELAY_SECONDS = 60;
+const DELAY_SECONDS = 20;
 /** These pages are a form already. */
 const FORM_PAGES = ['/contact', '/contact-us', '/become-a-partner', '/partner', '/channel-partner'];
 const PROJECT = "Praneeta's Lakshmi Homes — near Kardanur (New Launch)";
 
-/** Opens once per visit, after a minute on the site, and not for someone who already sent a form. */
+/** Opens once per visit, after 20 seconds on the site, and not for someone who already sent a form. */
 export function LeadPopup() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
