@@ -4,6 +4,7 @@ import { FORM_LABEL, type Bucket, type LeadForm } from './data';
 export const FORM_COLOR: Record<LeadForm, string> = {
   enquiry: '#1f7a4d',
   partner: '#e0951f',
+  popup: '#c2487f',
   newsletter: '#2f74c0',
 };
 export const CHANNEL_COLOR: Record<string, string> = {

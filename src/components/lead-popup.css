@@ -1,0 +1,274 @@
+/* Timed enquiry popup. Same forest and cream palette as the Contact page. */
+.lead-popup {
+  width: min(880px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #ffffff;
+  color: var(--dark-two, #1c1c1a);
+  box-shadow: 0 30px 80px rgba(10, 16, 12, 0.35);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.lead-popup::backdrop {
+  background: rgba(18, 26, 20, 0.62);
+  backdrop-filter: blur(4px);
+}
+
+.lead-popup[open] {
+  animation: lead-popup-in 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lead-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead-popup[open] {
+    animation: none;
+  }
+}
+
+.lead-popup-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-family: var(--_font-family---secondary-font, "Inter Tight", sans-serif);
+}
+
+.lead-popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(44, 58, 46, 0.14);
+  border-radius: 50%;
+  background: #ffffff;
+  color: #2c3a2e;
+  cursor: pointer;
+}
+
+.lead-popup-visual {
+  position: relative;
+  min-height: 460px;
+  background: #2c3a2e;
+}
+
+.lead-popup-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lead-popup-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 80px 28px 26px;
+  background: linear-gradient(transparent, rgba(20, 30, 23, 0.82) 45%, rgba(20, 30, 23, 0.95));
+  color: #ffffff;
+}
+
+.lead-popup-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e8c87a;
+  color: #1f2921;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.lead-popup .lead-popup-project {
+  margin: 12px 0 6px;
+  font-family: var(--_font-family---primary-font, Rubik, sans-serif);
+  font-size: 24px;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.lead-popup .lead-popup-facts {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.lead-popup-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 42px 36px 32px;
+  background: #ffffff;
+}
+
+.lead-popup-body form,
+.lead-popup-done {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.lead-popup h2 {
+  margin: 0;
+  font-family: var(--_font-family---primary-font, Rubik, sans-serif);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #2c3a2e;
+}
+
+.lead-popup-body p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #52525b;
+}
+
+.lead-popup .lead-popup-intro {
+  margin-bottom: 6px;
+}
+
+.lead-popup-body input:not([type="checkbox"]) {
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid rgba(44, 58, 46, 0.16);
+  border-radius: 12px;
+  background: #faf8f4;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 16px; /* Smaller text makes iPhones zoom in on focus. */
+  color: inherit;
+}
+
+.lead-popup-body input:not([type="checkbox"]):focus {
+  outline: none;
+  border-color: #2c3a2e;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(44, 58, 46, 0.08);
+}
+
+.lead-popup-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 2px 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #52525b;
+  cursor: pointer;
+}
+
+.lead-popup-consent input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: #2c3a2e;
+}
+
+.lead-popup-consent a {
+  font-size: inherit;
+  line-height: inherit;
+  color: #2c3a2e;
+  text-decoration: underline;
+}
+
+.lead-popup-body .lead-popup-problem {
+  font-size: 13px;
+  color: #b42318;
+}
+
+.lead-popup-submit {
+  height: 50px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #2c3a2e;
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.lead-popup-submit:hover {
+  background: #1f2921;
+}
+
+.lead-popup-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.lead-popup-wa {
+  align-self: center;
+  font-size: 13.5px;
+  color: #2c3a2e;
+  text-decoration: underline;
+}
+
+.lead-popup-close:focus-visible,
+.lead-popup-submit:focus-visible,
+.lead-popup a:focus-visible {
+  outline: 2px solid #2c3a2e;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .lead-popup {
+    width: min(440px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    border-radius: 20px;
+  }
+
+  .lead-popup-card {
+    grid-template-columns: 1fr;
+  }
+
+  .lead-popup-visual {
+    min-height: 168px;
+  }
+
+  .lead-popup-caption {
+    padding: 40px 20px 14px;
+  }
+
+  .lead-popup .lead-popup-project {
+    margin: 8px 0 0;
+    font-size: 19px;
+  }
+
+  .lead-popup .lead-popup-facts {
+    display: none;
+  }
+
+  .lead-popup-body {
+    padding: 20px 20px 22px;
+  }
+
+  .lead-popup h2 {
+    font-size: 23px;
+  }
+}

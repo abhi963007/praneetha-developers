@@ -98,6 +98,19 @@ try {
   assert.equal(partnerJson.ok, true);
   assert.ok(partnerJson.id);
 
+  const popupRes = await fetch(`${baseUrl}/api/popup`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fullName: 'Sita Rao',
+      phone: '+91 98490 55555',
+      email: 'popup@example.com',
+      consent: true,
+      check: { seconds: 20 },
+    }),
+  });
+  assert.equal(popupRes.status, 201);
+
   for (const check of [undefined, { seconds: 1 }, { seconds: 20, trap: 'x' }]) {
     const spamRes = await fetch(`${baseUrl}/api/newsletter`, {
       method: 'POST',
@@ -108,7 +121,8 @@ try {
   }
 
   const leads = JSON.parse(fs.readFileSync(tempFile, 'utf8'));
-  assert.equal(leads.length, 3);
+  assert.equal(leads.length, 4);
+  assert.equal(leads.find((l) => l.form === 'popup').name, 'Sita Rao');
   const enquiry = leads.find((l) => l.form === 'enquiry');
   assert.equal(enquiry.name, 'Arjun Nair');
   assert.equal(enquiry.source_page, '/property/lakshmi-homes-kardanur');
@@ -120,7 +134,7 @@ try {
   const spaHtml = await spaRes.text();
   assert.ok(spaHtml.includes('<div id="root"'), 'SPA fallback should serve root app HTML');
 
-  console.log('All Praneeta Developers API and SPA self-tests passed (12/12 checks).');
+  console.log('All Praneeta Developers API and SPA self-tests passed (13/13 checks).');
 } finally {
   await new Promise((resolve) => server.close(resolve));
   if (fs.existsSync(tempFile)) {

@@ -2,7 +2,7 @@
 create table if not exists public.leads (
   id            uuid primary key,
   created_at    timestamptz not null default now(),
-  form          text not null check (form in ('enquiry', 'partner', 'newsletter')),
+  form          text not null check (form in ('enquiry', 'partner', 'popup', 'newsletter')),
   name          text not null default '',
   email         text not null,
   phone         text not null default '',

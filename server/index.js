@@ -60,6 +60,7 @@ export function createServer(options = {}) {
     '/api/contact': 'enquiry',
     '/api/channel-partners': 'partner',
     '/api/newsletter': 'newsletter',
+    '/api/popup': 'popup',
   };
   for (const [route, form] of Object.entries(forms)) {
     app.post(route, async (req, res) => {

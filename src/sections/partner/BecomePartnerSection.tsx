@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import './become-partner.css';
 import { useFormCheck } from '../../lib/formCheck';
 import { getLeadSource } from '../../lib/leadSource';
+import { savePopupState } from '../../lib/popupState';
 
 const COLLABORATION_PILLARS = [
   {
@@ -242,6 +243,7 @@ export function BecomePartnerSection() {
         setStatus('error');
       } else {
         setStatus('success');
+        savePopupState({ done: true });
         setFullName('');
         setPhone('');
         setEmail('');

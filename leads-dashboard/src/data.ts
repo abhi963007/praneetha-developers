@@ -1,4 +1,4 @@
-export type LeadForm = 'enquiry' | 'partner' | 'newsletter';
+export type LeadForm = 'enquiry' | 'partner' | 'popup' | 'newsletter';
 
 export interface Lead {
   id: string;
@@ -22,6 +22,7 @@ export interface Lead {
 export const FORM_LABEL: Record<LeadForm, string> = {
   enquiry: 'Enquiry',
   partner: 'Channel partner',
+  popup: 'Website popup',
   newsletter: 'Newsletter',
 };
 

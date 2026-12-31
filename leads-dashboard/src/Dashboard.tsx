@@ -250,7 +250,7 @@ export function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
           <LeadList key="newsletter" kind="newsletter" leads={signUps} forms={['newsletter']} seen={seen} filters={news} onFilters={setNews} {...actions} />
         )}
         {view === 'trash' && (
-          <LeadList key="trash" kind="trash" leads={trashed} forms={['enquiry', 'partner', 'newsletter']} seen="" filters={trash} onFilters={setTrash} {...actions} />
+          <LeadList key="trash" kind="trash" leads={trashed} forms={['enquiry', 'partner', 'popup', 'newsletter']} seen="" filters={trash} onFilters={setTrash} {...actions} />
         )}
         {view === 'settings' && <Settings onNotice={(text) => setNotice({ text })} onSignOut={logOut} />}
       </main>

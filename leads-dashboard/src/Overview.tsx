@@ -20,7 +20,7 @@ import {
 } from './data';
 import { FilterBar, useFiltered, type FilterValues } from './filters';
 
-export const LEAD_FORMS: LeadForm[] = ['enquiry', 'partner'];
+export const LEAD_FORMS: LeadForm[] = ['enquiry', 'partner', 'popup'];
 const GROUPINGS: { id: Grouping; label: string }[] = [
   { id: 'day', label: 'Daily' },
   { id: 'week', label: 'Weekly' },

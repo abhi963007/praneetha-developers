@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { PAGE_META } from '../../types/site';
 import { useFormCheck } from '../../lib/formCheck';
 import { getLeadSource } from '../../lib/leadSource';
+import { savePopupState } from '../../lib/popupState';
 import './contact-cards.css';
 
 const PROPERTY_INTERESTS = [
@@ -260,6 +261,7 @@ export function ContactFormSection() {
         setStatus('error');
       } else {
         setStatus('success');
+        savePopupState({ done: true });
         setFirstName('');
         setLastName('');
         setEmail('');

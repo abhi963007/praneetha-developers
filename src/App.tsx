@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { LeadPopup } from './components/LeadPopup';
 import { LeadSourceTracker } from './lib/leadSource';
 import { AboutPage } from './pages/AboutPage';
 import { BecomePartnerPage } from './pages/BecomePartnerPage';
@@ -25,6 +26,7 @@ export function AppRoutes() {
     <>
       <SeoHead />
       <LeadSourceTracker />
+      <LeadPopup />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/home" element={<HomePage />} />

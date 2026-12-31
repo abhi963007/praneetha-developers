@@ -56,6 +56,17 @@ const PARSERS = {
     return { lead: { name, email, phone, interest, message } };
   },
 
+  /** The timed popup: short on purpose, so no message. */
+  popup(body) {
+    const name = text(body.fullName);
+    const phone = text(body.phone, 40);
+    const email = text(body.email);
+    if (!name || phone.replace(/\D/g, '').length < 7 || !EMAIL_RE.test(email) || body.consent !== true) {
+      return { error: 'Name, valid phone, valid email, and consent are required.' };
+    }
+    return { lead: { ...EMPTY, name, phone, email, interest: text(body.interest) } };
+  },
+
   newsletter(body) {
     const email = text(body.email);
     if (!EMAIL_RE.test(email)) return { error: 'A valid email address is required.' };
@@ -102,7 +113,7 @@ function visitorId(req) {
   return crypto.createHash('sha256').update(`praneeta-forms:${ip}`).digest('hex').slice(0, 32);
 }
 
-/** Saves one form submission. `form` is enquiry, partner or newsletter. */
+/** Saves one form submission. `form` is enquiry, partner, popup or newsletter. */
 export async function submitLead(form, rawBody, store, visitor = '') {
   const body = rawBody && typeof rawBody === 'object' ? rawBody : {};
   const { lead, error } = PARSERS[form](body);
